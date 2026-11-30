@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased (branch ms-track, 2026-11-30)
+
+- Kickoff, Managed services track (Avi, Nov 30; asked for by James Forde and Katelin Fromuth). The kickoff picker now opens with "What kind of engagement is this?": SOW project (the default, unchanged) or Managed services. Managed services opens "Which kind of managed services?": Project (build-first, POC, AVP) or Traditional MS (ongoing, backlog-driven). The track preselects the slide set and each slide's default content.
+- Managed services slide sets: Win themes, Week by week calendar and Client time commitments are not shown; Discovery playback preview is Project only; Risks is optional and off by default for Project and not shown for Traditional MS; Timeline is optional, on by default for Project and off for Traditional MS, drawn as a roadmap of high-level initiatives; Discovery sessions become Planning sessions for Traditional MS (reverse demo, org assessment, planning and prioritization); Next steps default to service charter sign-off, access requests and the first priority review; Salesforce terms also covers client and industry terms. No commercials on any slide.
+- What we're building reads the order form in place of the SOW (and a signed proposal when one exists).
+- How we work on both tracks uses the cycle layout, built from four picks (how work is planned, priority review with the client, when the client sees finished work, status recap) and a notes box. Each track starts with defaults. Notes win over a pick, and the plan says so before building. Notes alone are enough.
+- New slides: Status recap (completed work, upcoming work, risks and blockers, hours used; shows the recap cadence; a bracketed spot for the weekly status report template), two How we work cycles (`how-we-work-ms-sprints`, `how-we-work-ms-priority`) and `planning-sessions`, with picker thumbnails and manifest entries.
+- Not part of this change: engagement size picks, the managed services service charter, the status report template itself.
+
 ## /user-stories: Work together or Run with it (2026-11-25, no version change)
 
 Avi, Nov 25: start taking the story-by-story stop out of the stories stage, so the backlog is a first draft and the people responsible review it. The Google Sheet stays the working place through discovery; once the scope is signed, the SC can have everything go straight to Jira. Not yet run on a client's backlog; the first run is with Avi.
@@ -133,15 +142,6 @@ Review agents (Avi, Nov 10). The first phase of the agents: three reviewers, eac
 ## 0.1.2 (2026-11-02)
 
 - Discovery plan (Avi, Nov 2): in Claude chat the stage opens with a start card (`references/start-card.html`): what was found, with only missing items shown in full, and the intake questions as a short form prefilled from the client settings (kickoff Monday, length in weeks with the end date shown, session days, remote or on site, weeks that run differently, what the SC knows). Once built, the plan is reported as a review card (`references/plan-review.html`): the known, confirm and unknown counts, the coverage check, the risks, every session by week with who is in the room and what it must leave with, Change on any session, answer boxes for the SC-only questions, and buttons to put the sessions on the kickoff deck or draft the inputs request. Session prep uses the start card for its headlines with a Build the session deck button. Elsewhere the stage asks and reports in text as before.
-
-## Unreleased (branch ms-track, 2026-11-30)
-
-- Kickoff, Managed services track (Avi, Nov 30; asked for by James Forde and Katelin Fromuth). The kickoff picker now opens with "What kind of engagement is this?": SOW project (the default, unchanged) or Managed services. Managed services opens "Which kind of managed services?": Project (build-first, POC, AVP) or Traditional MS (ongoing, backlog-driven). The track preselects the slide set and each slide's default content.
-- Managed services slide sets: Win themes, Week by week calendar and Client time commitments are not shown; Discovery playback preview is Project only; Risks is optional and off by default for Project and not shown for Traditional MS; Timeline is optional, on by default for Project and off for Traditional MS, drawn as a roadmap of high-level initiatives; Discovery sessions become Planning sessions for Traditional MS (reverse demo, org assessment, planning and prioritization); Next steps default to service charter sign-off, access requests and the first priority review; Salesforce terms also covers client and industry terms. No commercials on any slide.
-- What we're building reads the order form in place of the SOW (and a signed proposal when one exists).
-- How we work on both tracks uses the cycle layout, built from four picks (how work is planned, priority review with the client, when the client sees finished work, status recap) and a notes box. Each track starts with defaults. Notes win over a pick, and the plan says so before building. Notes alone are enough.
-- New slides: Status recap (completed work, upcoming work, risks and blockers, hours used; shows the recap cadence; a bracketed spot for the weekly status report template), two How we work cycles (`how-we-work-ms-sprints`, `how-we-work-ms-priority`) and `planning-sessions`, with picker thumbnails and manifest entries.
-- Not part of this change: engagement size picks, the managed services service charter, the status report template itself.
 
 ## 0.1.1 (2026-11-02)
 
