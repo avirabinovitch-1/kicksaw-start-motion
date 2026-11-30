@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (branch ms-track, 2026-11-30)
+## 2026-11-30 (no version change): Managed services path in the kickoff picker
 
 - Kickoff, Managed services track (Avi, Nov 30; asked for by James Forde and Katelin Fromuth). The kickoff picker now opens with "What kind of engagement is this?": SOW project (the default, unchanged) or Managed services. Managed services opens "Which kind of managed services?": Project (build-first, POC, AVP) or Traditional MS (ongoing, backlog-driven). The track preselects the slide set and each slide's default content.
 - Managed services slide sets: Win themes, Week by week calendar and Client time commitments are not shown; Discovery playback preview is Project only; Risks is optional and off by default for Project and not shown for Traditional MS; Timeline is optional, on by default for Project and off for Traditional MS, drawn as a roadmap of high-level initiatives; Discovery sessions become Planning sessions for Traditional MS (reverse demo, org assessment, planning and prioritization); Next steps default to service charter sign-off, access requests and the first priority review; Salesforce terms also covers client and industry terms. No commercials on any slide.
