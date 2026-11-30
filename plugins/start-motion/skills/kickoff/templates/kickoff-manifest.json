@@ -33,7 +33,11 @@
   "how-we-work-b",
   "risks-b",
   "next-steps-b",
-  "thanks-b"
+  "thanks-b",
+  "status-recap",
+  "how-we-work-ms-sprints",
+  "how-we-work-ms-priority",
+  "planning-sessions"
  ],
  "meta": {
   "cover": {
@@ -205,8 +209,29 @@
    "family": "Closing",
    "variant": "B",
    "note": ""
+  },
+  "status-recap": {
+   "family": "Status recap",
+   "variant": "MS",
+   "note": "Managed services; new; goes right after Communication and tools"
+  },
+  "how-we-work-ms-sprints": {
+   "family": "How we work",
+   "variant": "MS-B",
+   "note": "Managed services cycle, fixed sprints"
+  },
+  "how-we-work-ms-priority": {
+   "family": "How we work",
+   "variant": "MS-B",
+   "note": "Managed services cycle, priority-driven"
+  },
+  "planning-sessions": {
+   "family": "Planning sessions",
+   "variant": "MS",
+   "note": "Managed services, Traditional MS; replaces Discovery sessions"
   }
  },
  "showcase": 14,
- "optional": 6
+ "optional": 6,
+ "managed_services": 4
 }
