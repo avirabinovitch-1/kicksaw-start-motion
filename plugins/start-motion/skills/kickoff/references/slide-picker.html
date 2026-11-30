@@ -12,11 +12,18 @@
 .pane{display:grid;gap:12px;padding:12px 4px 16px;border-bottom:0.5px solid var(--border)}
 .pane .big{aspect-ratio:16/9;border-radius:6px;overflow:hidden;border:0.5px solid var(--border-strong)}
 .pane .cap{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--text-secondary)}
+.top{display:grid;gap:10px;padding:12px 0 14px;border-bottom:0.5px solid var(--border)}
+.q{font-size:13px;font-weight:500;margin-bottom:6px}.qs{display:flex;flex-wrap:wrap;gap:6px}.qs button,.cad button{font-size:12px;padding:4px 12px;height:auto}
+.qs button.on,.cad button.on{background:var(--fill-accent)!important;color:var(--on-accent)!important;border-color:var(--fill-accent)!important}
+.qs button[disabled],.cad button[disabled]{opacity:.4;cursor:not-allowed}
+.cad{display:grid;gap:8px;margin-top:10px;padding:10px 12px;border:0.5px solid var(--border-strong);border-radius:6px}
+.cad .q{margin-bottom:4px}.cad textarea{width:100%;box-sizing:border-box;font-size:13px;min-height:54px;resize:vertical}
 </style>
 <div style="display:flex;justify-content:space-between;align-items:baseline;padding:0.5rem 0 0">
 <span id="hd" style="font-size:14px;color:var(--text-secondary)"></span>
 <span id="cnt" style="font-size:13px;color:var(--text-secondary)"></span>
 </div>
+<div id="top"></div>
 <div id="list"></div>
 <div style="margin-top:1rem;display:grid;gap:8px">
 <input id="notes" type="text" placeholder="Anything else: who opens the call, how long, the sponsor">
@@ -26,8 +33,8 @@
 </div>
 </div>
 <script>
-var CFG={client:'Harborlight Behavioral Health',date:'Monday Nov 16',add:{timeline:'The phase plan is firm, with go-live the week of Apr 12, 2027',time:'The SOW names a champion, six SMEs and four program directors'}};
-var CDN='https://cdn.jsdelivr.net/gh/avirabinovitch-1/kicksaw-start-motion@981061483d243dac910c59c204e599b413016fac/plugins/start-motion/skills/kickoff/thumbs/';
+var CFG={client:'Harborlight Behavioral Health',date:'Monday Nov 16',engagement:'sow',track:'project',add:{timeline:'The phase plan is firm, with go-live the week of Apr 12, 2027',time:'The SOW names a champion, six SMEs and four program directors'}};
+var CDN='https://cdn.jsdelivr.net/gh/avirabinovitch-1/kicksaw-start-motion@f2172b3cc33d967e51936aa85689d49a0ed79752/plugins/start-motion/skills/kickoff/thumbs/';
 var NAVY={cover:1,agenda:1,'team-client':1,communication:1,thanks:1,statement:1};
 var S=[
 ['title','Title','Client name, date and both logos','PM','core',[['A','cover','navy with blades'],['B','cover-b','white with the mark']]],
@@ -53,29 +60,95 @@ var S=[
 ['next','Next steps','Action, owner and date','PM','core',[['A','next-steps','by date'],['B','next-steps-b','path']]],
 ['thanks','Questions and thank you','Close','All','core',[['A','thanks','navy'],['B','thanks-b','white']]]
 ];
-var st=S.map(function(s){return {on:s[4]!=='opt'||!!CFG.add[s[0]],lay:'A',open:false}});
+var SOW=S;
+var MSCORE=function(id,n,d,o,lay,h){return [id,n,d,o,'core',lay,h]};
+function msRows(){
+var tr=eng.track,sp=cad.plan==='fixed';
+return [
+['title','Title','Client name, date and both logos','PM','core',[['A','cover','navy with blades'],['B','cover-b','white with the mark']]],
+['agenda','Agenda','What the call covers','PM','core',[['A','agenda','navy list'],['B','agenda-b','white path']]],
+['why','Why we\'re here','The client\'s problems and the numbers behind them','SC','core',[['A','why','numbers and problems'],['B','why-b','icon rings']]],
+['goals','Goals and success','What success looks like','SC','core',[['A','goals','']]],
+['quote','A client quote','The sponsor\'s own words from the sales calls','SC','opt',[['A','statement','']],'Add if a real sponsor quote exists'],
+['team-ks','Meet the Kicksaw team','Who is on the engagement and what they do','PM','core',[['A','team-kicksaw','cards'],['B','team-kicksaw-b','table']]],
+['team-cl','Meet the client team','The client\'s people and their roles','PM','core',[['A','team-client','navy cards'],['B','team-client-b','who works with whom']]],
+['building','What we\'re building','The services and priorities named on the order form','SC','core',[['A','building','']]],
+['screens','What it can look like','Pre-built POCs or examples','SC','opt',[['A','screenshot','']],'Add if pre-built POCs or examples exist'],
+['timeline','Timeline','A roadmap of high-level initiatives','PM','opt',[['A','timeline','Gantt'],['B','timeline-b','phase band']],tr==='project'?'On by default for the Project track; you decide whether to keep it':'Off by default; add it for a larger engagement with a roadmap'],
+['how','How we work','The cycle, from the picks below','SC','core',[['B',sp?'how-we-work-ms-sprints':'how-we-work-ms-priority','cycle']]],
+['terms','Salesforce terms in plain language','Salesforce terms and the client\'s own industry terms','SC','opt',[['A','terms','']],'Add if the client is new to Salesforce or uses industry terms worth defining'],
+['readback','Pre-discovery playback','What we already know, played back','SC','opt',[['A','readback','']],'Add if the sales calls and folder give a real starting picture'],
+tr==='trad'?['discovery','Planning sessions','Reverse demo, org assessment, planning and prioritization','SC','core',[['A','planning-sessions','']]]
+:['discovery','Discovery sessions','Each session, its focus and who attends','SC','core',[['A','discovery','']]],
+tr==='project'?['preview','Discovery playback preview','What the readout will look like','SC','opt',[['A','readout-preview','']],'Add if the client should see where discovery ends up']:null,
+['comms','Communication and tools','Slack, tl;dv, Jira and the meeting rhythm','PM','core',[['A','communication','']]],
+['status','Status recap','How the client sees progress each week','PM','core',[['A','status-recap','']]],
+tr==='project'?['risks','Risks and how the client can help','A real kickoff risk, such as a delayed start against a deadline','PM','opt',[['A','risks','rows'],['B','risks-b','cards']],'Off by default; add only for a real kickoff risk']:null,
+['next','Next steps','Service charter sign-off, access requests, first priority review','PM','core',[['A','next-steps','by date'],['B','next-steps-b','path']]],
+['thanks','Questions and thank you','Close','All','core',[['A','thanks','navy'],['B','thanks-b','white']]]
+].filter(function(r){return r});}
+var eng={kind:CFG.engagement==='ms'?'ms':'sow',track:CFG.track==='trad'?'trad':'project'};
+var cad={plan:'fixed',len:2,review:'two',seen:'sprint',recap:'weekly'},touched={},hnotes='';
+var RV={weekly:'weekly',two:'every two weeks',monthly:'monthly',quarterly:'quarterly'};
+function cadDefaults(){var t=eng.track==='trad';
+var d=t?{plan:'priority',len:2,review:'monthly',seen:'call',recap:'weekly'}:{plan:'fixed',len:2,review:'two',seen:'sprint',recap:'weekly'};
+for(var k in d){if(!touched[k])cad[k]=d[k]}
+if(cad.plan==='priority'&&cad.seen==='sprint')cad.seen='call'}
+var rows=SOW,st;
+function onDefault(s){if(eng.kind==='ms'){return s[4]==='core'||!!CFG.add[s[0]]||(s[0]==='timeline'&&eng.track==='project')}return s[4]!=='opt'||!!CFG.add[s[0]]}
+function initRows(){rows=eng.kind==='ms'?msRows():SOW;st=rows.map(function(s){return {on:onDefault(s),lay:'A',open:false}})}
+cadDefaults();initRows();
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function pic(t,name){var n=NAVY[t],fb='<div class=&quot;mini&quot; style=&quot;background:'+(n?'#03355E':'#fff')+';color:'+(n?'#fff':'#03355E')+'&quot;>'+esc(name)+'</div>';
 return '<img src="'+CDN+t+'.webp" alt="'+esc(name)+' slide" onerror="this.parentNode.innerHTML=\''+fb+'\'">'}
-function cur(i){var L=S[i][5];for(var k=0;k<L.length;k++){if(L[k][0]===st[i].lay)return L[k]}return L[0]}
+function cur(i){var L=rows[i][5];for(var k=0;k<L.length;k++){if(L[k][0]===st[i].lay)return L[k]}return L[0]}
 function chip(i,l){var on=st[i].lay===l[0];return '<button data-i="'+i+'" data-l="'+l[0]+'" class="'+(on?'on':'')+'">'+(on?'<i class="ti ti-check" aria-hidden="true" style="font-size:13px;margin-right:4px"></i>':'')+l[0]+' · '+l[2]+'</button>'}
-function render(){var h='';S.forEach(function(s,i){
+function pk(k,v,label,dis){var on=String(cad[k])===String(v);return '<button data-k="'+k+'" data-v="'+v+'" class="'+(on?'on':'')+'"'+(dis?' disabled':'')+'>'+esc(label)+'</button>'}
+function cadHtml(){var f=cad.plan==='fixed';
+return '<div class="cad"><div><div class="q">How work is planned</div><div class="qs">'+pk('plan','fixed','Fixed sprints')+pk('plan','priority','Priority-driven')+(f?'<span style="width:8px"></span>'+[1,2,3,4].map(function(n){return pk('len',n,n+(n===1?' week':' weeks'))}).join(''):'')+'</div></div>'
++'<div><div class="q">Priority review with the client</div><div class="qs">'+pk('review','weekly','Weekly')+pk('review','two','Every two weeks')+pk('review','monthly','Monthly')+pk('review','quarterly','Quarterly')+'</div></div>'
++'<div><div class="q">When the client sees finished work</div><div class="qs">'+pk('seen','sprint','End of each sprint',!f)+pk('seen','call','At the weekly status call')+pk('seen','done','As each item is done')+'</div></div>'
++'<div><div class="q">Status recap</div><div class="qs">'+pk('recap','weekly','Weekly')+pk('recap','two','Every two weeks')+'</div></div>'
++'<div><div class="q">Anything else about how this engagement works</div><textarea id="hnotes" placeholder="For example: separate priority lists for two teams, or releases tied to the client\'s change board">'+esc(hnotes)+'</textarea></div></div>'}
+function topHtml(){var m=eng.kind==='ms';
+var h='<div class="top"><div><div class="q">What kind of engagement is this?</div><div class="qs"><button data-e="sow" class="'+(m?'':'on')+'">SOW project</button><button data-e="ms" class="'+(m?'on':'')+'">Managed services</button></div></div>';
+if(m)h+='<div><div class="q">Which kind of managed services?</div><div class="qs"><button data-t="project" class="'+(eng.track==='project'?'on':'')+'">Project · build-first, POC, AVP</button><button data-t="trad" class="'+(eng.track==='trad'?'on':'')+'">Traditional MS · ongoing, backlog-driven</button></div></div>';
+return h+'</div>'}
+function render(){var h='';rows.forEach(function(s,i){
 var L=s[5],lays=L.length>1?'<div class="lay">'+L.map(function(l){return chip(i,l)}).join('')+'</div>':'';
 var why=s[4]==='opt'?(CFG.add[s[0]]?'<div class="why sug">Suggested: '+esc(CFG.add[s[0]])+'</div>':'<div class="why hint">'+esc(s[6])+'</div>'):(s[4]==='lock'?'<div class="why hint">Always in</div>':'');
+if(eng.kind==='ms'&&s[0]==='how')lays=cadHtml();
+if(eng.kind==='ms'&&s[0]==='timeline'&&s[6]&&!CFG.add.timeline)why='<div class="why hint">'+esc(s[6])+'</div>';
 h+='<div class="row'+(st[i].on?'':' off')+'"><input type="checkbox" data-c="'+i+'"'+(st[i].on?' checked':'')+(s[4]==='lock'?' disabled':'')+' aria-label="'+esc(s[1])+'">'
 +'<button class="th" data-z="'+i+'" aria-label="See '+esc(s[1])+' full size">'+pic(cur(i)[1],s[1])+'</button>'
 +'<div><div class="nm">'+esc(s[1])+(s[4]==='opt'?' <span style="font-size:11px;font-weight:400;color:var(--text-muted)">optional</span>':'')+'</div><div class="ds">'+esc(s[2])+'</div>'+why+lays+'</div></div>';
 if(st[i].open){h+='<div class="pane" style="grid-template-columns:repeat('+L.length+',minmax(0,1fr))">'+L.map(function(l){
 return '<div><div class="big">'+pic(l[1],s[1])+'</div><div class="cap"><span>'+(L.length>1?l[0]+' · '+esc(l[2]):'One layout')+'</span>'+(L.length>1?chip(i,l):'')+'</div></div>'}).join('')+'</div>'}
 });
+document.getElementById('top').innerHTML=topHtml();
 document.getElementById('list').innerHTML=h;
 document.getElementById('cnt').textContent=st.filter(function(x){return x.on}).length+' slides';}
 document.getElementById('hd').textContent=CFG.client+' · kickoff '+CFG.date;
-document.getElementById('list').addEventListener('click',function(e){var b=e.target.closest('button[data-l]');if(b){st[+b.dataset.i].lay=b.dataset.l;render();return}
+document.getElementById('top').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+if(b.dataset.e){eng.kind=b.dataset.e;cadDefaults();initRows();render();return}
+if(b.dataset.t){eng.track=b.dataset.t;cadDefaults();initRows();render()}});
+document.getElementById('list').addEventListener('click',function(e){var k=e.target.closest('button[data-k]');if(k){var v=k.dataset.v;cad[k.dataset.k]=(k.dataset.k==='len')?+v:v;touched[k.dataset.k]=1;
+if(k.dataset.k==='plan'&&v==='priority'&&cad.seen==='sprint'){cad.seen='call'}
+var keep=st.map(function(x){return x.on});var prev=rows.map(function(r){return r[0]});rows=msRows();var old=st;st=rows.map(function(r){var j=prev.indexOf(r[0]);return j>-1?old[j]:{on:onDefault(r),lay:'A',open:false}});render();return}
+var b=e.target.closest('button[data-l]');if(b){st[+b.dataset.i].lay=b.dataset.l;render();return}
 var z=e.target.closest('button[data-z]');if(z){var i=+z.dataset.z;st[i].open=!st[i].open;render()}});
+document.getElementById('list').addEventListener('input',function(e){if(e.target.id==='hnotes')hnotes=e.target.value});
 document.getElementById('list').addEventListener('change',function(e){var c=e.target.dataset.c;if(c!=null){st[+c].on=e.target.checked;render()}});
-document.getElementById('go').addEventListener('click',function(){var n=0,out=[];S.forEach(function(s,i){if(!st[i].on)return;n++;var L=cur(i);out.push(n+'. '+s[1]+(st[i].lay!=='A'?' · layout '+L[0]+' ('+L[2]+')':'')+' ['+s[3]+']')});
+document.getElementById('go').addEventListener('click',function(){var n=0,out=[],m=eng.kind==='ms';rows.forEach(function(s,i){
+if(!st[i].on)return;n++;var L=cur(i);
+if(m&&s[0]==='how'){out.push(n+'. '+s[1]+' · layout B (cycle) ['+s[3]+']');return}
+out.push(n+'. '+s[1]+(st[i].lay!=='A'?' · layout '+L[0]+' ('+L[2]+')':'')+' ['+s[3]+']')});
 var nt=document.getElementById('notes').value.trim();
-sendPrompt('Kickoff for '+CFG.client+', '+CFG.date+'. Build exactly these slides, in this order, each from its kickoff template. No layout means A.\n'+out.join('\n')+(nt?'\nNotes: '+nt:''))});
+if(!m){sendPrompt('Kickoff for '+CFG.client+', '+CFG.date+'. Build exactly these slides, in this order, each from its kickoff template. No layout means A.\n'+out.join('\n')+(nt?'\nNotes: '+nt:''));return}
+var f=cad.plan==='fixed',seen={sprint:'at the end of each sprint',call:'at the weekly status call',done:'as each item is done'}[cad.seen];
+var hn=(document.getElementById('hnotes')?document.getElementById('hnotes').value:hnotes).trim();
+sendPrompt('Kickoff for '+CFG.client+', '+CFG.date+'. Managed services, '+(eng.track==='trad'?'Traditional MS':'Project')+' track. Build exactly these slides, in this order, each from its kickoff template. No layout means A.\n'+out.join('\n')
++'\nHow we work picks: '+(f?'fixed '+cad.len+'-week sprints':'priority-driven, no fixed sprint length')+'; priority review with the client '+RV[cad.review]+'; the client sees finished work '+seen+'; status recap '+(cad.recap==='weekly'?'weekly':'every two weeks')+'.'
++(hn?'\nHow we work notes: '+hn:'')+(nt?'\nNotes: '+nt:''))});
 render();
 </script>

@@ -1,6 +1,6 @@
 ---
 name: kickoff
-description: Start Motion stage 1.1 (/start-motion:kickoff). Builds or updates a client-facing Kicksaw project kickoff deck as a Slides artifact by copying the finished kickoff templates and filling them from the SOW and whatever else is in the client's folder (sales calls, a handoff packet, client documents), with real headshots and screenshots from the Kicksaw deck library. Use whenever someone asks for a kickoff deck, kickoff slides, or a change to one, including a layout swap.
+description: Start Motion stage 1.1 (/start-motion:kickoff). Builds or updates a client-facing Kicksaw project kickoff deck as a Slides artifact by copying the finished kickoff templates and filling them from the SOW and whatever else is in the client's folder (sales calls, a handoff packet, client documents), with real headshots and screenshots from the Kicksaw deck library. Use whenever someone asks for a kickoff deck, kickoff slides, or a change to one, including a layout swap. Also builds the Managed services kickoff deck (Project or Traditional MS track) from the order form.
 ---
 
 # Kicksaw kickoff deck
@@ -21,9 +21,11 @@ If no discovery plan exists, say that the Discovery sessions slide (the one slid
 
 ## What to ask: propose the deck, then let the person pick
 
+First pick, at the top of the picker: what kind of engagement this is, SOW project (the default) or Managed services. SOW project is the path described in the rest of this skill and does not change. Managed services is a second path with its own picks and slide sets: follow section 10 for it. Preselect Managed services only when the request says so or the client's folder holds an order form and no SOW.
+
 When no slide list was given, look first (section 0 and section 1), then propose the deck and let the person answer once. Every core slide is in. Of the optional slides, propose the ones whose reason holds for this client (section 3), each with a one-line reason drawn from the sources ("the phase plan is firm, with go-live the week of Apr 12, 2027"). The person has the final say. Every slide starts on its standard layout (A); layouts can be changed in the picker or after the deck is built (section 9). Don't ask who presents each slide: the owners go in the plan and the speaker notes.
 
-**In Claude chat, when you can show an interactive visual,** show the slide picker: `references/slide-picker.html`. Change only the `CFG` line at the top of its script: `client` (the client's name), `date` (the kickoff date, for example "Monday Nov 16"), and `add` (the optional slides you propose, keyed by their ids in the script's slide list, each with its reason). Send everything else as it is. The picker shows a picture of every slide, ticks the core slides and your proposals, lets the person switch layouts and open any picture full size, and sends the picks back in the picked-list format (section 1). Write one line above it, for example "Here's the deck I'd build for Harborlight. I added Timeline and Client time commitments; change anything, then press Build this deck."
+**In Claude chat, when you can show an interactive visual,** show the slide picker: `references/slide-picker.html`. Change only the `CFG` line at the top of its script: `client` (the client's name), `date` (the kickoff date, for example "Monday Nov 16"), and `add` (the optional slides you propose, keyed by their ids in the script's slide list, each with its reason). It also takes `engagement` ('sow', the default, or 'ms') and, for managed services, `track` ('project', the default, or 'trad'). Send everything else as it is. The picker shows a picture of every slide, ticks the core slides and your proposals, lets the person switch layouts and open any picture full size, and sends the picks back in the picked-list format (section 1). Write one line above it, for example "Here's the deck I'd build for Harborlight. I added Timeline and Client time commitments; change anything, then press Build this deck."
 
 **Everywhere else** (Cowork, Claude Code, Codex, or a chat that can't show visuals), send this, filled in for the client:
 
@@ -60,6 +62,7 @@ Any of these is a valid start. Combine them when more than one is given.
 - **The SOW,** attached or linked, with or without anything else from the folder.
 - **An outline:** one numbered line per slide, presenter in brackets, tables as rows. Build it as written, choosing the template that fits each line.
 - **A picked slide list,** usually the prompt from the slide picker on the Start Motion page: numbered slides with an owner role in brackets ([PM], [SC], [All]), sometimes a layout ("3. Why we're here · layout B (icon rings) [SC]"), sometimes core slides left out on purpose, and notes. No layout means A. Build exactly those slides in exactly that order with exactly those layouts. Don't add or drop slides by the rules in section 3; if a pick looks wrong for this client (a timeline with no dates, "What it can look like" with no screenshots in the library), say so in the plan and let the person decide. Draft the content from the sources.
+- **A managed services picked list:** the first line says "Managed services, Project track" or "Managed services, Traditional MS track", and it ends with a "How we work picks:" line and optional "How we work notes:". Follow section 10.
 - **An existing kickoff deck to change.** Read it by its URL, change only what was asked, keep its layouts. Never rebuild it. A layout swap follows section 9.
 
 Don't ask for anything you can look up.
@@ -160,6 +163,71 @@ Fix what fails, then hand over.
 ## 9. Layout swaps
 
 When asked to swap a layout ("switch the timeline to B", "use the white cover"): copy the other template over that slide, carry its content across, keep the slide's position, update the layout line in the notes, review that slide by section 7, and say what moved or did not fit. Change nothing else in the deck.
+
+## 10. Managed services (path 2)
+
+Managed services is for the managed services team's engagements. It has two tracks: **Project** (build-first, POC, AVP) and **Traditional MS** (ongoing, backlog-driven). The picker asks "What kind of engagement is this?" (SOW project or Managed services) and, for Managed services only, "Which kind of managed services?" (Project or Traditional MS). The track preselects the slide set and each slide's default content. Optional slides stay optional, and the consultant can add or drop anything. Engagement size is not part of this path. Everything else in this skill applies unless this section says otherwise; the SOW project path is unchanged.
+
+**Sources.** The order form takes the place of the SOW. Find it in the client's Drive folder the way you find the SOW (section 1), and also read a signed proposal when one exists. Everything else in the folder makes the deck more specific. Never put commercials or financials on any slide; they are covered in the managed services service charter, which goes out with the deck in the follow-up email. If no order form turns up, say so in the report and ask for it. Do not build from a SOW unless the person says it is the document for this engagement.
+
+**Slide sets.** Core slides are in unless the consultant removes them.
+
+| Slide | MS Project | Traditional MS |
+|---|---|---|
+| Title, Agenda, Why we're here, Goals and success | Core | Core |
+| A client quote | Optional, when a real sponsor quote exists | Same |
+| Win themes | Not shown | Not shown |
+| Meet the Kicksaw team, Meet the client team | Core | Core |
+| What we're building | Core | Core |
+| What it can look like | Optional, when pre-built POCs or examples exist | Same |
+| Timeline | Optional, on by default | Optional, off by default |
+| Week by week calendar | Not shown | Not shown |
+| How we work | Core, cycle layout | Core, cycle layout |
+| Salesforce terms in plain language | Optional | Optional |
+| Client time commitments by role | Not shown | Not shown |
+| Pre-discovery playback | Optional | Optional |
+| Discovery sessions | Core | Core, titled Planning sessions |
+| Discovery playback preview | Optional | Not shown |
+| Communication and tools | Core | Core |
+| Status recap | Core, right after Communication and tools | Same |
+| Risks and how the client can help | Optional, off by default | Not shown |
+| Next steps | Core | Core |
+| Questions and thank you | Core | Core |
+
+"Not shown" means the slide is not in the picker for that track. Add one only if the person asks for it by name.
+
+**Content that differs from the SOW path.**
+- What we're building: take the services and priorities named on the order form, and the signed proposal when there is one. Same template (`building`). No prices, rates, hours or fees.
+- Timeline: shown as a roadmap of high-level initiatives (use `timeline-b`, the phase band, with initiatives where phases would be, and no dates the order form does not give). The consultant decides whether it is in, always. Never infer a timeline.
+- Salesforce terms in plain language: also cover the client's own and industry terms, such as what "payer" or "patient" means to this client. Up to eight terms in all.
+- Planning sessions (Traditional MS): use `planning-sessions`. The three default sessions are a reverse demo, an org assessment, and planning and prioritization. Write them generically; they work with no client-specific detail. Add names and dates only when the sources give them.
+- Discovery sessions (MS Project): the normal discovery content from the order form, using `discovery`.
+- Risks (MS Project, only when added): use it for a real kickoff risk, such as a delayed start against a fixed deadline. Otherwise leave it out; risks live in the service charter.
+- Next steps: default to service charter sign-off, access requests and the first priority review, each with an owner and a date. Add what the sources show.
+- Footer on every MS slide: "<Client> × Kicksaw · Managed services kickoff".
+
+**How we work: the cadence picks and notes.** Both tracks use the cycle layout, built from four picks plus a notes box. The picker sends the picks in one line starting "How we work picks:" and the notes after "How we work notes:". The picks and their defaults:
+
+| Pick | Options | MS Project default | Traditional MS default |
+|---|---|---|---|
+| How work is planned | Fixed sprints (1, 2, 3 or 4 weeks) or Priority-driven | Fixed 2-week sprints | Priority-driven |
+| Priority review with the client | Weekly, every two weeks, monthly, quarterly | Every two weeks | Monthly |
+| When the client sees finished work | End of each sprint, at the weekly status call, or as each item is done | End of each sprint | At the weekly status call |
+| Status recap | Weekly or every two weeks | Weekly | Weekly |
+
+"End of each sprint" only makes sense with fixed sprints; with Priority-driven it is not offered.
+
+Draw the slide from the picks:
+- Fixed sprints: `how-we-work-ms-sprints`. Plan, build, demo, repeat, with the sprint length in the middle ("2-week sprints"). The demo line says when the client sees finished work.
+- Priority-driven: `how-we-work-ms-priority`. Prioritize, build, review, release, with the priority review cadence in the middle ("Priority review monthly"). The review line says when the client sees finished work.
+
+Read the notes together with the picks. The notes add detail to the slide: a change board step before release, two review rhythms for two teams, separate priority lists by team. Where the notes contradict a pick, the notes win, and the plan (section 2) says so, naming the pick and what the notes changed, before anything is built. Notes alone are enough: if the person skips the picks and describes the engagement, work out the cycle from the description, say in the plan which picks you read from it, and build.
+
+**Status recap.** Use `status-recap`, right after Communication and tools. It shows how the client gets visibility: completed work, upcoming work, risks and blockers, and hours used against the allotment (for MS Project, progress against duration or hours; change the fourth part to match). The "How often" line takes the status recap pick from How we work, so the two slides always match. The weekly status report template is being built by the managed services team. Until it exists, leave the bracketed link spot on the slide as it is, and list it as a placeholder in the report. When the template exists, replace the bracket with the real link.
+
+**Plan and report.** In the plan, say the engagement kind and track in the first line, give the cadence you will draw, and list any note-over-pick overrides. After the build, list the order form and proposal you read, the cadence you drew, and the link placeholder still open.
+
+**Text version for chats that cannot show the picker.** Ask the two engagement questions first, then send the track's slide list from the table with its optional slides, then the four cadence picks with the track's defaults and the notes question: "Anything else about how this engagement works?"
 
 ## Log the run
 

@@ -52,6 +52,17 @@ See every template rendered in the **Kicksaw Kickoff Deck Library** deck: https:
 | thanks | Closing | A | Default: navy, Kicksaw mark, next session | |
 | thanks-b | Closing | B | White, next session panel | |
 
+Managed services templates (path 2, see section 10 of the skill):
+
+| Template | Slide | Use it when | Holds |
+|---|---|---|---|
+| how-we-work-ms-sprints | How we work (cycle) | Managed services, fixed sprints | 4 steps, sprint length in the middle |
+| how-we-work-ms-priority | How we work (cycle) | Managed services, priority-driven | 4 steps, priority review cadence in the middle |
+| planning-sessions | Planning sessions | Traditional MS, in place of Discovery sessions | 3 sessions, one band |
+| status-recap | Status recap | Both managed services tracks, right after Communication and tools | 4 parts, the recap cadence, a link spot for the weekly status report template |
+
+The status recap leaves a bracketed spot for the link to the weekly status report template. Replace it with the real link once that template exists; never put in a made-up link.
+
 `alternates` is the divider slide of the library deck only; it never goes in a client deck.
 
 ## Swapping a layout after the deck is built
