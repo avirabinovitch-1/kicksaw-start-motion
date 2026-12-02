@@ -27,11 +27,17 @@ STARTS = {
 # shared texts every skill in the list carries a copy of, at references/<file>
 SHARED_DIR = os.path.join(PLUGIN, 'shared')
 SHARED = {  # file -> [(skill, folder inside the skill)]
-    'decisions.md': [('design', 'references')],
+    'decisions.md': [('design', 'references'), ('decision', 'references')],
     'decision-picker.html': [('design', 'references')],
     'design-mode.md': [('design', 'references')],
     'design-mode-picker.html': [('design', 'references')],
     'drive-copies.md': [('design', 'references'), ('readout', 'references'), ('user-stories', 'references')],
+    # client decision slides: the standard, and the finished slides and their stylesheet
+    'decision-slide.md': [('decision', 'references'), ('readout', 'references'), ('refinement', 'references')],
+    'decision.css': [('decision', 'templates/decision'), ('readout', 'templates/decision'), ('refinement', 'templates/decision')],
+    'decision-cards-2.html': [('decision', 'templates/decision'), ('readout', 'templates/decision'), ('refinement', 'templates/decision')],
+    'decision-cards-3.html': [('decision', 'templates/decision'), ('readout', 'templates/decision'), ('refinement', 'templates/decision')],
+    'decision-first.html': [('decision', 'templates/decision'), ('readout', 'templates/decision'), ('refinement', 'templates/decision')],
 }
 SHARED_NOTE = {
     '.md': '<!-- Copy of plugins/start-motion/shared/%s, written by scripts/sync-agents.py. Do not edit here. -->\n\n',

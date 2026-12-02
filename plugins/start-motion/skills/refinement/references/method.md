@@ -8,6 +8,7 @@ Ahead of each sprint, walk the client's product owner through the stories that s
 - How many? Six to ten on a typical call. Complex stories, or stories with several questions each, bring it closer to three or four
 - Is the proposal right? Every question goes to the client with Kicksaw's proposal. The deck is built with the proposals in it, and the SC reads each one on the draft before it is sent and changes any they would not stand behind
 - Does a question need its own slide? Only when a picture explains it better than a sentence: a rule over time, things grouped, who can do what
+- Is a question a real choice? When there is more than one real answer and each has a cost, it gets a decision slide: the options, what we recommend, why, and the trade-offs. The SA confirms the level of effort on each option before the deck is sent
 - Who needs to be on the call? The product owner always. The SA when a story carries a design question
 
 ## The bar: a refinement session is ready when

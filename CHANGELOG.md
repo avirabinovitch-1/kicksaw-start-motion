@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-02 (no version change): Client decisions, a slide for any time a client has to choose
+
+DJ asked (Dec 2) where the method covers client decisions: the options, what Kicksaw recommends, the impact, the trade-offs. Avi set the standard the same day: the consultant can talk to the specifics, and the client gets four things: the options, what we recommend, why we recommend it, and the trade-offs. Not yet run on a client.
+
+- New skill, `/start-motion:decision` (any stage). It works out the two to four real options from the Decisions tab, the stories, the design, the calls and the org, shows the SC the options, the recommendation, why and the trade-offs in the chat, then builds one decision slide, on its own or added to a Slides deck that exists. It logs the decision on the Decisions tab and, when the answer comes by email or Slack, records the pick.
+- The slide (Avi approved the look Dec 2): the recommendation is always Option A, first on the left, in navy with a "Kicksaw recommends" badge, on a light slide. It carries Why and Trade-off; every other option carries one Pro and one Con. Every option has a picture (a Salesforce screen or a diagram) and two levels, Level of effort and Change for the team, shown as Low, Medium or High. Hours stay on the Decisions tab. A third row only when the decision turns on it. The line above the title says who decides and by when.
+- Three finished slides and one stylesheet in `shared/`, copied into the skills that use them by `scripts/sync-agents.py`: `decision-cards-2`, `decision-cards-3`, `decision-first` (the recommendation takes the left half; for three or four options) and `decision.css`. Every class starts with `dc-`, so the stylesheet can be added to another deck's.
+- The standard is `shared/decision-slide.md`: the four things, the test for when a question gets the slide (more than one real answer, only the client can choose, it changes what gets built or how their team works), the layouts, the record on the Decisions tab and what happens after the client answers.
+- `/start-motion:refinement`: a question that passes the test takes a decision slide after its story slide. Its card on the story slide points to it. The answer is folded in like any other.
+- `/start-motion:readout`: the deck adds a decision slide for each open design decision the client has to choose between before sign-off, three at most.
+- `shared/decisions.md`: a Client call that passes the test goes to the client as a decision slide, and each option line carries its two levels.
+- The Start Motion page has a Client decisions section (live Dec 2). Its "arrives with the next plugin release" note comes off with this change.
+- Not part of this change: decision slides in status reports, UAT progress decks and Warp stand-up decks. Those decks are built outside this plugin; until they carry the slide, `/start-motion:decision` builds it beside them.
+
 ## 2026-11-30 (no version change): Managed services path in the kickoff picker
 
 - Kickoff, Managed services track (Avi, Nov 30; asked for by James Forde and Katelin Fromuth). The kickoff picker now opens with "What kind of engagement is this?": SOW project (the default, unchanged) or Managed services. Managed services opens "Which kind of managed services?": Project (build-first, POC, AVP) or Traditional MS (ongoing, backlog-driven). The track preselects the slide set and each slide's default content.

@@ -11,6 +11,7 @@ The slides share one stylesheet, `templates/refinement/deck.css`. It goes into t
 3. For each story, in the order the SC confirmed:
    - the story with its open questions: `story`, `story-one` or `story-short`
    - a detail slide for a question that needs one: `detail-groups`, `detail-timeline` or `detail-table`
+   - a decision slide for a question with more than one real answer: `decision-cards-2`, `decision-cards-3` or `decision-first`, from `templates/decision/`. `references/decision-slide.md` has what each holds and its rules. Its footer and slide number follow this deck's
    - `criteria`, unless the story used `story-short`
 4. `landed`
 
@@ -30,6 +31,8 @@ A story with nothing open (no question and nothing to confirm) gets no slides of
 | detail-timeline | A question about a rule over time | Due dates, reminders, escalations | Two rows of up to eight days, a worked example |
 | detail-table | A question about who can do what, or what happens when | Permissions, matching rules, routing by case | Up to ten rows and five columns |
 | landed | Where we landed | Always last | Up to seven questions. Past seven, a second slide |
+
+A question that takes a decision slide still has its card on the story slide, with the question and What we know; its proposal reads "Our recommendation is on the next slide." On `landed`, its line names the option the product owner picked.
 
 A point the client has already answered in a Jira comment is not shown as an open question. When it needs explaining, it goes on the story's question slide as a card headed "To confirm" in place of "Question n", in navy: what they told us and when, and how the criterion will read. When it does not, it is a navy "To confirm" pill on its criterion, with one line under the criteria saying what was answered and when.
 
