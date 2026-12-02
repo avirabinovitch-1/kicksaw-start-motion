@@ -23,6 +23,7 @@ The signed SOW, and whatever else is in the client's Drive folder. Nothing more.
 | 1.3 Readout | `/start-motion:readout` | Section plan, build, dry run, deck, readout call, sign-off |
 | 2.1 Design | `/start-motion:design` | Starts, updates and finalizes the solution design |
 | 2.2 User stories | `/start-motion:user-stories` | Epics, finishing the stories, Jira |
+| Any stage | `/start-motion:decision` | A client decision slide, any time a client has a choice to make: the options, what Kicksaw recommends, why, and the trade-offs. On its own or added to a deck; logs the decision and records the answer. The readout and refinement decks add the same slide themselves |
 | 3 Refinement | `/start-motion:refinement` | Before each session: the SC picks the stories by sprint, epic or one by one, and gets the refinement deck and a briefing on the call. After it: the answers folded into Jira from the recording |
 
 In chat the commands show as their bare names (`/kickoff`, `/new-client`); in Cowork and Claude Code they carry the prefix.
