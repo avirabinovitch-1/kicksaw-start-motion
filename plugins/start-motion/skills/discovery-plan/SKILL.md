@@ -47,7 +47,7 @@ Then read back what you heard in one line and run: "Planning Tog discovery: four
 
 | Thing | Where |
 |---|---|
-| The template | `templates/Kicksaw Discovery Plan.template.html` in this skill's folder, with the two logo files in `brand/`. A viewing copy sits in the shared Drive folder **Kicksaw Discovery Templates** (https://drive.google.com/drive/folders/12FPcdOBwsCyCN42FsbRB7GW0DdJ2QDmh); the plugin's copy is what Claude builds from. Preview: https://claude.ai/artifact/DG9bga86fMsBuVRY5NYu1t |
+| The template | `templates/Kicksaw Discovery Plan.template.html` in this skill's folder, with the two logo files in `brand/`. A viewing copy sits in the shared Drive folder **Kicksaw Discovery Templates** (https://drive.google.com/drive/folders/12FPcdOBwsCyCN42FsbRB7GW0DdJ2QDmh); the plugin's copy is what Claude builds from. Preview: https://claude.ai/artifact/UiyiMhrTwbPCm55ST9wq9N |
 | The client's plan | A new artifact, "[Client] Discovery Plan", linked from the Discovery documents note in the client's Claude Project |
 | The SOW and the calls | The client's Drive folder: the signed SOW (the latest revised edition, not a redline), whatever sales shared (call transcripts as PDF, VTT or Google Docs, and the IKT or handoff doc, in a sales subfolder when there is one), and tl;dv for any call recorded there |
 | The questions | Also seeded as the Open items tab of the client's requirements list, with the same numbers, so the call skill can mark them answered |

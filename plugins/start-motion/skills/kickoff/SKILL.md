@@ -7,9 +7,9 @@ description: Start Motion stage 1.1 (/start-motion:kickoff). Builds or updates a
 
 One request is enough: "Make the kickoff deck for [Client]." Find what you can, show the plan on one screen, build when the PM or SC says go, and fill the images from the deck library.
 
-Every slide is copied from a finished template and only its content changes. Some slides have a standard layout (A) and an alternate (B). The standard deck, with every optional slide and alternate, is the Kicksaw Kickoff Deck Library, shown for Tidewell Solar, a fictional client: https://claude.ai/artifact/EooMRC9rhebaLnRQzEBvce
+Every slide is copied from a finished template and only its content changes. Some slides have a standard layout (A) and an alternate (B). The standard deck, with every optional slide and alternate, is the Kicksaw Kickoff Deck Library, shown for Tidewell Solar, a fictional client: https://claude.ai/artifact/4B4KAmSGX7FNz9VFfLpcxb
 
-Where the templates live: this skill's folder carries `templates/kickoff/` (every slide as a finished file), `templates/kickoff-manifest.json`, `icons/` (the white glyphs), `brand/` (the logo files and the icon mark), `references/kickoff-templates.md` (how a deck is built from the templates, when to use each one, its limits, the swap rule and the icon list), and `tokens.json` and `design-system.json` (the Kicksaw Slides design system's tokens). The Kicksaw Slides design system (https://claude.ai/artifact/Dz63JoG9fN8CMu86q1sB7a) holds the master copy; the plugin's files are what you build from. The topographic pattern files (`brand/topo-white.png`, `brand/topo-navy.png`) are in the design system only; when they cannot be read, build without the pattern and say so in the report. If the templates cannot be opened at all, say so and stop before building: a deck drawn without the templates is not the standard.
+Where the templates live: this skill's folder carries `templates/kickoff/` (every slide as a finished file), `templates/kickoff-manifest.json`, `icons/` (the white glyphs), `brand/` (the logo files and the icon mark), `references/kickoff-templates.md` (how a deck is built from the templates, when to use each one, its limits, the swap rule and the icon list), and `tokens.json` and `design-system.json` (the Kicksaw Slides design system's tokens). The Kicksaw Slides design system (https://claude.ai/artifact/5cQutE6Y2Vo5Tqja2i1QyH) holds the master copy; the plugin's files are what you build from. The topographic pattern files (`brand/topo-white.png`, `brand/topo-navy.png`) are in the design system only; when they cannot be read, build without the pattern and say so in the report. If the templates cannot be opened at all, say so and stop before building: a deck drawn without the templates is not the standard.
 
 ## 0. Start: where the client stands
 
@@ -46,7 +46,7 @@ Also available, if any of these fit:
 - Pre-discovery playback: what we've already heard
 - Discovery playback preview: what the readout will look like
 
-Every slide starts on its standard layout. You can switch any of them once you see the deck, or look through the options first in the Kicksaw Kickoff Deck Library: https://claude.ai/artifact/EooMRC9rhebaLnRQzEBvce
+Every slide starts on its standard layout. You can switch any of them once you see the deck, or look through the options first in the Kicksaw Kickoff Deck Library: https://claude.ai/artifact/4B4KAmSGX7FNz9VFfLpcxb
 
 Want to add or drop anything? And who opens the call, and how long is it?
 ```

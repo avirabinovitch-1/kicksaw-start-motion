@@ -12,6 +12,7 @@ DJ asked (Dec 2) where the method covers client decisions: the options, what Kic
 - `/start-motion:readout`: the deck adds a decision slide for each open design decision the client has to choose between before sign-off, three at most.
 - `shared/decisions.md`: a Client call that passes the test goes to the client as a decision slide, and each option line carries its two levels.
 - The Start Motion page has a Client decisions section (live Dec 2). Its "arrives with the next plugin release" note comes off with this change.
+- Links (Dec 2, after the merge): the Start Motion page link in the README, plugin.json and every `references/method.md` now points at the live page on the Kicksaw account. The Kicksaw Slides design system and the Kickoff Deck Library were rebuilt on the Kicksaw account and their links repointed. Template previews in the discovery and readout skills point at the Kicksaw-account templates. `scripts/refresh-page-skills.py` now also writes the decision skill's text to the page.
 - Not part of this change: decision slides in status reports, UAT progress decks and Warp stand-up decks. Those decks are built outside this plugin; until they carry the slide, `/start-motion:decision` builds it beside them.
 
 ## 2026-11-30 (no version change): Managed services path in the kickoff picker

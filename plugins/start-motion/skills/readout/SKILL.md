@@ -11,7 +11,7 @@ The readout is a page built from a template, the same way the workflow document 
 
 The readout is a client record, so it does not live only in the SC's Claude Project. Every build that changes it also saves the content file, the page's HTML and a PDF to the client's Drive folder (`Readout` subfolder) as a new version, with the previous one moved to `Older versions`, as `references/drive-copies.md` sets out. The project copy is the one the SC's runs work from; the Drive copy is the one anyone else picks the readout up from.
 
-Reference examples: the Fred Hutch CIS Solution Readout (https://claude.ai/artifact/1zGR6YS43gd5uF9fuaaQHH) and its deck (https://claude.ai/artifact/HBeWJkdv6Q2UFQPE7agzvL); the Crossroads readout deck (https://claude.ai/artifact/3EBpjRHritAxrDaDD75qqo) for a future-state-only readout with a dated timeline. Match their depth and tone, not their content. The template preview shows the finished shape: https://claude.ai/artifact/Dyb1mx8s7mQh9M6hcghCzo.
+Reference examples: the Fred Hutch CIS Solution Readout (https://claude.ai/artifact/1zGR6YS43gd5uF9fuaaQHH) and its deck (https://claude.ai/artifact/HBeWJkdv6Q2UFQPE7agzvL); the Crossroads readout deck (https://claude.ai/artifact/3EBpjRHritAxrDaDD75qqo) for a future-state-only readout with a dated timeline. Match their depth and tone, not their content. The template preview shows the finished shape: https://claude.ai/artifact/GNshsM2ysqE2gvEqQASbGa.
 
 ## Start: where the readout stands
 

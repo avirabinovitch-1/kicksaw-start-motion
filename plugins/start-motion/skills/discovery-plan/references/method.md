@@ -28,4 +28,4 @@ Decide which sessions discovery needs, who has to be in each, and what each one 
 - No SOW line is left without a session, and no session is without a SOW reason
 - The session list and the inputs request are ready for the kickoff deck and the client, with nothing internal on them
 
-The full method, the typical session shape and the example plan are on the Start Motion page, Discovery stage: https://claude.ai/artifact/7FURp3rBMYHuqmor99zi6S#discovery
+The full method, the typical session shape and the example plan are on the Start Motion page, Discovery stage: https://claude.ai/artifact/Fn4kRrn6xqKypshRUbjBBE#discovery

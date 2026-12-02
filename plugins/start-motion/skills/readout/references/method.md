@@ -33,4 +33,4 @@ Give me the high level, tell me what you heard, tell me what you will build, the
 - Readout, deck and the requirements list sit on one share link in the project repository
 - The business sponsor, who signs the scope, is on the invite
 
-The full method, the Fred Hutch readout and the two decks, the house style and the seven steps are on the Start Motion page, Readout stage: https://claude.ai/artifact/7FURp3rBMYHuqmor99zi6S#readout
+The full method, the Fred Hutch readout and the two decks, the house style and the seven steps are on the Start Motion page, Readout stage: https://claude.ai/artifact/Fn4kRrn6xqKypshRUbjBBE#readout

@@ -15,7 +15,7 @@ import os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS = os.path.join(ROOT, 'plugins', 'start-motion', 'skills')
-PAGE = 'https://claude.ai/artifact/7FURp3rBMYHuqmor99zi6S'
+PAGE = 'https://claude.ai/artifact/Fn4kRrn6xqKypshRUbjBBE'
 METHOD_LINE = "Read `references/method.md` in this skill's folder at the start of every run: what the stage is for, the calls the stage asks you to make, the bar, and the link to the full method on the Start Motion page."
 
 

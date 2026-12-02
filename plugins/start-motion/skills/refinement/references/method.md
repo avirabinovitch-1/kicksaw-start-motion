@@ -31,4 +31,4 @@ Ahead of each sprint, walk the client's product owner through the stories that s
 - The stories the product owner approved have moved on in the Jira workflow
 - Anything asked for beyond the signed scope is on the requirements list as Beyond SOW, and the PM knows
 
-The full method and an example deck are on the Start Motion page, Refinement stage: https://claude.ai/artifact/7FURp3rBMYHuqmor99zi6S#refinement
+The full method and an example deck are on the Start Motion page, Refinement stage: https://claude.ai/artifact/Fn4kRrn6xqKypshRUbjBBE#refinement

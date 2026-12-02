@@ -6,7 +6,7 @@ import re, sys, os
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'src'  # folder holding the seven page skill texts as <cmd>.md
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'plugins', 'start-motion', 'skills')
 VERSION = 'v0.1.0'
-PAGE = 'https://claude.ai/artifact/7FURp3rBMYHuqmor99zi6S'
+PAGE = 'https://claude.ai/artifact/Fn4kRrn6xqKypshRUbjBBE'
 
 def rep(text, old, new, count=1):
     n = text.count(old)
@@ -132,8 +132,8 @@ Then read back what you heard in one line and run: "Planning Tog discovery: four
 
 """
     t = rep(t, "## Where things live\n", start + "## Where things live\n")
-    t = rep(t, "| The template | `Kicksaw Discovery Plan.template.html` in the shared Drive folder **Kicksaw Discovery Templates** (https://drive.google.com/drive/folders/12FPcdOBwsCyCN42FsbRB7GW0DdJ2QDmh), next to the workflow and What we heard templates and the two logo files. Preview: https://claude.ai/artifact/DG9bga86fMsBuVRY5NYu1t |",
-            "| The template | `templates/Kicksaw Discovery Plan.template.html` in this skill's folder, with the two logo files in `brand/`. A viewing copy sits in the shared Drive folder **Kicksaw Discovery Templates** (https://drive.google.com/drive/folders/12FPcdOBwsCyCN42FsbRB7GW0DdJ2QDmh); the plugin's copy is what Claude builds from. Preview: https://claude.ai/artifact/DG9bga86fMsBuVRY5NYu1t |")
+    t = rep(t, "| The template | `Kicksaw Discovery Plan.template.html` in the shared Drive folder **Kicksaw Discovery Templates** (https://drive.google.com/drive/folders/12FPcdOBwsCyCN42FsbRB7GW0DdJ2QDmh), next to the workflow and What we heard templates and the two logo files. Preview: https://claude.ai/artifact/UiyiMhrTwbPCm55ST9wq9N |",
+            "| The template | `templates/Kicksaw Discovery Plan.template.html` in this skill's folder, with the two logo files in `brand/`. A viewing copy sits in the shared Drive folder **Kicksaw Discovery Templates** (https://drive.google.com/drive/folders/12FPcdOBwsCyCN42FsbRB7GW0DdJ2QDmh); the plugin's copy is what Claude builds from. Preview: https://claude.ai/artifact/UiyiMhrTwbPCm55ST9wq9N |")
     t = rep(t, "- Take `Kicksaw Discovery Plan.template.html` and the two logo files from `Kicksaw Delivery Kit.zip` in the Drive folder (one download that saves as a file; unzip it), or download them separately if the zip is missing. Never take them from anyone's artifact.",
             "- Take `templates/Kicksaw Discovery Plan.template.html` and the two logo files in `brand/` from this skill's folder. Never take them from anyone's artifact.")
     t = rep(t, "If the requirements list does not exist yet, run the discovery call skill's setup first.", "If the requirements list does not exist yet, run `/start-motion:discovery-call` setup first.")
@@ -256,8 +256,8 @@ End with one line naming what comes next, by move:
 # ---------------------------------------------------------------- kickoff
 def kickoff(t):
     t = frontmatter(t, 'kickoff', 'Start Motion stage 1 (/start-motion:kickoff).')
-    t = rep(t, "Where the templates live: the delivery kit plugin carries `templates/kickoff/`, `icons/`, `brand/` and `kickoff-templates.md`. The Kicksaw Slides design system (https://claude.ai/artifact/Dz63JoG9fN8CMu86q1sB7a) holds the master copy; when the plugin copy is not there, read the same files from the design system. If neither can be opened, say so and stop before building: a deck drawn without the templates is not the standard.",
-            "Where the templates live: this skill's folder carries `templates/kickoff/` (every slide as a finished file), `templates/kickoff-manifest.json`, `icons/` (the white glyphs), `brand/` (the logo files and the icon mark), `references/kickoff-templates.md` (how a deck is built from the templates, when to use each one, its limits, the swap rule and the icon list), and `tokens.json` and `design-system.json` (the Kicksaw Slides design system's tokens). The Kicksaw Slides design system (https://claude.ai/artifact/Dz63JoG9fN8CMu86q1sB7a) holds the master copy; the plugin's files are what you build from. The topographic pattern files (`brand/topo-white.png`, `brand/topo-navy.png`) are in the design system only; when they cannot be read, build without the pattern and say so in the report. If the templates cannot be opened at all, say so and stop before building: a deck drawn without the templates is not the standard.")
+    t = rep(t, "Where the templates live: the delivery kit plugin carries `templates/kickoff/`, `icons/`, `brand/` and `kickoff-templates.md`. The Kicksaw Slides design system (https://claude.ai/artifact/5cQutE6Y2Vo5Tqja2i1QyH) holds the master copy; when the plugin copy is not there, read the same files from the design system. If neither can be opened, say so and stop before building: a deck drawn without the templates is not the standard.",
+            "Where the templates live: this skill's folder carries `templates/kickoff/` (every slide as a finished file), `templates/kickoff-manifest.json`, `icons/` (the white glyphs), `brand/` (the logo files and the icon mark), `references/kickoff-templates.md` (how a deck is built from the templates, when to use each one, its limits, the swap rule and the icon list), and `tokens.json` and `design-system.json` (the Kicksaw Slides design system's tokens). The Kicksaw Slides design system (https://claude.ai/artifact/5cQutE6Y2Vo5Tqja2i1QyH) holds the master copy; the plugin's files are what you build from. The topographic pattern files (`brand/topo-white.png`, `brand/topo-navy.png`) are in the design system only; when they cannot be read, build without the pattern and say so in the report. If the templates cannot be opened at all, say so and stop before building: a deck drawn without the templates is not the standard.")
     start = f"""## 0. Start: where the client stands
 
 {METHOD_LINE}
@@ -298,7 +298,7 @@ Slides, in deck order. Core slides are in unless you take them out; optional one
 12. Next steps: A by date, B path [PM]
 13. Questions and thank you: A navy, B white [All]
 
-To see every layout: the Kicksaw Kickoff Deck Library, https://claude.ai/artifact/EooMRC9rhebaLnRQzEBvce
+To see every layout: the Kicksaw Kickoff Deck Library, https://claude.ai/artifact/4B4KAmSGX7FNz9VFfLpcxb
 
 Anything else I should know (who opens the call, how long, anything about the sponsor)?
 ```
