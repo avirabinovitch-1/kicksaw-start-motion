@@ -28,4 +28,4 @@ Show how we will build it in Salesforce, capability by capability, for the deliv
 - The SC, PM and build lead have reviewed it
 - Nothing confidential about the relationship is in it
 
-The full method, Steph's two designs, the anatomy of a capability section and the house style are on the Start Motion page, Design stage: https://claude.ai/artifact/7FURp3rBMYHuqmor99zi6S#design
+The full method, Steph's two designs, the anatomy of a capability section and the house style are on the Start Motion page, Design stage: https://claude.ai/artifact/Fn4kRrn6xqKypshRUbjBBE#design

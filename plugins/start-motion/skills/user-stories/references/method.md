@@ -44,4 +44,4 @@ Turn the signed scope into epics and stories in the client's Jira project, ready
 - The SA has added build details to every sprint 1 story and sized it with the SC
 - The PM, SC and SA have loaded the sprint, and the internal build kickoff is on the calendar
 
-The full method, the Kicksaw Academy deck, the real Jira examples and the story before and after are on the Start Motion page, User stories stage: https://claude.ai/artifact/7FURp3rBMYHuqmor99zi6S#stories
+The full method, the Kicksaw Academy deck, the real Jira examples and the story before and after are on the Start Motion page, User stories stage: https://claude.ai/artifact/Fn4kRrn6xqKypshRUbjBBE#stories

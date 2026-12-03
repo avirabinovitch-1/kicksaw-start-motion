@@ -16,4 +16,4 @@ Every stage of the kit starts from the signed SOW and reads what the stage befor
 - Whether to work in a Claude Project (strongly recommended) or without one
 - Whether to set up the discovery documents now or at the first stage that needs them
 
-The one-time install steps, the two ways to work and the stages in order are on the Start here page of the Start Motion page: https://claude.ai/artifact/7FURp3rBMYHuqmor99zi6S#start
+The one-time install steps, the two ways to work and the stages in order are on the Start here page of the Start Motion page: https://claude.ai/artifact/Fn4kRrn6xqKypshRUbjBBE#start

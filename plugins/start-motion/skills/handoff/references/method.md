@@ -29,4 +29,4 @@ Give delivery everything sales learned before we meet the client. The team walks
 
 Prompts for delivery's questions, not a script. Why they bought (what made them sign now, who else they looked at, what would make them call this a failure). People (who really decides, who was skeptical, who we work with day to day). What was promised (anything said on a call that is not in the SOW, dates promised, what we said we would not do). How it was sized (where the hours came from, which assumptions sit behind them, which part is thinnest). The environment (systems, integrations and data; whether they run Salesforce today; PHI and the BAA). Watch-outs (a prior partner, sensitivity on budget and hours).
 
-The full method, DJ's handoff document section by section, and the six steps are on the Start Motion page, SOW and handoff stage: https://claude.ai/artifact/7FURp3rBMYHuqmor99zi6S#handoff
+The full method, DJ's handoff document section by section, and the six steps are on the Start Motion page, SOW and handoff stage: https://claude.ai/artifact/Fn4kRrn6xqKypshRUbjBBE#handoff

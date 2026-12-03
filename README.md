@@ -1,6 +1,6 @@
 # Kicksaw Project Start Motion
 
-The Kicksaw delivery kit as a Claude plugin. The stages of a net-new project, from the SOW to the refinement sessions ahead of each sprint, run as skills, each one with the templates, logos and scripts it builds from. The method, the examples and the prompt builders stay on the Start Motion page (https://claude.ai/artifact/7FURp3rBMYHuqmor99zi6S); this plugin is where the work runs.
+The Kicksaw delivery kit as a Claude plugin. The stages of a net-new project, from the SOW to the refinement sessions ahead of each sprint, run as skills, each one with the templates, logos and scripts it builds from. The method, the examples and the prompt builders stay on the Start Motion page (https://claude.ai/artifact/Fn4kRrn6xqKypshRUbjBBE); this plugin is where the work runs.
 
 Two ways to work, both supported:
 
@@ -48,7 +48,7 @@ Each runs twice at most per run. Claude Code and Cowork start these as separate 
 
 ## Install
 
-The click-by-click version is the Start here page on Start Motion (https://claude.ai/artifact/7FURp3rBMYHuqmor99zi6S#start).
+The click-by-click version is the Start here page on Start Motion (https://claude.ai/artifact/Fn4kRrn6xqKypshRUbjBBE#start).
 
 Personal Claude account: Customize, Plugins, Add marketplace, enter `avirabinovitch-1/kicksaw-start-motion`, then install **Kicksaw Project Start Motion**. Turn on **Sync automatically** so each weekly release reaches you without re-saving anything. One install covers chat, Cowork and Claude Code on the same account. You need read access to this repo; ask Avi.
 

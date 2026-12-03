@@ -86,8 +86,8 @@ js = must_replace(js, "var v = store.get('pick.lay.' + b.dataset.slide); var L =
   "var v = msMode ? msLay[b.dataset.slide] : store.get('pick.lay.' + b.dataset.slide); var L = lays(row);")
 js = must_replace(js, "function setLay(row, letter) { var b = row.querySelector('input'); store.set('pick.lay.' + b.dataset.slide, letter); paint(row); build(); }",
   "function setLay(row, letter) { var b = row.querySelector('input'); if (msMode) msLay[b.dataset.slide] = letter; else store.set('pick.lay.' + b.dataset.slide, letter); paint(row); build(); }")
-js = must_replace(js, "a.href = 'https://claude.ai/artifact/EooMRC9rhebaLnRQzEBvce#slide-' + l[3]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open in the example deck ↗'; acts.appendChild(a);",
-  "if (l[3]) { a.href = 'https://claude.ai/artifact/EooMRC9rhebaLnRQzEBvce#slide-' + l[3]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open in the example deck ↗'; acts.appendChild(a); }")
+js = must_replace(js, "a.href = 'https://claude.ai/artifact/4B4KAmSGX7FNz9VFfLpcxb#slide-' + l[3]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open in the example deck ↗'; acts.appendChild(a);",
+  "if (l[3]) { a.href = 'https://claude.ai/artifact/4B4KAmSGX7FNz9VFfLpcxb#slide-' + l[3]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open in the example deck ↗'; acts.appendChild(a); }")
 js = must_replace(js, "function build() {\n      var on = [], offCore = [], n = 0;", "function build() {\n      if (msMode) return buildMs();\n      var on = [], offCore = [], n = 0;")
 js = must_replace(js, "var row = b.closest('.pk-row'), L = row ? lays(row) : [], c = row ? curLay(row) : null;", "var row = b.closest('.pk-row'), L = row ? lays(row) : [], c = row ? curLay(row) : null;\n        if (row && row.hidden) return;")
 js = must_replace(js, "boxes.forEach(function (b) { b.addEventListener('change', function () { store.set('pick.' + b.dataset.slide, b.checked ? '1' : '0'); build(); }); });",

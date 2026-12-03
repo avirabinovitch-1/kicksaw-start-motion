@@ -4,10 +4,10 @@ The note the discovery call skill writes into the client's Claude Project as "Di
 
 | Document | Link | Made from |
 |---|---|---|
-| Discovery plan (internal) | [Claude page link] | the discovery-plan skill's `templates/Kicksaw Discovery Plan.template.html` (preview: https://claude.ai/artifact/DG9bga86fMsBuVRY5NYu1t) |
+| Discovery plan (internal) | [Claude page link] | the discovery-plan skill's `templates/Kicksaw Discovery Plan.template.html` (preview: https://claude.ai/artifact/UiyiMhrTwbPCm55ST9wq9N) |
 | Requirements list | [Google Sheet link] | Kicksaw Requirements List: Template (https://docs.google.com/spreadsheets/d/16KxtxB65-AcJPVC2YD3unXBe_6rnKyvpTXpvEFs2svM), copied in Drive |
-| Workflow document | [Claude page link] | this skill's `templates/Kicksaw Workflow Document.template.html` (preview: https://claude.ai/artifact/Wf4xButSon8AJ5kshaoTe4) |
-| What we heard | [Claude page link] | this skill's `templates/Kicksaw What We Heard.template.html` (preview: https://claude.ai/artifact/TkQsg9GZsDn7zGq1Vnpcqo) |
+| Workflow document | [Claude page link] | this skill's `templates/Kicksaw Workflow Document.template.html` (preview: https://claude.ai/artifact/7x1yCsRLEChRj5RHs4nHaL) |
+| What we heard | [Claude page link] | this skill's `templates/Kicksaw What We Heard.template.html` (preview: https://claude.ai/artifact/4BghV3thK1iNcDxzK2iJpH) |
 | SOW, and anything else shared | [Drive link] | From sales, through the client's folder |
 | Sales and pre-kickoff calls | [Drive link to what sales shared, if any] | From sales; tl;dv where recorded there |
 | Session notes | discovery-<n>-<topic>-<date>.md in this project | Written by the discovery call skill |

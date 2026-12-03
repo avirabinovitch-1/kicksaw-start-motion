@@ -27,4 +27,4 @@ Introduce the delivery team and start the project on a positive note. Get on the
 
 For the managed services team, the picker has a second path: Managed services, with a Project track (build-first, POC, AVP) and a Traditional MS track (ongoing, backlog-driven). The order form takes the place of the SOW, no commercials appear on any slide, and How we work is built from four picks (how work is planned, priority review, when the client sees finished work, status recap) plus a notes box. A new Status recap slide shows how the client sees progress each week. The SOW project path is unchanged. See section 10 of the skill.
 
-The full method, the three hand-built decks and the design rules are on the Start Motion page, Kickoff stage: https://claude.ai/artifact/7FURp3rBMYHuqmor99zi6S#kickoff
+The full method, the three hand-built decks and the design rules are on the Start Motion page, Kickoff stage: https://claude.ai/artifact/Fn4kRrn6xqKypshRUbjBBE#kickoff

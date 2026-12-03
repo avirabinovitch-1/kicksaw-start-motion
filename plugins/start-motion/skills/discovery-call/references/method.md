@@ -28,4 +28,4 @@ Discovery learns how the client works today and captures it as workflows and req
 - Which workflows need a full diagram and which a short note
 - What stays internal: staffing, commercial and SOW risk
 
-The full method, the example workflow diagrams and requirements lists, and the eight steps are on the Start Motion page, Discovery stage: https://claude.ai/artifact/7FURp3rBMYHuqmor99zi6S#discovery
+The full method, the example workflow diagrams and requirements lists, and the eight steps are on the Start Motion page, Discovery stage: https://claude.ai/artifact/Fn4kRrn6xqKypshRUbjBBE#discovery
