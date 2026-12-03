@@ -6,21 +6,25 @@ How the kit puts a decision in front of a client. Used by `/start-motion:decisio
 
 The standard, in Avi's words (Dec 2, 2026): you should be able to talk to the specifics and the technicalities, but at the end of the day the client gets four things. Here are the options. Here is what we recommend. Here is why we recommend it. Here are your trade-offs.
 
+## Where the decision comes from
+
+The consultant explains the decision in their own words: what the client has to choose, the options, what we recommend and why, the trade-offs, who decides. `/start-motion:decision` opens with a card that says what to cover, then shows it back on a review card with where each line came from (the consultant, the project, or Claude's suggestion). The project is where what they said gets checked. An option or a recommendation the consultant did not give is a suggestion until they add it. The consultant picks the slide layout on the review card.
+
 ## The four things on every slide
 
 - **The options.** Two to four real ways to do it, side by side. Every option is something Kicksaw would build; never add one only to make ours look better. Each has a picture: a Salesforce screen when there is one, a diagram when there is not. An option goes without a picture only when there is truly nothing to draw.
 - **What we recommend.** One option. It is always Option A, first on the left, in navy, with the "Kicksaw recommends" badge. The slide title states it ("Duplicate leads: warn reps, don't block them").
 - **Why we recommend it.** One plain sentence on that option, in terms of the client's own work, not the technology.
-- **The trade-offs.** The recommended option carries its own Trade-off line: what our pick costs the client. Every other option carries one Pro and one Con. Every option carries the two levels below.
+- **The trade-offs.** The recommended option carries its own Trade-off line: what our pick costs the client. Every other option carries one Pro and one Con. Every option carries Change for the team, and Level of effort when the consultant wants it on the slide.
 
 The line above the title reads "DECISION NEEDED · [who decides] · BY [date]". Who decides is a role or a name the client would recognize. The date is the day the answer is needed to keep the work moving; if nobody has set one, ask the SC, and leave "BY [date]" off when there is none.
 
-## The two levels
+## The levels
 
-Both are shown as Low, Medium or High, as a three-step meter with the word beside it. Never a color alone.
+Each is shown as Low, Medium or High, as a three-step meter with the word beside it. Never a color alone.
 
-- **Level of effort.** How much work the option is for Kicksaw to build. It is sized in hours, and the hours never go on the slide or in its notes. Take it from the option's line on the Decisions tab when the SA has set it. When the SA has not, give your own first read from the design and the org, and tell the SC in the chat that the SA needs to confirm it before the slide is shown.
-- **Change for the team.** How much the client's people have to do differently: new steps, new habits, training.
+- **Level of effort.** Optional. How much work the option is for Kicksaw to build. The consultant says whether it goes on the slide; when they did not give one at the start, ask, and never guess one onto the slide. It is sized in hours, and the hours never go on the slide or in its notes. Take it from what the consultant said or from the option's line on the Decisions tab when the SA has set it. When it is wanted and nobody has set it, give your own first read from the design and the org, and tell the SC in the chat that the SA needs to confirm it before the slide is shown. When it is left off, remove the Level of effort row from every option on the slide; if one option has it, every option has it.
+- **Change for the team.** On every slide. How much the client's people have to do differently: new steps, new habits, training.
 - **A third row,** only when it helps this decision: how fast something happens, what it means for sales, a risk to data. If one option has it, every option has it. Its value can be a level or a short word ("Minutes", "Hours").
 
 ## When a question gets the slide

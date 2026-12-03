@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-02 (no version change): Client decisions start with the consultant explaining the decision
+
+Avi (Dec 2): the consultant is where the decision comes from, so the command needs a good way to ask them for it, in the same kind of card the other stages use, and they need to pick the slide layout along the way.
+
+- `/start-motion:decision` now runs in three steps the SC can see: Explain it, Check it, Build it.
+- New opening card, `skills/decision/references/decision-start.html`: says what to cover (the decision, the options, what we recommend and why, the trade-offs, who decides and by when, level of effort if they have it) and gives one box to explain it in their own words. Skipped when the request already explains the decision.
+- New review card, `skills/decision/references/decision-review.html`: the decision sorted into the slide, each line marked From you, From the project or Suggested by Claude. The SC edits any line, moves the recommendation, sets the levels and picks the layout (side by side or recommendation first).
+- If Claude sees another real option, it raises it as a suggestion. It is on the slide only when the SC adds it.
+- Level of effort is now optional on the slide. When the SC did not give one, the card asks whether to include it; it is never guessed onto the slide. Change for the team stays on every slide.
+- `shared/decision-slide.md` and the skill's `method.md` say the same.
+
 ## 2026-12-02 (no version change): Client decisions, a slide for any time a client has to choose
 
 DJ asked (Dec 2) where the method covers client decisions: the options, what Kicksaw recommends, the impact, the trade-offs. Avi set the standard the same day: the consultant can talk to the specifics, and the client gets four things: the options, what we recommend, why we recommend it, and the trade-offs. Not yet run on a client.
