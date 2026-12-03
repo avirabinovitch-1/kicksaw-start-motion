@@ -1,0 +1,50 @@
+<h2 class="sr-only">Opening card for the client decision command: what to tell Claude about the decision, one box to explain it in your own words, and a Send button.</h2>
+<style>
+.ds{--t-bg:#E5F1F8;--t-bd:#0072ba;--t-tx:#005485;padding:.5rem 0}
+[data-mode="dark"] .ds{--t-bg:#005485;--t-bd:#85B7EB;--t-tx:#E5F1F8}
+@media (prefers-color-scheme:dark){:root:not([data-mode]) .ds{--t-bg:#005485;--t-bd:#85B7EB;--t-tx:#E5F1F8}}
+.ds-q{font-size:14px;font-weight:500;margin:14px 0 6px;display:block}
+.ds-h{font-size:13px;color:var(--text-secondary);line-height:1.5;margin:0 0 6px}
+.ds-need{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0 4px}
+.ds-n{display:flex;gap:10px;align-items:flex-start;border:0.5px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--surface-2);font-size:13px;line-height:1.45}
+.ds-n i{font-size:18px;color:var(--t-bd);flex:none;margin-top:1px}
+.ds-n b{font-weight:500;display:block;font-size:14px}
+.ds-n span{color:var(--text-secondary)}
+.ds-opt{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--surface-1);color:var(--text-secondary);margin-left:6px;font-weight:400}
+.ds textarea{width:100%;min-height:130px;line-height:1.55;font-size:14px;box-sizing:border-box}
+.ds-err{font-size:13px;color:var(--text-danger);margin:6px 0 0}
+</style>
+<div class="ds">
+<div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:0.5px solid var(--border);margin-bottom:14px;flex-wrap:wrap"><span style="width:10px;height:10px;border-radius:2px;background:var(--t-bd)" aria-hidden="true"></span><span id="cl" style="font-size:16px;font-weight:500"></span><code style="font-size:12px;padding:2px 7px;border-radius:var(--radius);background:var(--surface-1);color:var(--text-secondary)">/decision</code><span style="margin-left:auto;font-size:13px;color:var(--text-secondary)">Step 1 of 2 · Explain it</span></div>
+<div style="font-size:15px;font-weight:500;margin:0 0 4px">Tell me about the decision, the way you would explain it to a colleague</div>
+<p class="ds-h">It does not need to be tidy. I sort it into the slide, check it against the project, and ask you only for what is missing.</p>
+<div class="ds-need" aria-label="What to include">
+<div class="ds-n"><i class="ti ti-help-circle" aria-hidden="true"></i><div><b>The decision</b><span>What the client has to choose, and why it has come up now</span></div></div>
+<div class="ds-n"><i class="ti ti-arrows-split" aria-hidden="true"></i><div><b>The options</b><span>Each way we could do it, in a line or two</span></div></div>
+<div class="ds-n"><i class="ti ti-thumb-up" aria-hidden="true"></i><div><b>What we recommend, and why</b><span>The reason in terms of the client's work</span></div></div>
+<div class="ds-n"><i class="ti ti-scale" aria-hidden="true"></i><div><b>The trade-offs</b><span>What each option costs the client or their team</span></div></div>
+<div class="ds-n"><i class="ti ti-user-check" aria-hidden="true"></i><div><b>Who decides, and by when</b><span>A name or role, and the date the work needs an answer</span></div></div>
+<div class="ds-n"><i class="ti ti-gauge" aria-hidden="true"></i><div><b>Level of effort<span class="ds-opt">Optional</span></b><span>Hours or a rough size per option, if you have it</span></div></div>
+</div>
+<label class="ds-q" for="tx">The decision, in your words</label>
+<textarea id="tx" placeholder="Steve needs to decide where booking details go after a deal closes. He wants them on the account. We think they should stay on the opportunity, because a renewal would overwrite the old contract terms. Copying them is about 10 hours; leaving them is nothing. We need his answer by Friday."></textarea>
+<div id="err" class="ds-err" hidden></div>
+<p class="ds-h" style="margin-top:8px">If it came up on a call, in Slack or on a story, say where and I will read it. If you are not sure of all the options, say so and I will suggest some.</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap">
+<span style="font-size:13px;color:var(--text-secondary)">Next: I show it back the way the slide will read, you pick a layout, and I build it.</span>
+<button id="goBtn" style="background:var(--t-bd);color:var(--t-bg);border-color:var(--t-bd)">Send to Claude ↗</button>
+</div>
+<div id="out" hidden style="font-size:13px;white-space:pre-wrap;margin-top:8px"></div>
+</div>
+<script>
+var CFG={client:'Tidewell Solar'};
+function emit(m){if(typeof sendPrompt==='function'){sendPrompt(m);return}var o=document.getElementById('out');o.hidden=false;o.textContent='Copy this into the chat:\n'+m}
+var cl=(CFG.client||'').trim();
+document.getElementById('cl').textContent=cl||'Client decision';
+function bad(t){var e=document.getElementById('err');e.textContent=t;e.hidden=!t}
+document.getElementById('tx').addEventListener('input',function(){bad('')});
+document.getElementById('goBtn').onclick=function(){
+var t=document.getElementById('tx').value.trim();
+if(t.length<25){bad('Tell me a little more about the decision, or where it was discussed.');document.getElementById('tx').focus();return}
+emit('Decision'+(cl?' for '+cl:'')+' · /decision\n'+t)};
+</script>
