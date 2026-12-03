@@ -39,12 +39,12 @@ Tell me about the decision, the way you would explain it to a colleague. It help
 - the trade-offs: what each option costs them
 - who decides, and by when
 - the level of effort per option, if you have it (optional)
-If it was discussed on a call, in Slack or on a story, tell me where and I will read it.
+If it was discussed on a call, in Slack or on a story, tell me where and I will read it. If you are not sure of all the options, say so and I will suggest some.
 ```
 
 ## 2. Check and build: sort what they said, check it, show it back once
 
-Sort what the SC said into the slide: the title, who decides and by when, the options, which one we recommend, Why and Trade-off for our pick, a Pro and a Con for each other option, the two levels, and the picture each option will carry. Keep the SC's own words where they fit a line.
+Sort what the SC said into the slide: the title, who decides and by when, the options, which one we recommend, Why and Trade-off for our pick, a Pro and a Con for each other option, the levels, and the picture each option will carry. Keep the SC's own words where they fit a line.
 
 Then read, without asking, to check it and fill the gaps:
 
@@ -58,7 +58,7 @@ Rules for this step:
 
 - **Every line carries where it came from:** `you` (the SC said it), `project` (a source you can name), or `claude` (your own suggestion). Nothing you suggested is ever shown as the SC's.
 - **A third real option.** If you see a way to do it that the SC did not give, and Kicksaw would build it, raise it. It goes on the card as a suggestion that is not on the slide until the SC adds it. If the SC said they are not sure of the options, suggest the options and leave the choice of recommendation to them. Never add an option only to make ours look better.
-- **The recommendation is the SC's.** When they gave one, use it. When they did not, say what you would lean to and why as a suggestion, and the SC picks. A slide never goes out without one.
+- **The recommendation is the SC's.** When they gave one, use it. When they did not, put the option you would lean to first with `recSrc:'claude'`, so the card marks the recommendation as your suggestion, and the SC keeps it or picks another. A slide never goes out without one.
 - **Level of effort is optional.** When the SC gave it (hours or a size), turn it into Low, Medium or High and show it. When they did not, do not guess one: the card asks whether they want it on the slide, with "Leave it off" already picked. Hours never go on the slide.
 - **Change for the team** is on every slide. Give your first read when the SC did not say, marked as yours.
 - **Where the project disagrees with the SC,** say so in one line above the card ("The Decisions tab has this as D-09 with a lean to blocking; you said warn. I used yours."), and use what the SC said.
@@ -67,6 +67,7 @@ Rules for this step:
 **In Claude chat or Cowork, when you can show an interactive visual,** show the review card: `references/decision-review.html`. Write one line above it saying what is missing or what you added ("Two options from you, and I see a third worth a look. Still needed: the trade-off on our pick."). Change only the `CFG` line at the top of its script:
 
 - `client`, `title` (states the recommendation), `who`, `by` (`''` when not given)
+- `recSrc`: `'you'` when the SC gave the recommendation, `'claude'` when it is your suggestion
 - `layout`: your suggestion, `'cards'` (side by side) or `'first'` (recommendation first). It is already picked on the card; the SC changes it with one click or leaves it.
 - `checked`: one short phrase naming what you checked it against ("Sprint 2 refinement (Nov 4), TS-27 and the duplicate rule in the org"); `''` when you could reach nothing.
 - `options`: one per option, the recommendation first. Each has `name`, `src` (`'you'`, `'project'` or `'claude'`), `rec` (true on one), `desc` (one line on what it is), `lines` (for the recommendation `{k:'Why'}` and `{k:'Trade-off'}`, for the others `{k:'Pro'}` and `{k:'Con'}`, each with `t` the text and `src`; leave `t` empty when you have nothing the SC or a source supports, and the card shows a box for it), `effort` (`'Low'`, `'Medium'`, `'High'`, or `''` when the SC gave none) and `change` (always set, your first read when the SC did not say). An option with `src:'claude'` is shown as a suggestion with an "Add this option" button.

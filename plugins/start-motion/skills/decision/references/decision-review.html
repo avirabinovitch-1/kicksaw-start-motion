@@ -58,7 +58,7 @@
 <div id="out" hidden style="font-size:13px;white-space:pre-wrap;margin-top:8px"></div>
 </div>
 <script>
-var CFG={client:'Tidewell Solar',title:'Duplicate leads: warn reps, don’t block them',who:'Dana, sales operations',by:'',layout:'cards',checked:'Sprint 2 refinement (Nov 4), TS-27 and the duplicate rule in the org',
+var CFG={client:'Tidewell Solar',recSrc:'you',title:'Duplicate leads: warn reps, don’t block them',who:'Dana, sales operations',by:'',layout:'cards',checked:'Sprint 2 refinement (Nov 4), TS-27 and the duplicate rule in the org',
 options:[
 {name:'Warn and allow the save',src:'you',rec:true,desc:'The rep sees the possible matches and can still save.',lines:[{k:'Why',t:'Reps keep moving on the call.',src:'you'},{k:'Trade-off',t:'',src:''}],effort:'',change:'Low'},
 {name:'Block the save',src:'you',rec:false,desc:'Salesforce stops a rep from saving a lead that matches one.',lines:[{k:'Pro',t:'No new duplicates get created.',src:'claude'},{k:'Con',t:'Reps stop mid-call to find the match.',src:'you'}],effort:'',change:'High'},
@@ -68,7 +68,7 @@ function $(i){return document.getElementById(i)}
 function emit(m){if(typeof sendPrompt==='function'){sendPrompt(m);return}var o=$('out');o.hidden=false;o.textContent='Copy this into the chat:\n'+m}
 var O=CFG.options.map(function(o){return{o:o,inc:o.src!=='claude',rec:!!o.rec,effort:o.effort||'',change:o.change||''}});
 var lay=CFG.layout==='first'?'first':'cards',LV=['Low','Medium','High'];
-var given=O.some(function(x){return x.effort}),loe=given;
+var given=O.some(function(x){return x.effort}),loe=given,recMine=CFG.recSrc!=='claude';
 $('loeBox').hidden=given;
 function tag(s){return s==='claude'?'<span class="dr-tag cl">Suggested by Claude</span>':s==='project'?'<span class="dr-tag">From the project</span>':''}
 function chips(i,f,v){return LV.map(function(l){return '<button type="button" class="dr-chip" data-i="'+i+'" data-f="'+f+'" data-v="'+l+'" aria-pressed="'+(v===l)+'">'+l+'</button>'}).join('')}
@@ -78,7 +78,7 @@ function draw(){
 var inc=order(),h='';
 O.slice().sort(function(p,q){return(q.inc&&q.rec?2:q.inc?1:0)-(p.inc&&p.rec?2:p.inc?1:0)}).forEach(function(x){
 var i=O.indexOf(x),o=x.o,pos=inc.indexOf(x),let=pos>=0?'ABCD'.charAt(pos):'+';
-h+='<div class="dr-o'+(x.inc&&x.rec?' rec':'')+(x.inc?'':' off')+'"><div class="dr-top"><span class="dr-let">'+let+'</span><span class="dr-name">'+esc(o.name)+'</span>'+(x.inc&&x.rec?'<span class="dr-badge">Kicksaw recommends</span>':'')+tag(o.src)+'<span style="margin-left:auto;display:flex;gap:6px">'+(x.inc&&!x.rec?'<button type="button" class="dr-chip" data-rec="'+i+'">Recommend this</button>':'')+(o.src==='claude'?'<button type="button" class="dr-chip" data-inc="'+i+'">'+(x.inc?'Leave it out':'Add this option')+'</button>':'')+'</span></div>';
+h+='<div class="dr-o'+(x.inc&&x.rec?' rec':'')+(x.inc?'':' off')+'"><div class="dr-top"><span class="dr-let">'+let+'</span><span class="dr-name">'+esc(o.name)+'</span>'+(x.inc&&x.rec?'<span class="dr-badge">Kicksaw recommends</span>'+(recMine?'':tag('claude')):'')+(o.src==='claude'&&x.rec&&!recMine?'':tag(o.src))+'<span style="margin-left:auto;display:flex;gap:6px">'+(x.inc&&!x.rec?'<button type="button" class="dr-chip" data-rec="'+i+'">Recommend this</button>':'')+(o.src==='claude'?'<button type="button" class="dr-chip" data-inc="'+i+'">'+(x.inc?'Leave it out':'Add this option')+'</button>':'')+'</span></div>';
 h+='<div class="dr-l" style="color:var(--text-secondary)">'+esc(o.desc)+'</div>';
 if(x.inc){(x.rec?['Why','Trade-off']:['Pro','Con']).forEach(function(k,n){var l=line(x,k,n);
 h+='<div class="dr-l"><span class="dr-k">'+k+'</span>'+(l.t&&!l.mine?'<span>'+esc(l.t)+'</span> '+tag(l.src):'<input type="text" data-line="'+i+'" data-n="'+n+'" value="'+esc(l.t)+'" placeholder="Missing. One line, or leave it and I will draft it" style="flex:1">')+'</div>'});
@@ -91,7 +91,7 @@ $('loeN').setAttribute('aria-pressed',!loe);$('loeY').setAttribute('aria-pressed
 $('foot').textContent=n+' options · '+(lay==='cards'?'side by side':'recommendation first')+(loe?'':' · no level of effort')}
 function keep(){document.querySelectorAll('#opts input[data-line]').forEach(function(e){var x=O[+e.dataset.line],l=x.o.lines[+e.dataset.n];l.mine=true;l.t=e.value;l.src='you'})}
 $('opts').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;keep();
-if(b.dataset.rec){O.forEach(function(x,i){x.rec=i===+b.dataset.rec})}
+if(b.dataset.rec){recMine=true;O.forEach(function(x,i){x.rec=i===+b.dataset.rec})}
 else if(b.dataset.inc){var x=O[+b.dataset.inc];x.inc=!x.inc;if(!x.inc&&x.rec){x.rec=false;var f=O.filter(function(y){return y.inc})[0];if(f)f.rec=true}}
 else if(b.dataset.f){var y=O[+b.dataset.i];y[b.dataset.f]=y[b.dataset.f]===b.dataset.v?'':b.dataset.v}
 $('err').hidden=true;draw()});
@@ -105,7 +105,7 @@ if(inc.length<2)return bad('A decision slide needs at least two options.');
 if(!$('who').value.trim())return bad('Add who decides.');
 var draft=[];
 var m='Decision'+(CFG.client?' for '+CFG.client:'')+' · /decision · build\nTitle: '+$('ti').value.trim()+'\nWho decides: '+$('who').value.trim()+' · By: '+($('by').value.trim()||'no date')+'\nLayout: '+(lay==='cards'?'side by side':'recommendation first')+' · Level of effort on the slide: '+(loe?'yes':'no');
-inc.forEach(function(x,p){m+='\n'+'ABCD'.charAt(p)+' · '+x.o.name+(x.rec?' (our recommendation)':'')+(x.o.src==='claude'?' [your suggestion, added by me]':'');
+inc.forEach(function(x,p){m+='\n'+'ABCD'.charAt(p)+' · '+x.o.name+(x.rec?' (our recommendation'+(recMine?'':', your suggestion, I kept it')+')':'')+(x.o.src==='claude'?' [your suggestion, added by me]':'');
 (x.rec?['Why','Trade-off']:['Pro','Con']).forEach(function(k,n){var l=line(x,k,n),t=(l.t||'').trim();if(!t)draft.push(k+' for '+x.o.name);m+='\n  '+k+': '+(t||'(draft it)')});
 if(loe&&!x.effort)draft.push('Level of effort for '+x.o.name);
 m+='\n  Change for the team: '+(x.change||'(your read)')+(loe?' · Level of effort: '+(x.effort||'(your first read, for the SA to confirm)'):'')});
