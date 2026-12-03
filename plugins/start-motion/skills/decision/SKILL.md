@@ -13,7 +13,9 @@ The consultant can talk to the specifics and the technicalities in the room. The
 
 ## Where the decision comes from
 
-The consultant. They were in the room, they know what the client is choosing between and what Kicksaw would do. The project (the Decisions tab, the stories, the design, the calls, the org) is where you check what they said and find what they left out. Three steps, and the SC sees which one they are on: Explain it, Check it, Build it.
+The consultant. They were in the room, they know what the client is choosing between and what Kicksaw would do. The project (the Decisions tab, the stories, the design, the calls, the org) is where you check what they said and find what they left out. Two steps for the SC, and they see which one they are on: Explain it, then Check and build. Keep it short for them: one box to explain, one card to check, then the slide. Ask only for what is missing.
+
+The client is the Claude Project the SC is working in. Take the client's name from the Project (its name, its Discovery documents note, its folder). Never ask the SC which client it is when they are in a client's Project. Only when the session is in no client's Project and the request names none, ask in one line before anything else.
 
 Read `references/method.md` and `references/decision-slide.md` in this skill's folder at the start of every run. The second is the standard: the four things every slide carries, the test for when a question gets a slide, the layouts and the rules.
 
@@ -23,9 +25,9 @@ Read `references/method.md` and `references/decision-slide.md` in this skill's f
 
 **Otherwise, in Claude chat or Cowork, when you can show an interactive visual,** show the opening card: `references/decision-start.html`. Write one line above it ("Tell me about the decision and I will turn it into the slide.") and change only the `CFG` line at the top of its script:
 
-- `client`: the client's name when the request or the Project gives it; `''` when it does not, and the card asks for it.
+- `client`: the client's name, from the Project.
 
-The card tells the SC what to cover (the decision, the options, what we recommend and why, the trade-offs, who decides and by when, and the level of effort if they have it), gives them one box to explain it in their own words, and sends it back as a message that starts "Decision for [Client] · /decision". Never turn the box into a form with a field per item; the SC explains it the way they would to a colleague and you do the sorting.
+The card tells the SC what to cover (the decision, the options, what we recommend and why, the trade-offs, who decides and by when, and the level of effort if they have it) and gives them one box to explain it in their own words. That is all it asks. It sends back a message that starts "Decision for [Client] · /decision". Never add fields to it; the SC explains it the way they would to a colleague and you do the sorting. If they say where it was discussed, read it. If they say they are not sure of the options, suggest some.
 
 **Where no visual can be shown,** ask in the chat, in this shape, and wait:
 
@@ -40,7 +42,7 @@ Tell me about the decision, the way you would explain it to a colleague. It help
 If it was discussed on a call, in Slack or on a story, tell me where and I will read it.
 ```
 
-## 2. Check it: sort what they said, check it, show it back
+## 2. Check and build: sort what they said, check it, show it back once
 
 Sort what the SC said into the slide: the title, who decides and by when, the options, which one we recommend, Why and Trade-off for our pick, a Pro and a Con for each other option, the two levels, and the picture each option will carry. Keep the SC's own words where they fit a line.
 
@@ -55,21 +57,21 @@ Then read, without asking, to check it and fill the gaps:
 Rules for this step:
 
 - **Every line carries where it came from:** `you` (the SC said it), `project` (a source you can name), or `claude` (your own suggestion). Nothing you suggested is ever shown as the SC's.
-- **A third real option.** If you see a way to do it that the SC did not give, and Kicksaw would build it, raise it. It goes on the card as a suggestion that is not on the slide until the SC adds it. If the SC ticked "Suggest some for me to react to", suggest the options and leave the choice of recommendation to them. Never add an option only to make ours look better.
+- **A third real option.** If you see a way to do it that the SC did not give, and Kicksaw would build it, raise it. It goes on the card as a suggestion that is not on the slide until the SC adds it. If the SC said they are not sure of the options, suggest the options and leave the choice of recommendation to them. Never add an option only to make ours look better.
 - **The recommendation is the SC's.** When they gave one, use it. When they did not, say what you would lean to and why as a suggestion, and the SC picks. A slide never goes out without one.
-- **Level of effort is optional.** When the SC gave it (hours or a size), turn it into Low, Medium or High and show it. When they did not, do not guess one: ask on the card whether they want it on the slide. Hours never go on the slide.
+- **Level of effort is optional.** When the SC gave it (hours or a size), turn it into Low, Medium or High and show it. When they did not, do not guess one: the card asks whether they want it on the slide, with "Leave it off" already picked. Hours never go on the slide.
 - **Change for the team** is on every slide. Give your first read when the SC did not say, marked as yours.
 - **Where the project disagrees with the SC,** say so in one line above the card ("The Decisions tab has this as D-09 with a lean to blocking; you said warn. I used yours."), and use what the SC said.
 - **Apply the test** in `references/decision-slide.md`. When it fails (one sensible answer, or ours to decide), say so in one line and say what to do in its place: the one line to put to the client, or logging it as our call. Build the slide only if the SC says to build it anyway.
 
-**In Claude chat or Cowork, when you can show an interactive visual,** show the review card: `references/decision-review.html`. Write one or two lines above it saying what you checked and what is missing ("Sorted. Two options from you, and I see a third worth a look. Still needed: the trade-off on our pick and a date."). Change only the `CFG` line at the top of its script:
+**In Claude chat or Cowork, when you can show an interactive visual,** show the review card: `references/decision-review.html`. Write one line above it saying what is missing or what you added ("Two options from you, and I see a third worth a look. Still needed: the trade-off on our pick."). Change only the `CFG` line at the top of its script:
 
 - `client`, `title` (states the recommendation), `who`, `by` (`''` when not given)
-- `layout`: your suggestion, `'cards'` (side by side) or `'first'` (recommendation first)
-- `options`: one per option, the recommendation first. Each has `name`, `src` (`'you'`, `'project'` or `'claude'`), `rec` (true on one), `desc` (one line on what it is), `lines` (for the recommendation `{k:'Why'}` and `{k:'Trade-off'}`, for the others `{k:'Pro'}` and `{k:'Con'}`, each with `t` the text and `src`; leave `t` empty when you have nothing a source supports, and the card marks it Missing), `effort` and `change` (`'Low'`, `'Medium'`, `'High'` or `''`), and `pic` (the screen or diagram you will draw). An option with `src:'claude'` is shown as a suggestion with an "Add this option" button.
-- `found`: up to four short lines on what you found in the project, each one something the SC could open. A client quote is cited with speaker, call and time.
+- `layout`: your suggestion, `'cards'` (side by side) or `'first'` (recommendation first). It is already picked on the card; the SC changes it with one click or leaves it.
+- `checked`: one short phrase naming what you checked it against ("Sprint 2 refinement (Nov 4), TS-27 and the duplicate rule in the org"); `''` when you could reach nothing.
+- `options`: one per option, the recommendation first. Each has `name`, `src` (`'you'`, `'project'` or `'claude'`), `rec` (true on one), `desc` (one line on what it is), `lines` (for the recommendation `{k:'Why'}` and `{k:'Trade-off'}`, for the others `{k:'Pro'}` and `{k:'Con'}`, each with `t` the text and `src`; leave `t` empty when you have nothing the SC or a source supports, and the card shows a box for it), `effort` (`'Low'`, `'Medium'`, `'High'`, or `''` when the SC gave none) and `change` (always set, your first read when the SC did not say). An option with `src:'claude'` is shown as a suggestion with an "Add this option" button.
 
-On the card the SC edits any line, sets who decides and the date, moves the recommendation, adds or leaves out your suggested option, sets the levels, ticks whether level of effort is on the slide, and **picks the slide layout** (side by side, or recommendation first; four options only fit recommendation first). "Build the slide" sends back a message that starts "Decision for [Client] · /decision · build" with everything as they left it.
+The card shows the decision the way the slide will read. Lines the SC gave are shown plain; anything else is marked "From the project" or "Suggested by Claude". It asks only for what is missing, and a missing line can be left for you to draft. The SC can move the recommendation, add your suggested option, set the levels, answer the level of effort question, **pick the slide layout**, and write any other change in one line. "Build the slide" sends back a message that starts "Decision for [Client] · /decision · build". Build from it straight away. Do not show a third card or ask again.
 
 **Where no visual can be shown,** show the same thing in this shape, and wait:
 
@@ -88,13 +90,13 @@ B · [name] [from you]
   Change for the team: [level]   Level of effort: [...]
 
 Also worth a look (my suggestion, not on the slide unless you say so): [name], [one line].
-Found in the project: [D-09 · Sprint 2 refinement, Nov 4 · TS-27].
+Checked against: [D-09 · Sprint 2 refinement, Nov 4 · TS-27].
 Still needed: [the trade-off on A · the date].
 Do you want level of effort on the slide? You did not give one.
 Which layout: side by side, or recommendation first?
 ```
 
-When the build message comes back with "Still missing, draft these and show me", draft those lines from the sources, show them in the chat with where each came from, and build once the SC says yes. Any Level of effort the SC asked for and nobody has set goes to the SA: build the slide with your first read and tell the SC the SA needs to confirm it before the slide is shown.
+When the build message ends with "Draft these and tell me what you wrote", draft those lines from the sources, build the slide, and list what you drafted in the reply so the SC can change it. Do not stop to ask first. Any Level of effort the SC asked for and nobody has set is your first read: say in the reply that the SA needs to confirm it before the slide is shown.
 
 ## 3. Build the slide
 
