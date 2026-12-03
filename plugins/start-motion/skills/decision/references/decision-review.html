@@ -9,7 +9,7 @@
 .dr-o.rec{border:2px solid var(--t-bd);padding:9px 13px}
 .dr-o.off{background:var(--surface-1)}
 .dr-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
-.dr-let{width:24px;height:24px;border-radius:50%;background:var(--surface-1);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex:none}
+.dr-let{width:24px;height:24px;border-radius:50%;background:var(--surface-0);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex:none}
 .rec .dr-let{background:var(--n-bg);color:var(--n-tx)}
 .dr-name{font-size:15px;font-weight:500}
 .dr-badge{font-size:11px;font-weight:500;padding:2px 9px;border-radius:999px;background:var(--n-bg);color:var(--n-tx)}
@@ -71,14 +71,17 @@ var lay=CFG.layout==='first'?'first':'cards',LV=['Low','Medium','High'];
 var given=O.some(function(x){return x.effort}),loe=given,recMine=CFG.recSrc!=='claude';
 $('loeBox').hidden=given;
 function tag(s){return s==='claude'?'<span class="dr-tag cl">Suggested by Claude</span>':s==='project'?'<span class="dr-tag">From the project</span>':''}
-function chips(i,f,v){return LV.map(function(l){return '<button type="button" class="dr-chip" data-i="'+i+'" data-f="'+f+'" data-v="'+l+'" aria-pressed="'+(v===l)+'">'+l+'</button>'}).join('')}
+var CH='font-size:12px;padding:3px 10px;border-radius:999px;height:auto;min-height:0;line-height:1.4;',ON='background:var(--t-bg);border-color:var(--t-bd);color:var(--t-tx);',CK='<i class="ti ti-check" style="font-size:12px;margin-right:4px" aria-hidden="true"></i>',LAY='border-radius:12px;display:flex;gap:12px;align-items:center;text-align:left;height:auto;white-space:normal;line-height:1.4;font-size:13px;';
+function chips(i,f,v){return LV.map(function(l){return '<button type="button" class="dr-chip" style="'+CH+(v===l?ON:'')+'" data-i="'+i+'" data-f="'+f+'" data-v="'+l+'" aria-pressed="'+(v===l)+'">'+(v===l?CK:'')+l+'</button>'}).join('')}
+function pick(b,on,t){b.setAttribute('aria-pressed',on);b.style.cssText=CH+(on?ON:'');b.innerHTML=(on?CK:'')+t}
+function tile(b,on){b.setAttribute('aria-pressed',on);b.style.cssText=LAY+(on?'border:2px solid var(--t-bd);padding:9px 11px;'+ON:'border:0.5px solid var(--border-strong);padding:10px 12px;background:var(--surface-2);')+(b.disabled?'opacity:.5;cursor:default;':'')}
 function order(){var a=O.filter(function(x){return x.inc});a.sort(function(p,q){return(q.rec?1:0)-(p.rec?1:0)});return a}
 function line(x,k,n){var ls=x.o.lines=x.o.lines||[];return ls.filter(function(z){return z.k===k})[0]||ls[n]||(ls[n]={k:k,t:'',src:''})}
 function draw(){
 var inc=order(),h='';
 O.slice().sort(function(p,q){return(q.inc&&q.rec?2:q.inc?1:0)-(p.inc&&p.rec?2:p.inc?1:0)}).forEach(function(x){
 var i=O.indexOf(x),o=x.o,pos=inc.indexOf(x),let=pos>=0?'ABCD'.charAt(pos):'+';
-h+='<div class="dr-o'+(x.inc&&x.rec?' rec':'')+(x.inc?'':' off')+'"><div class="dr-top"><span class="dr-let">'+let+'</span><span class="dr-name">'+esc(o.name)+'</span>'+(x.inc&&x.rec?'<span class="dr-badge">Kicksaw recommends</span>'+(recMine?'':tag('claude')):'')+(o.src==='claude'&&x.rec&&!recMine?'':tag(o.src))+'<span style="margin-left:auto;display:flex;gap:6px">'+(x.inc&&!x.rec?'<button type="button" class="dr-chip" data-rec="'+i+'">Recommend this</button>':'')+(o.src==='claude'?'<button type="button" class="dr-chip" data-inc="'+i+'">'+(x.inc?'Leave it out':'Add this option')+'</button>':'')+'</span></div>';
+h+='<div class="dr-o'+(x.inc&&x.rec?' rec':'')+(x.inc?'':' off')+'"><div class="dr-top"><span class="dr-let">'+let+'</span><span class="dr-name">'+esc(o.name)+'</span>'+(x.inc&&x.rec?'<span class="dr-badge">Kicksaw recommends</span>'+(recMine?'':tag('claude')):'')+(o.src==='claude'&&x.rec&&!recMine?'':tag(o.src))+'<span style="margin-left:auto;display:flex;gap:6px">'+(x.inc&&!x.rec?'<button type="button" class="dr-chip" style="'+CH+'" data-rec="'+i+'">Recommend this</button>':'')+(o.src==='claude'?'<button type="button" class="dr-chip" style="'+CH+'" data-inc="'+i+'">'+(x.inc?'Leave it out':'Add this option')+'</button>':'')+'</span></div>';
 h+='<div class="dr-l" style="color:var(--text-secondary)">'+esc(o.desc)+'</div>';
 if(x.inc){(x.rec?['Why','Trade-off']:['Pro','Con']).forEach(function(k,n){var l=line(x,k,n);
 h+='<div class="dr-l"><span class="dr-k">'+k+'</span>'+(l.t&&!l.mine?'<span>'+esc(l.t)+'</span> '+tag(l.src):'<input type="text" data-line="'+i+'" data-n="'+n+'" value="'+esc(l.t)+'" placeholder="Missing. One line, or leave it and I will draft it" style="flex:1">')+'</div>'});
@@ -86,8 +89,8 @@ h+='<div class="dr-lv"><span class="dr-lvg">Change for the team '+chips(i,'chang
 h+='</div>'});
 $('opts').innerHTML=h;
 var n=inc.length;$('layF').disabled=n<2;$('layC').disabled=n>3;if(n>3)lay='first';
-$('layC').setAttribute('aria-pressed',lay==='cards');$('layF').setAttribute('aria-pressed',lay==='first');
-$('loeN').setAttribute('aria-pressed',!loe);$('loeY').setAttribute('aria-pressed',loe);
+tile($('layC'),lay==='cards');tile($('layF'),lay==='first');
+pick($('loeN'),!loe,'Leave it off');pick($('loeY'),loe,'Add it');
 $('foot').textContent=n+' options · '+(lay==='cards'?'side by side':'recommendation first')+(loe?'':' · no level of effort')}
 function keep(){document.querySelectorAll('#opts input[data-line]').forEach(function(e){var x=O[+e.dataset.line],l=x.o.lines[+e.dataset.n];l.mine=true;l.t=e.value;l.src='you'})}
 $('opts').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;keep();
