@@ -37,7 +37,7 @@ See every template rendered in the **Kicksaw Kickoff Deck Library** deck: https:
 | timeline | The plan | A | Default: Gantt bars on a month grid, go-live diamond | 4 to 7 phases |
 | timeline-b | The plan | B | Phase band with three milestones; dates still rough | 3 to 5 phases |
 | timeline-c | Discovery calendar | C | Week by week; discovery or any phase under six weeks | 2 to 6 weeks |
-| how-we-work | How we work | A | Default: the project path (Discover, Confirm, a sprint loop of Plan, Build, Demo, Feedback, Test, Go live) and one example user story in a navy band | Sprint count and length from the SOW; 3 acceptance criteria |
+| how-we-work | How we work | A | Default: the project path (Discover, Confirm, a sprint circle numbered Plan, Build, Demo, Feedback, then Test and Go live) and one example user story in a navy band | Sprint count and length from the SOW; 3 acceptance criteria |
 | how-we-work-b | How we work | B | A cycle; clients new to agile | 4 steps |
 | terms | Salesforce terms (optional) | A | The client is new to Salesforce; after How we work | Up to 8 terms |
 | screenshot | What it can look like (optional) | A | The deck library has a screenshot of the product being sold | 1 screenshot, 3 callouts |
