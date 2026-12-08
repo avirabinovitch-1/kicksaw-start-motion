@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 (no version change): Kickoff redesign, first four slides
+
+Avi (Dec 7): the kickoff slides read as stale; the goal is world-class slides. Approved after review: Goals and success (go-live date large on a navy panel, goals as a numbered list with quotes), How we work (the project path with a numbered sprint loop, example story in a navy band), Discovery sessions (a timeline grouped by week ending at the readout), Communication and tools (the meeting rhythm as a four-week calendar, with tools and who decides). The rest of the deck follows in the same direction.
+
 ## 2026-12-07 (no version change): Kickoff adds Roles and responsibilities and Discovery confirms what we build
 
 Avi (Dec 7): bring in the two slides added to the TOG kickoff deck, a roles and responsibilities slide and a slide that tells the client the readout is checked against the SOW before anything is built.
