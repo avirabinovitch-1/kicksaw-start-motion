@@ -25,7 +25,7 @@ See every template rendered in the **Kicksaw Kickoff Deck Library** deck: https:
 | divider | Section divider | A | Decks over 15 slides, between agenda sections | One title |
 | why | Why we are here | A | Default: three numbers on navy, three problems as cards | 2 or 3 numbers, 3 problems |
 | why-b | Why we are here | B | Icon rings, as in the hand-built decks; no figures needed | 3 to 5 rings |
-| goals | Goals and success | A | Default: goals in the client's own words, success band | 3 or 4 goals |
+| goals | Goals and success | A | Default: the go-live date large on a navy panel with the sponsor's line, the goals as a numbered list in the client's own words | 3 or 4 goals, one short quote each |
 | win-themes | Win themes (optional) | A | The handoff shows clear priorities to decide by; after the goals | 5 themes on an arc |
 | statement | Statement | A | One client quote that frames the project, after the goals | One quote, exact words |
 | team-kicksaw | Kicksaw team | A | Default: one card per person with a first-person line | 3 to 5 people |
@@ -37,16 +37,16 @@ See every template rendered in the **Kicksaw Kickoff Deck Library** deck: https:
 | timeline | The plan | A | Default: Gantt bars on a month grid, go-live diamond | 4 to 7 phases |
 | timeline-b | The plan | B | Phase band with three milestones; dates still rough | 3 to 5 phases |
 | timeline-c | Discovery calendar | C | Week by week; discovery or any phase under six weeks | 2 to 6 weeks |
-| how-we-work | How we work | A | Default: four-step flow and one example user story | 3 to 5 steps |
+| how-we-work | How we work | A | Default: the project path (Discover, Confirm, a sprint loop of Plan, Build, Demo, Feedback, Test, Go live) and one example user story in a navy band | Sprint count and length from the SOW; 3 acceptance criteria |
 | how-we-work-b | How we work | B | A cycle; clients new to agile | 4 steps |
 | terms | Salesforce terms (optional) | A | The client is new to Salesforce; after How we work | Up to 8 terms |
 | screenshot | What it can look like (optional) | A | The deck library has a screenshot of the product being sold | 1 screenshot, 3 callouts |
 | readback | Pre-discovery playback (optional) | A | The handoff gives a real starting picture; before Discovery sessions | 3 columns, 3 to 4 lines each |
 | time | Client time commitments (optional) | A | The client's hours change a lot by phase; Roles and responsibilities already shows overall hours; before Discovery sessions | Up to 6 roles, 3 phases |
-| discovery | Discovery sessions | A | Always in: one card per session | 4 to 8 sessions (2 rows) |
+| discovery | Discovery sessions | A | Always in: the sessions on a timeline grouped by week, ending at the readout, with date, topic, focus and attendees | 4 to 7 sessions plus the readout |
 | readout-preview | Discovery playback preview (optional) | A | The client needs to know discovery ends in a sign-off; after Discovery sessions | 3 to 5 steps, 3 documents |
 | scope | Discovery confirms what we build | A | Always in, after Discovery sessions: the SOW as the starting point, the readout checked against it, sign-off before build; the three commitments keep their wording | 4 steps, 3 commitments, one band |
-| communication | Staying in touch | A | Meetings, tools and who decides, on navy | 3 columns, 3 rows each |
+| communication | Staying in touch | A | On navy: the meeting rhythm as a four-week calendar, the tools and who decides beside it | 3 meeting types, 3 tools, 2 or 3 deciders |
 | risks | Risks and how you can help | A | Default: rows, each with the client's ask | 3 to 5 risks |
 | risks-b | Risks and how you can help | B | Cards in a 2 by 2 grid | Up to 4 risks |
 | next-steps | Next steps | A | Default: three time columns with owners, next session band | 2 to 3 items a column |
