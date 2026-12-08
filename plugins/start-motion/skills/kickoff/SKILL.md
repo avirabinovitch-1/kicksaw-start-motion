@@ -25,9 +25,9 @@ First pick, at the top of the picker: what kind of engagement this is, SOW proje
 
 When no slide list was given, look first (section 0 and section 1), then propose the deck and let the person answer once. Every core slide is in. Of the optional slides, propose the ones whose reason holds for this client (section 3), each with a one-line reason drawn from the sources ("the phase plan is firm, with go-live the week of Apr 12, 2027"). The person has the final say. Every slide starts on its standard layout (A); layouts can be changed in the picker or after the deck is built (section 9). Don't ask who presents each slide: the owners go in the plan and the speaker notes.
 
-**In Claude chat, when you can show an interactive visual,** show the slide picker: `references/slide-picker.html`. Change only the `CFG` line at the top of its script: `client` (the client's name), `date` (the kickoff date, for example "Monday Nov 16"), and `add` (the optional slides you propose, keyed by their ids in the script's slide list, each with its reason). It also takes `engagement` ('sow', the default, or 'ms') and, for managed services, `track` ('project', the default, or 'trad'). Send everything else as it is. The picker shows a picture of every slide, ticks the core slides and your proposals, lets the person switch layouts and open any picture full size, and sends the picks back in the picked-list format (section 1). Write one line above it, for example "Here's the deck I'd build for Harborlight. I added Timeline and Client time commitments; change anything, then press Build this deck."
+**In Claude chat or Cowork,** show the slide picker. Both can show interactive visuals; if the visual tool is not loaded yet, load it with tool search first. Use the text version below only when the session truly has no way to show a visual (Claude Code, Codex). Show it: `references/slide-picker.html`. Change only the `CFG` line at the top of its script: `client` (the client's name), `date` (the kickoff date, for example "Monday Nov 16"), and `add` (the optional slides you propose, keyed by their ids in the script's slide list, each with its reason). It also takes `engagement` ('sow', the default, or 'ms') and, for managed services, `track` ('project', the default, or 'trad'). Send everything else as it is. The picker shows a picture of every slide, ticks the core slides and your proposals, lets the person switch layouts and open any picture full size, and sends the picks back in the picked-list format (section 1). Write one line above it, for example "Here's the deck I'd build for Harborlight. I added Timeline and Client time commitments; change anything, then press Build this deck."
 
-**Everywhere else** (Cowork, Claude Code, Codex, or a chat that can't show visuals), send this, filled in for the client:
+**Everywhere else** (Claude Code, Codex, or a session with no way to show a visual), send this, filled in for the client:
 
 ```
 Here's the kickoff deck I'd build for [Client], Monday [date]: the 15 standard slides plus [n] optional ones.
@@ -52,6 +52,8 @@ Want to add or drop anything? And who opens the call, and how long is it?
 ```
 
 Leave out of "Also available" the slides already under "Adding". If the kickoff date isn't set, ask for it in the same message (it should be a Monday).
+
+**Stop here and wait for the picks,** with the picker or with the text version. Never choose the slides for the person and never build or show the plan before they answer. Only three things skip this stop: the request already carries a picked slide list or an outline (section 1), the request is a change to an existing deck, or the person says to skip picking ("just build it"); then say which slides you used.
 
 Read the answer back in one line ("Harborlight kickoff, Monday Nov 16. 17 slides: the core 15 plus Timeline and Client time commitments, Title in B. Plan next."), then show the plan (section 2) and build on a yes. Two stops, picks then plan, the same as the page.
 
@@ -235,7 +237,7 @@ Read the notes together with the picks. The notes add detail to the slide: a cha
 
 **Plan and report.** In the plan, say the engagement kind and track in the first line, give the cadence you will draw, and list any note-over-pick overrides. After the build, list the order form and proposal you read, the cadence you drew, and the link placeholder still open.
 
-**Text version for chats that cannot show the picker.** Ask the two engagement questions first, then send the track's slide list from the table with its optional slides, then the four cadence picks with the track's defaults and the notes question: "Anything else about how this engagement works?"
+**Text version for sessions that cannot show the picker** (Claude Code, Codex). Ask the two engagement questions first, then send the track's slide list from the table with its optional slides, then the four cadence picks with the track's defaults and the notes question: "Anything else about how this engagement works?"
 
 ## Log the run
 

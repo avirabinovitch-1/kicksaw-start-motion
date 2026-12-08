@@ -2,7 +2,7 @@
 
 The kickoff deck is built from finished slides, not from descriptions. Every slide in `templates/kickoff/` is a complete slide file in the Slides format, shown with Tidewell Solar, a fictional client. To build a kickoff deck, copy the template for each slide and change the words, people, dates and icons. Never redraw a layout.
 
-See every template rendered in the **Kicksaw Kickoff Deck Library** deck: https://claude.ai/artifact/4B4KAmSGX7FNz9VFfLpcxb. Slides 1 to 14 are the standard deck (option A of every slide), 15 to 20 are the optional slides, and 21 onward are the alternates, the managed services slides, and Roles and responsibilities and Discovery confirms what we build at the end (both core since Dec 2026).
+See every template rendered in the **Kicksaw Kickoff Deck Library** deck: https://claude.ai/artifact/4B4KAmSGX7FNz9VFfLpcxb. Slides 1 to 16 are the standard deck (option A of every slide), 17 to 22 are the optional slides, and 23 onward are the alternates and the managed services slides.
 
 ## How a deck is built from the templates
 
