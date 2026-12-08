@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-07 (no version change): Kickoff adds Roles and responsibilities and Discovery confirms what we build
+
+Avi (Dec 7): bring in the two slides added to the TOG kickoff deck, a roles and responsibilities slide and a slide that tells the client the readout is checked against the SOW before anything is built.
+
+- Two new core slides on the SOW project path, so the standard deck is 15 slides:
+  - **Roles and responsibilities** (`roles`), right after Meet the client team. One card per project role (usually Executive sponsor, Product owner, Business team, Technical team), each with its Kicksaw people, its client people, the time it takes and three or four things it does. The product owner card is highlighted. Hours come from the SOW's client responsibilities; without them the usual ranges are used and the PM confirms them at kickoff.
+  - **Discovery confirms what we build** (`scope`), right after Discovery sessions. The SOW is the starting point, the readout is checked against it, and the client signs off before build. Three commitments that keep their wording: we flag differences from the SOW before discovery closes, discovery ends only once the client signs off, and anything that affects timeline or cost is raised before work starts. Anything beyond the SOW is listed in the readout for a later phase or a change order.
+- Client time commitments by role stays optional, now only for when the client's hours change a lot from phase to phase, since Roles and responsibilities already shows overall hours.
+- Managed services: Roles and responsibilities is core on both tracks. Discovery confirms what we build is optional and off by default on the Project track (worded against the order form) and not shown on Traditional MS.
+- The readout skill's section 11, Aligning with the SOW, now says it is the section this kickoff slide promised the client.
+- New templates, picker thumbnails and manifest entries; the slide picker, `kickoff-templates.md` and `method.md` (two new lines in the bar) are updated. The Start Motion page's Kickoff stage gets the same change.
+- From: the TOG Network Solutions kickoff deck (Oct 23, 2026), slides 6 and 8.
+
 ## 2026-12-02 (no version change): Client decisions start with the consultant explaining the decision
 
 Avi (Dec 2): the consultant is where the decision comes from, so the command needs a good way to ask them for it, in the same kind of card the other stages use, and they need to pick the slide layout along the way.

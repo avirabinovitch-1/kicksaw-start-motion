@@ -162,7 +162,7 @@ Scope
 10. Future phase roadmap items (optional). Item, What it would add, Size, with a line that none of them touch the committed go-live without the client's approval.
 
 The road ahead
-11. Aligning with the SOW. One paragraph, one bold-led line per deviation, the scope principle.
+11. Aligning with the SOW. One paragraph, one bold-led line per deviation, the scope principle. This is the section the kickoff deck's "Discovery confirms what we build" slide promised the client: every difference from the SOW is named here before they sign off, with what it means for timeline or cost when it changes either.
 12. Success measures. About the client's day-to-day work, not system metrics.
 13. Key design decisions to close. Open ones first, each with who decides it.
 14. Inputs needed from the client. Each with a named owner.
