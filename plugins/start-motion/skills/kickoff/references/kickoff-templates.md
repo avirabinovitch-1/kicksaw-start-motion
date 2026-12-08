@@ -32,7 +32,7 @@ See every template rendered in the **Kicksaw Kickoff Deck Library** deck: https:
 | team-kicksaw-b | Kicksaw team | B | A table with focus and first-person line | Up to 5 people |
 | team-client | Client team | A | Default: navy, people cards with role tags, role definitions | 3 to 5 people |
 | team-client-b | Client team | B | Who works with whom; clients new to projects | 3 to 5 pairs |
-| roles | Roles and responsibilities | A | Always in, after the client team: each role with its Kicksaw and client people, hours and duties; the product owner card is highlighted | 3 to 5 roles, 4 duties each |
+| roles | Roles and responsibilities | A | Always in, after the client team: each role with its Kicksaw and client people, hours and duties; the product owner card is highlighted | 3 to 5 roles; up to 3 people a side, 3 short duties each; the time bar has 5 segments |
 | building | What we are building | A | Default: the lifecycle as chevrons, capabilities under each | 3 to 6 stages, 3 lines each |
 | timeline | The plan | A | Default: Gantt bars on a month grid, go-live diamond | 4 to 7 phases |
 | timeline-b | The plan | B | Phase band with three milestones; dates still rough | 3 to 5 phases |
