@@ -25,12 +25,12 @@ First pick, at the top of the picker: what kind of engagement this is, SOW proje
 
 When no slide list was given, look first (section 0 and section 1), then propose the deck and let the person answer once. Every core slide is in. Of the optional slides, propose the ones whose reason holds for this client (section 3), each with a one-line reason drawn from the sources ("the phase plan is firm, with go-live the week of Apr 12, 2027"). The person has the final say. Every slide starts on its standard layout (A); layouts can be changed in the picker or after the deck is built (section 9). Don't ask who presents each slide: the owners go in the plan and the speaker notes.
 
-**In Claude chat, when you can show an interactive visual,** show the slide picker: `references/slide-picker.html`. Change only the `CFG` line at the top of its script: `client` (the client's name), `date` (the kickoff date, for example "Monday Nov 16"), and `add` (the optional slides you propose, keyed by their ids in the script's slide list, each with its reason). It also takes `engagement` ('sow', the default, or 'ms') and, for managed services, `track` ('project', the default, or 'trad'). Send everything else as it is. The picker shows a picture of every slide, ticks the core slides and your proposals, lets the person switch layouts and open any picture full size, and sends the picks back in the picked-list format (section 1). Write one line above it, for example "Here's the deck I'd build for Harborlight. I added Timeline and Client time commitments; change anything, then press Build this deck."
+**In Claude chat or Cowork,** show the slide picker. Both can show interactive visuals; if the visual tool is not loaded yet, load it with tool search first. Use the text version below only when the session truly has no way to show a visual (Claude Code, Codex). Show it: `references/slide-picker.html`. Change only the `CFG` line at the top of its script: `client` (the client's name), `date` (the kickoff date, for example "Monday Nov 16"), and `add` (the optional slides you propose, keyed by their ids in the script's slide list, each with its reason). It also takes `engagement` ('sow', the default, or 'ms') and, for managed services, `track` ('project', the default, or 'trad'). Send everything else as it is. The picker shows a picture of every slide, ticks the core slides and your proposals, lets the person switch layouts and open any picture full size, and sends the picks back in the picked-list format (section 1). Write one line above it, for example "Here's the deck I'd build for Harborlight. I added Timeline and Client time commitments; change anything, then press Build this deck."
 
-**Everywhere else** (Cowork, Claude Code, Codex, or a chat that can't show visuals), send this, filled in for the client:
+**Everywhere else** (Claude Code, Codex, or a session with no way to show a visual), send this, filled in for the client:
 
 ```
-Here's the kickoff deck I'd build for [Client], Monday [date]: the 13 standard slides plus [n] optional ones.
+Here's the kickoff deck I'd build for [Client], Monday [date]: the 15 standard slides plus [n] optional ones.
 
 Adding:
 - [Optional slide]: [reason from the sources, one line]
@@ -53,7 +53,9 @@ Want to add or drop anything? And who opens the call, and how long is it?
 
 Leave out of "Also available" the slides already under "Adding". If the kickoff date isn't set, ask for it in the same message (it should be a Monday).
 
-Read the answer back in one line ("Harborlight kickoff, Monday Nov 16. 15 slides: the core 13 plus Timeline and Client time commitments, Title in B. Plan next."), then show the plan (section 2) and build on a yes. Two stops, picks then plan, the same as the page.
+**Stop here and wait for the picks,** with the picker or with the text version. Never choose the slides for the person and never build or show the plan before they answer. Only three things skip this stop: the request already carries a picked slide list or an outline (section 1), the request is a change to an existing deck, or the person says to skip picking ("just build it"); then say which slides you used.
+
+Read the answer back in one line ("Harborlight kickoff, Monday Nov 16. 17 slides: the core 15 plus Timeline and Client time commitments, Title in B. Plan next."), then show the plan (section 2) and build on a yes. Two stops, picks then plan, the same as the page.
 
 ## 1. Start from whatever was given
 
@@ -87,24 +89,26 @@ Core slides, always in unless the person removes them, with their templates:
 4. Goals and success: `goals`
 5. Meet the Kicksaw team: `team-kicksaw` (A, cards) or `team-kicksaw-b` (B, table)
 6. Meet the client team: `team-client` (A, navy cards) or `team-client-b` (B, who works with whom)
-7. What we're building (this phase vs future phase): `building`
-8. How we work (user stories, acceptance criteria, sprints with demos, standard features first, one example user story in the client's terms): `how-we-work` (A, flow and story) or `how-we-work-b` (B, cycle)
-9. Discovery sessions (session, focus, agenda, who attends): `discovery`. Critical; never drop it.
-10. Communication and tools: `communication`
-11. Risks and how the client can help: `risks` (A, rows) or `risks-b` (B, cards)
-12. Next steps (action and owner): `next-steps` (A, by date) or `next-steps-b` (B, path)
-13. Questions and thank you: `thanks` (A, navy) or `thanks-b` (B, white)
+7. Roles and responsibilities (each project role with its Kicksaw people, its client people, the time it takes and what it does): `roles`
+8. What we're building (this phase vs future phase): `building`
+9. How we work (user stories, acceptance criteria, sprints with demos, standard features first, one example user story in the client's terms): `how-we-work` (A, flow and story) or `how-we-work-b` (B, cycle)
+10. Discovery sessions (session, focus, agenda, who attends): `discovery`. Critical; never drop it.
+11. Discovery confirms what we build (the SOW is the starting point, the readout is checked against it, nothing is built before the client signs off): `scope`
+12. Communication and tools: `communication`
+13. Risks and how the client can help: `risks` (A, rows) or `risks-b` (B, cards)
+14. Next steps (action and owner): `next-steps` (A, by date) or `next-steps-b` (B, path)
+15. Questions and thank you: `thanks` (A, navy) or `thanks-b` (B, white)
 
 Optional slides. When no slide list was given, add one when its reason holds or the person asks for it, in the place shown:
 - **A client quote** (after 4): `statement`. A sponsor's own words from the sales calls frame the project. Never paraphrase it into a quote.
 - **Win themes** (after 4): `win-themes`. The handoff shows clear priorities or trade-offs to decide by.
-- **What it can look like** (after 7): `screenshot`. The deck library has screenshots of the product being implemented.
-- **Timeline** (after 7): `timeline` (A, Gantt) or `timeline-b` (B, phase band). The SOW or the PM gives phase and go-live dates. Tentative dates make it a "Draft timeline". No dates, no slide.
+- **What it can look like** (after 8): `screenshot`. The deck library has screenshots of the product being implemented.
+- **Timeline** (after 8): `timeline` (A, Gantt) or `timeline-b` (B, phase band). The SOW or the PM gives phase and go-live dates. Tentative dates make it a "Draft timeline". No dates, no slide.
 - **Week by week calendar** (after the timeline): `timeline-c`. The first weeks are actually scheduled.
-- **Salesforce terms in plain language** (after 8): `terms`. The client is new to Salesforce.
-- **Client time commitments by role** (before 9): `time`. The client is new to a project this size, or the SOW lists client responsibilities.
-- **Pre-discovery playback** (before 9): `readback`. The sales calls and anything else in the folder give enough real understanding to play back what we reviewed, what is still needed and our current read.
-- **Discovery playback preview** (after 9): `readout-preview`. The person asks for it, or the client needs to know discovery ends in a playback they confirm.
+- **Salesforce terms in plain language** (after 9): `terms`. The client is new to Salesforce.
+- **Client time commitments by role** (before 10): `time`. The client's hours change a lot from phase to phase (discovery, build, testing) and the SOW or the PM gives them. Roles and responsibilities already shows each role's overall hours, so this slide only adds the phase-by-phase view.
+- **Pre-discovery playback** (before 10): `readback`. The sales calls and anything else in the folder give enough real understanding to play back what we reviewed, what is still needed and our current read.
+- **Discovery playback preview** (after 10, before Discovery confirms what we build): `readout-preview`. The person asks for it, or the client needs to know discovery ends in a playback they confirm.
 - **Section dividers**: `divider`, only in decks over 15 slides.
 
 ## 4. Content
@@ -114,6 +118,8 @@ Optional slides. When no slide list was given, add one when its reason holds or 
 - What we're building matches the SOW. Don't walk back sales promises on the kickoff deck; they are explored in discovery.
 - Kicksaw team: name, role, focus, and one first-person line on how the client will work with that person.
 - Client team: name the business sponsor, the project champion and the subject matter experts.
+- Roles and responsibilities: one card per project role, usually Executive sponsor, Product owner, Business team and Technical team (three to five cards). Each card names the Kicksaw people and the client people who hold the role, the time it takes (hours a month for the sponsor, hours a week for the rest), and three or four things the role does. Take the hours and duties from the SOW's client responsibilities and roles sections; when the SOW gives no hours, keep the usual ranges (sponsor about 2 to 3 hours a month, product owner about 4 to 6 hours a week, business and technical teams about 2 to 4 hours a week), and say in the speaker notes that the PM confirms them with the sponsor at kickoff. The product owner card is the highlighted one, since that person signs off. A client role with nobody named yet keeps a bracketed placeholder and goes on the missing list.
+- Discovery confirms what we build: keep the three commitments as the template words them (we flag differences from the SOW before discovery closes; discovery ends only once the client signs off on the requirements; anything that affects timeline, cost or anything else is raised before work starts or anything is committed to). Only the client name changes, and "SOW" becomes the document the engagement runs on when it is called something else. Never soften or drop a commitment. This is the slide the readout's "Aligning with the SOW" section answers to.
 - Discovery sessions start with a reverse demo of the client's core processes and systems; the workflow deep dives follow from it, and discovery closes with a playback.
 - Week by week calendar: the kickoff Monday is the first day; discovery and refinement sessions are on Tuesdays and Thursdays; sprints start on Wednesdays; the last refinement session of each sprint is a demo ("Sprint N demo"); break weeks and multi-day phases (UAT, production migration and training) are single bars; hypercare is a one-line note. If the schedule doesn't fit cleanly, explain the options in plain language and ask which to use before building.
 - Next steps: what the client brings to week 1 (access, data samples, attendees), each with an owner.
@@ -178,6 +184,7 @@ Managed services is for the managed services team's engagements. It has two trac
 | A client quote | Optional, when a real sponsor quote exists | Same |
 | Win themes | Not shown | Not shown |
 | Meet the Kicksaw team, Meet the client team | Core | Core |
+| Roles and responsibilities | Core | Core |
 | What we're building | Core | Core |
 | What it can look like | Optional, when pre-built POCs or examples exist | Same |
 | Timeline | Optional, on by default | Optional, off by default |
@@ -188,6 +195,7 @@ Managed services is for the managed services team's engagements. It has two trac
 | Pre-discovery playback | Optional | Optional |
 | Discovery sessions | Core | Core, titled Planning sessions |
 | Discovery playback preview | Optional | Not shown |
+| Discovery confirms what we build | Optional, off by default, worded against the order form | Not shown |
 | Communication and tools | Core | Core |
 | Status recap | Core, right after Communication and tools | Same |
 | Risks and how the client can help | Optional, off by default | Not shown |
@@ -202,6 +210,8 @@ Managed services is for the managed services team's engagements. It has two trac
 - Salesforce terms in plain language: also cover the client's own and industry terms, such as what "payer" or "patient" means to this client. Up to eight terms in all.
 - Planning sessions (Traditional MS): use `planning-sessions`. The three default sessions are a reverse demo, an org assessment, and planning and prioritization. Write them generically; they work with no client-specific detail. Add names and dates only when the sources give them.
 - Discovery sessions (MS Project): the normal discovery content from the order form, using `discovery`.
+- Roles and responsibilities: the same template (`roles`). For Traditional MS, the product owner is the client's person who sets priorities, and the hours follow the priority review cadence. No hours that imply commercials (no allotment, no rate).
+- Discovery confirms what we build (MS Project, only when added): "SOW" becomes "order form" throughout.
 - Risks (MS Project, only when added): use it for a real kickoff risk, such as a delayed start against a fixed deadline. Otherwise leave it out; risks live in the service charter.
 - Next steps: default to service charter sign-off, access requests and the first priority review, each with an owner and a date. Add what the sources show.
 - Footer on every MS slide: "<Client> × Kicksaw · Managed services kickoff".
@@ -227,7 +237,7 @@ Read the notes together with the picks. The notes add detail to the slide: a cha
 
 **Plan and report.** In the plan, say the engagement kind and track in the first line, give the cadence you will draw, and list any note-over-pick overrides. After the build, list the order form and proposal you read, the cadence you drew, and the link placeholder still open.
 
-**Text version for chats that cannot show the picker.** Ask the two engagement questions first, then send the track's slide list from the table with its optional slides, then the four cadence picks with the track's defaults and the notes question: "Anything else about how this engagement works?"
+**Text version for sessions that cannot show the picker** (Claude Code, Codex). Ask the two engagement questions first, then send the track's slide list from the table with its optional slides, then the four cadence picks with the track's defaults and the notes question: "Anything else about how this engagement works?"
 
 ## Log the run
 

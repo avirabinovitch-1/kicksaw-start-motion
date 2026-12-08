@@ -29,7 +29,7 @@ Look before you ask. The client's name comes from the request; if it is missing,
 
 Ask once, and only for what the Start did not find.
 
-**In Claude chat, when you can show an interactive visual,** show the Start and the ask together as one card: `references/start-card.html`. Change only the `CFG` object at the top of its script, never the rest:
+**In Claude chat or Cowork, when you can show an interactive visual,** show the Start and the ask together as one card: `references/start-card.html`. Change only the `CFG` object at the top of its script, never the rest:
 - `client`, `stage` ("Discovery plan").
 - `items`: one per readiness item from the Start, each with `need` (1 for needed, 0 for helps), `state` (`ok` found, `miss` missing, `warn` found with a problem, `none` not there and that is normal) and a one-line `detail` (where it was found, or what to do). A `none` item's `detail` is a short phrase ("no handoff doc from sales"); the card lists those on one quiet line.
 - `form`: building the plan asks for the kickoff Monday, the discovery length in weeks, the session days, the mode (remote, on site, mixed), weeks that run differently, and what the SC already knows about the people and the politics. Prefill every value you found (the Discovery documents note's client settings, the SOW's timeline); leave a field empty only when nothing says. Keep the field ids and types the template uses; `calcAfter: 'weeks'` shows when discovery ends.
@@ -37,7 +37,7 @@ Ask once, and only for what the Start did not find.
 
 The card sends back one message with each field as "Label: value". Treat it as the answer to this ask.
 
-**Everywhere else** (Codex, Claude Code, or a chat that can't show visuals), report the Start in a few lines and ask in one message:
+**Everywhere else** (Codex, Claude Code, or a session with no way to show a visual), report the Start in a few lines and ask in one message:
 - Building the plan: the discovery window (weeks or dates), the session days, remote or on site or mixed, and anything the SC already knows about the people, the politics and the constraints. Say what you found for each and ask the SC to confirm or correct it.
 - Prepping a session: nothing beyond the session, unless the request did not name one.
 
@@ -147,7 +147,7 @@ Before writing the page: every SOW line has at least one session; every working 
 
 ### 10. Report back
 
-**In Claude chat, when you can show an interactive visual,** report with the plan review card: `references/plan-review.html`. Write one line above it ("The Harborlight plan is built. Here it is to check.") and change only the `CFG` object at the top of its script:
+**In Claude chat or Cowork, when you can show an interactive visual,** report with the plan review card: `references/plan-review.html`. Write one line above it ("The Harborlight plan is built. Here it is to check.") and change only the `CFG` object at the top of its script:
 - `client`; `url` (the plan's link); `known`, `confirm`, `unknown` and `lines` (the SOW line counts); `qs` and `blocking` (questions, and how many block design).
 - `gaps`: every SOW line with no session, each with `id`, a short `text` and `why` (an intentional gap says so: "On purpose: introduced at kickoff, not a client question"). Empty when every line is covered.
 - `risks`: the risks' titles, one line each.
@@ -196,7 +196,7 @@ A few lines, not a page:
 4. The two or three questions that matter most, and who in the room can answer each.
 5. Anything that differs from what the client was told.
 
-**In Claude chat, when you can show an interactive visual,** give the headlines as the start card (`references/start-card.html`) instead of lines: `stage` is the session ("D-04 Triage, assignment and the ownership line, Thu Nov 19"); `items` are the headlines (an input not arrived is `miss` with its fallback in `detail`; a change since the plan, or a difference from what the client was told, is `warn`; must leave with and the top questions are `ok`); `form` is empty; `alt` is one button, "Build the session deck", whose prompt asks for the deck; `button` is "I'm set, no deck" and `send` says so ("Prep for Harborlight D-04 is done; no deck."). Everywhere else, give the lines above and ask: "Do you want a deck for this session?" If the SC says no, the prep is done. If yes, build it as below.
+**In Claude chat or Cowork, when you can show an interactive visual,** give the headlines as the start card (`references/start-card.html`) instead of lines: `stage` is the session ("D-04 Triage, assignment and the ownership line, Thu Nov 19"); `items` are the headlines (an input not arrived is `miss` with its fallback in `detail`; a change since the plan, or a difference from what the client was told, is `warn`; must leave with and the top questions are `ok`); `form` is empty; `alt` is one button, "Build the session deck", whose prompt asks for the deck; `button` is "I'm set, no deck" and `send` says so ("Prep for Harborlight D-04 is done; no deck."). Everywhere else, give the lines above and ask: "Do you want a deck for this session?" If the SC says no, the prep is done. If yes, build it as below.
 
 ### The session deck (only when the SC says yes)
 

@@ -2,7 +2,7 @@
 
 The kickoff deck is built from finished slides, not from descriptions. Every slide in `templates/kickoff/` is a complete slide file in the Slides format, shown with Tidewell Solar, a fictional client. To build a kickoff deck, copy the template for each slide and change the words, people, dates and icons. Never redraw a layout.
 
-See every template rendered in the **Kicksaw Kickoff Deck Library** deck: https://claude.ai/artifact/4B4KAmSGX7FNz9VFfLpcxb. Slides 1 to 14 are the standard deck (option A of every slide), 15 to 20 are the optional slides, and 21 onward are the alternates.
+See every template rendered in the **Kicksaw Kickoff Deck Library** deck: https://claude.ai/artifact/4B4KAmSGX7FNz9VFfLpcxb. Slides 1 to 16 are the standard deck (option A of every slide), 17 to 22 are the optional slides, and 23 onward are the alternates and the managed services slides.
 
 ## How a deck is built from the templates
 
@@ -32,6 +32,7 @@ See every template rendered in the **Kicksaw Kickoff Deck Library** deck: https:
 | team-kicksaw-b | Kicksaw team | B | A table with focus and first-person line | Up to 5 people |
 | team-client | Client team | A | Default: navy, people cards with role tags, role definitions | 3 to 5 people |
 | team-client-b | Client team | B | Who works with whom; clients new to projects | 3 to 5 pairs |
+| roles | Roles and responsibilities | A | Always in, after the client team: each role with its Kicksaw and client people, hours and duties; the product owner card is highlighted | 3 to 5 roles, 4 duties each |
 | building | What we are building | A | Default: the lifecycle as chevrons, capabilities under each | 3 to 6 stages, 3 lines each |
 | timeline | The plan | A | Default: Gantt bars on a month grid, go-live diamond | 4 to 7 phases |
 | timeline-b | The plan | B | Phase band with three milestones; dates still rough | 3 to 5 phases |
@@ -41,9 +42,10 @@ See every template rendered in the **Kicksaw Kickoff Deck Library** deck: https:
 | terms | Salesforce terms (optional) | A | The client is new to Salesforce; after How we work | Up to 8 terms |
 | screenshot | What it can look like (optional) | A | The deck library has a screenshot of the product being sold | 1 screenshot, 3 callouts |
 | readback | Pre-discovery playback (optional) | A | The handoff gives a real starting picture; before Discovery sessions | 3 columns, 3 to 4 lines each |
-| time | Client time commitments (optional) | A | The client is new to a project this size, or the SOW lists client responsibilities; before Discovery sessions | Up to 6 roles, 3 phases |
+| time | Client time commitments (optional) | A | The client's hours change a lot by phase; Roles and responsibilities already shows overall hours; before Discovery sessions | Up to 6 roles, 3 phases |
 | discovery | Discovery sessions | A | Always in: one card per session | 4 to 8 sessions (2 rows) |
 | readout-preview | Discovery playback preview (optional) | A | The client needs to know discovery ends in a sign-off; after Discovery sessions | 3 to 5 steps, 3 documents |
+| scope | Discovery confirms what we build | A | Always in, after Discovery sessions: the SOW as the starting point, the readout checked against it, sign-off before build; the three commitments keep their wording | 4 steps, 3 commitments, one band |
 | communication | Staying in touch | A | Meetings, tools and who decides, on navy | 3 columns, 3 rows each |
 | risks | Risks and how you can help | A | Default: rows, each with the client's ask | 3 to 5 risks |
 | risks-b | Risks and how you can help | B | Cards in a 2 by 2 grid | Up to 4 risks |

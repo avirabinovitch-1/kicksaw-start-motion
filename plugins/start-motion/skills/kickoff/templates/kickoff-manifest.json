@@ -37,7 +37,9 @@
   "status-recap",
   "how-we-work-ms-sprints",
   "how-we-work-ms-priority",
-  "planning-sessions"
+  "planning-sessions",
+  "roles",
+  "scope"
  ],
  "meta": {
   "cover": {
@@ -229,6 +231,16 @@
    "family": "Planning sessions",
    "variant": "MS",
    "note": "Managed services, Traditional MS; replaces Discovery sessions"
+  },
+  "roles": {
+   "family": "Roles and responsibilities",
+   "variant": "A",
+   "note": "Core since Dec 2026; goes right after Meet the client team"
+  },
+  "scope": {
+   "family": "Discovery confirms what we build",
+   "variant": "A",
+   "note": "Core since Dec 2026; goes right after Discovery sessions"
   }
  },
  "showcase": 14,

@@ -17,7 +17,9 @@ Introduce the delivery team and start the project on a positive note. Get on the
 - What we're building matches the SOW, this phase and future phase
 - Every person has a photo, role, what they lead and how the client works with them
 - Client roles are named: business sponsor, project champion, product owner, SMEs
+- Roles and responsibilities pairs each role with its Kicksaw and client people, the time it takes and what it does
 - Discovery sessions each have a focus, agenda and attendees
+- The client knows the SOW is the starting point, the readout is checked against it, and nothing is built or committed to before they sign off
 - Communication, tools, risks and how the client can help are covered
 - Next steps are a table of actions with owners
 - Presenters are in speaker notes, and every assumption is noted on its slide
