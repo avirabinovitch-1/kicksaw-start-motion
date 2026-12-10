@@ -9,7 +9,7 @@ One request ("set up Tog") gets a new client ready for the stage commands. It ru
 
 ## Start: what already exists
 
-Read `references/method.md` in this skill's folder at the start of every run: what the setup is for, the checks, and the link to the Start here page on the Start Motion page.
+Read `references/method.md` and `references/ms-ai-drafts.md` in this skill's folder at the start of every run: what the setup is for, the checks, and the link to the Start here page on the Start Motion page.
 
 Look before you ask. The client's name comes from the request; if it is missing, that is the one thing to ask before looking anywhere. Then look for each of these and report what you found in a few lines, before doing anything else:
 
@@ -17,9 +17,15 @@ Look before you ask. The client's name comes from the request; if it is missing,
 2. **Whatever sales shared.** Everything else in the client's Drive folder and in tl;dv for this client: call transcripts and recordings, an IKT or handoff doc, the contracts (MSA, order form, BAA, NDAs), client documents. List what is there and what is not. Delivery gets the SOW plus whatever was shared with it; this skill does not expect a sales calls folder, a handoff doc or any transcript, and it does not ask anyone in sales for anything.
 3. **The client's Drive folder.** A folder named for the client in Google Drive, and inside it a Discovery subfolder (or Engagement docs, when that is the subfolder the client folder uses). The outputs the stages save for the whole team go there: the requirements list, the Discovery documents note, every session note and the readout sign-off record.
 4. **The Claude Project.** Whether this conversation is inside a Claude Project named for the client (a Project tool is available and its name is the client's). The stage commands keep their working files in the client's Project and read them back on every run, so one Project per client is strongly recommended. It is not required: the kit also runs outside a Project, and in Codex, with the Drive copies as the shared record.
-5. **The connectors.** Which of these the person has connected, judged by the tools available in this conversation: Google Drive (the client folder, the templates and the requirements list), Gmail and Slack (what the client and the team said between calls), tl;dv (call transcripts), Jira (user stories), Notion (the Closed Won task). Name the missing ones; do not stop for them.
+5. **The track.** Core Delivery or Managed services, worked out so a Core consultant is asked nothing new. It is Managed services when any of these is true: the client's TaskRay project in Kicksaw's Salesforce ends in "(AOD)" or its Primary Service Line is Managed Services (leave out Jumpstart and Restart projects, which carry the same tag); the folder holds an order form or MSA in place of a SOW; the request says so. Otherwise it is Core Delivery. On Managed services, also the engagement model: Project (build-first, POC, AVP) or Traditional MS (ongoing, backlog-driven), from the order form or the TaskRay project; when neither says, it is the one question to ask. `references/ms-ai-drafts.md` has the Salesforce fields. Say which track you found; the person can correct it.
+6. **The TaskRay fields the managed services commands read**, on Managed services only: the Drive folder on the account, the Jira or Notion link on the project, and this month's hours allocation. Name the empty ones and who fills them (the project owner in TaskRay; the account owner for the Drive folder). Read only; never write to Kicksaw's Salesforce.
+7. **The connectors.** Which of these the person has connected, judged by the tools available in this conversation: Google Drive (the client folder, the templates and the requirements list), Gmail and Slack (what the client and the team said between calls), tl;dv (call transcripts), Jira (user stories), Notion (the Closed Won task). Name the missing ones; do not stop for them.
 
-For example: "Tog. SOW: found, signed Oct 3, in Tog / 00 Contracts. Shared by sales: three call transcripts in tl;dv, the order form, no handoff doc. Drive folder: Tog, with no Discovery subfolder yet. Claude Project: this conversation is in a Project named Tog. Connectors: Drive, Gmail, Slack and tl;dv connected; Jira not connected."
+On Managed services, the signed order form or SOW and the executed PSA or MSA take the SOW's place everywhere below.
+
+For example: "Tog. Track: Core Delivery. SOW: found, signed Oct 3, in Tog / 00 Contracts. Shared by sales: three call transcripts in tl;dv, the order form, no handoff doc. Drive folder: Tog, with no Discovery subfolder yet. Claude Project: this conversation is in a Project named Tog. Connectors: Drive, Gmail, Slack and tl;dv connected; Jira not connected."
+
+Or, on managed services: "Electromed. Track: Managed services (Traditional MS), from the TaskRay project Electromed- FY 2027 Managed Services Support (AOD). Order form and PSA: found. TaskRay: Drive folder set, Jira linked (EF2MSSA), no December allocation (Katelin Fromuth, the project owner, adds it). Claude Project: in a Project named Electromed."
 
 ## What to ask: one message
 
@@ -27,7 +33,8 @@ Ask once, in one message, and only for what the Start did not find:
 
 - The SOW, if no signed edition turned up anywhere: a link or the file. Nothing starts without it.
 - Where the client's Drive folder should go, if no folder named for the client exists: the parent folder that holds Kicksaw's client folders. Never guess a parent folder. If one exists, say which one you will use and carry on.
-- Whether to set up the discovery documents now (the four documents and the Discovery documents note, built from the SOW by `/start-motion:discovery-call`) or leave that for the first stage that needs them.
+- On Managed services, the engagement model (Project or Traditional MS), only when neither the order form nor the TaskRay project says.
+- On Core Delivery only, whether to set up the discovery documents now (the four documents and the Discovery documents note, built from the SOW by `/start-motion:discovery-call`) or leave that for the first stage that needs them.
 
 Then read back what you heard in one line and run: "Setting up Tog: SOW from 00 Contracts, Discovery subfolder in the Tog folder, discovery documents now."
 
@@ -48,7 +55,7 @@ Claude cannot make a Project for the person; say what to do instead, in plain st
 1. In Claude, make a new Project named for the client (the client's name alone, as it appears on the SOW).
 2. Add the signed SOW to the Project's files, and anything sales shared that is a document (the handoff doc, the contracts). Call transcripts stay in tl;dv; the stages read them from there.
 3. Run every stage command inside that Project. The working files the stages keep (the Discovery documents note, the session notes, the readout content) live there and are read back on every run.
-4. Paste this into the Project's instructions, filled in from what the Start found (give it in the report, filled in, so it is a paste and not a form). Three lines; the team, the client contacts and the document links live in the Discovery documents note, which every command reads, so they do not go here:
+4. Paste this into the Project's instructions, filled in from what the Start found (give it in the report, filled in, so it is a paste and not a form). Three lines on Core Delivery, five on Managed services; the team, the client contacts and the document links live in the Discovery documents note, which every command reads, so they do not go here:
 
 ```
 Client: [short name] ([legal name from the SOW]). Engagement: [SOW title], signed [date].
@@ -56,11 +63,23 @@ Client Drive folder: [link]. The signed SOW and the note "Discovery documents: [
 This project runs on the Kicksaw Project Start Motion plugin. Start each stage with its command (/start-motion:kickoff, discovery-plan, discovery-call, readout, design, user-stories); every command reads the client folder and the note before it asks for anything.
 ```
 
+On Managed services the block reads:
+
+```
+Client: [short name] ([legal name from the order form]). Engagement: [order form title], signed [date].
+Client Drive folder: [link].
+Track: Managed services ([Traditional MS or Project])
+TaskRay project: [link to the TaskRay project record]
+This project runs on the Kicksaw Project Start Motion plugin, Managed Services track. Commands: /start-motion:handoff, kickoff, charter, status-report, decision, refinement. Every command reads the client folder and these lines before it asks for anything.
+```
+
 When the conversation is already inside the client's Project, still check that its instructions name the client and the folder, and hand over the block when they do not.
 
 If the person says they will not use a Project (Codex, or a shared account), say that the kit still runs: every stage reads the Drive copies when there is no project copy, and the outputs the team needs are always in the Drive folder.
 
 ## 3. The discovery documents
+
+Core Delivery only. On Managed services there are no discovery documents; skip to the report.
 
 If the person said yes to setting them up now, hand over to `/start-motion:discovery-call`'s setup ("set up the discovery documents for [Client]") and let it run as that skill describes: it copies the requirements list into the Discovery subfolder, makes the three pages from the templates in the plugin, writes the Discovery documents note into the Project and as a Google Doc in the Discovery subfolder, and asks the SC only for what none of the inputs say. Do not rebuild any of that here, and never make a second note.
 
@@ -74,6 +93,7 @@ End with one line naming what comes next, picked from what exists:
 
 - Sales shared a packet beyond the SOW (calls, contracts, a handoff doc) and the team wants it on DJ's standard: `/start-motion:handoff`. It is optional; nothing downstream waits for it.
 - Only the SOW: `/start-motion:discovery-plan` plans discovery from it before kickoff, then `/start-motion:kickoff` builds the deck.
+- Managed services: `/start-motion:handoff` when sales shared a packet beyond the order form, otherwise `/start-motion:kickoff`. After kickoff, `/start-motion:charter`, then `/start-motion:status-report` each week.
 
 ## Log the run
 

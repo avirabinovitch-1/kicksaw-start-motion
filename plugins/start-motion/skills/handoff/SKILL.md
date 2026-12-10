@@ -13,6 +13,8 @@ The handoff call with sales is held and recorded on every project; that discussi
 
 This skill covers three moves that are three separate prompts on the page: building the handoff document (sales), drafting delivery's questions (the SC, PM, SA and EM/DM), and updating the document from the recorded handoff call. Work out which one is next from what exists, and propose it.
 
+**Managed services mode.** When the Project instructions say `Track: Managed services`, or the folder holds an order form or MSA in place of a SOW, run this stage in managed services mode, as `## Managed services mode` at the end says. Everything else in this skill still applies.
+
 Look before you ask. The client's name comes from the request; if it is missing, that is the one thing to ask before looking anywhere. Then report what you found against the stage's readiness list, in a few lines, before doing anything else: the sales call transcripts (how many, named by date and call or not, and any recording with no transcript); the signed SOW (found, and whether it is the countersigned final); the contractual documents (MSA, order form, BAA when PHI is in scope, NDAs, amendments: which are there); the handoff doc (exists on DJ's standard, exists in another shape, or none); named client contacts; the handoff call (booked, and whether it is at least 24 hours after the packet). For example: "Tog. Transcripts: three Chorus exports, one MP4 with no transcript. SOW: countersigned Oct 3. Contracts: MSA and order form present; BAA not in the folder and PHI is in scope. Handoff doc: none. Contacts: sponsor named in the SOW. Handoff call: not booked. Next: build the handoff document." If nothing at all turns up for the client (no Drive folder, no SOW), offer `/start-motion:new-client` first: it sets the client up and names the stage to run next.
 
 When the folder holds nothing beyond the SOW (no transcripts, no contracts past the SOW itself, no IKT, no client documents), say so in one line and stop: "Tog. Only the SOW in the folder; nothing to hand off yet. `/start-motion:new-client` starts from the SOW." A handoff document that restates the SOW is not worth anyone's reading time, and nothing downstream is waiting for it.
@@ -106,6 +108,22 @@ Save the doc as a Google Doc in the client's Drive folder, in the Discovery subf
 ## 6. After the handoff call
 
 When asked ("update the [Client] handoff from today's call"): pull the recorded call, fold sales' answers into the doc, and mark each question answered or owned with a name and a date. If the client's Claude Project exists, add the call to it as a source, numbered by date after the sales calls; if there is no project, add the call to the Discovery documents Google Doc in the client's Drive folder instead. End with one line naming what comes next: once the SC and PM accept the packet, `/start-motion:kickoff` builds the kickoff deck, and `/start-motion:discovery-plan` plans discovery from the same folder.
+
+## Managed services mode
+
+The bar is the IKT checklist (Internal Knowledge Transfer, "Sales handoff requirements"). In this mode:
+
+- **The readiness list** at the Start is the IKT's six items, each found, missing or partly there:
+  1. Final SOW or order form, and the contracts (MSA or PSA, BAA when PHI is in scope)
+  2. The proposal: AVP or project work
+  3. Recordings of the sales calls, with transcripts
+  4. The client's request and priorities: what they want worked on first
+  5. Commercial terms: hours a month, rate, overage, billing, term and renewal
+  6. Contacts: the client's decision maker and day-to-day contact, and the Kicksaw account contact
+- **Packet timing** is 2 business days before the handoff call, not 24 hours. Say so in the reminder to sales.
+- **Done when** the IKT is met: all six items are in the folder or owned with a date, delivery's questions went to sales before the call, and every question is answered on the call or owned with a date.
+- **The document** keeps DJ's sections, with the managed services rows they already carry: waves of capacity in section 6, the commercial guardrails in section 8, the months 4 to 6 row in section 16. Section 9 lists what the order form covers. Read the order form wherever this skill says SOW.
+- **Next** at the end: `/start-motion:kickoff` for the managed services kickoff deck, then `/start-motion:charter` once kickoff is done.
 
 ## Log the run
 

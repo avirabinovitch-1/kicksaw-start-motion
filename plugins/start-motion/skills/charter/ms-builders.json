@@ -1,0 +1,23 @@
+{
+  "_about": "The two Managed Services builders the plugin copies. James Forde owns the builders and what they say to the client. The plugin keeps a copy of each (core.js, page.template.html) because an artifact cannot be copied to disk; the commands build every client page from the copy. When James publishes a new builder version, point 'source_version' at it here: the weekday kit check flags the difference, and the next release copies the change in.",
+  "charter": {
+    "source": "https://claude.ai/artifact/8hNR7tckLZj4SaRKLGRrkF",
+    "source_title": "Kicksaw Managed Services - Service Charter Builder",
+    "source_version": "1796762300-1a7b",
+    "copied_version": "1796762300-1a7b",
+    "page_title": "Service Charter",
+    "pdf_name": "{client} Kicksaw Managed Services - Service Charter v{version}.pdf"
+  },
+  "status": {
+    "source": "https://claude.ai/artifact/7VLzsSesVNSN2bMvD8giQ4",
+    "source_title": "MS Weekly Status Report Builder",
+    "source_version": "1796747747-a16e",
+    "copied_version": "1796747747-a16e",
+    "page_title": "Weekly Status Report",
+    "pdf_name": "{client} Weekly Status Report {weekOf}.pdf"
+  },
+  "differences_from_source": [
+    "Fonts: Source Sans 3 and Inter from Google Fonts, subset to Latin (the source embeds its own subsets). Same faces and weights.",
+    "Saved browser edits are kept per charter version and per report week, so a republished charter or a new week's report opens with its new values instead of last week's edits."
+  ]
+}

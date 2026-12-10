@@ -1,0 +1,150 @@
+<h2 class="sr-only">Review card for a managed services charter: every field the charter needs, grouped as the builder groups them, with where each value came from, blanks and conflicts to settle, the builder's checks, and a Build the charter button.</h2>
+<style>
+.cr{--t-bg:#E5F1F8;--t-bd:#0072ba;--t-tx:#005485;--n-bg:#03355e;--n-tx:#ffffff;padding:.5rem 0}
+[data-mode="dark"] .cr{--t-bg:#005485;--t-bd:#85B7EB;--t-tx:#E5F1F8;--n-bg:#E5F1F8;--n-tx:#03355e}
+@media (prefers-color-scheme:dark){:root:not([data-mode]) .cr{--t-bg:#005485;--t-bd:#85B7EB;--t-tx:#E5F1F8;--n-bg:#E5F1F8;--n-tx:#03355e}}
+.cr-h{font-size:13px;color:var(--text-secondary);line-height:1.5;margin:0 0 8px}
+.cr-sum{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.cr-pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--surface-1);color:var(--text-secondary)}
+.cr-pill.w{background:var(--bg-warning);color:var(--text-warning)}
+.cr-pill.d{background:var(--bg-danger);color:var(--text-danger)}
+.cr-pill.ok{background:var(--t-bg);color:var(--t-tx)}
+.cr-g{border:0.5px solid var(--border-strong);border-radius:12px;background:var(--surface-2);margin:0 0 10px;overflow:hidden}
+.cr-gh{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;cursor:pointer;font-size:15px;font-weight:500}
+.cr-gh:focus-visible{outline:2px solid var(--t-bd);outline-offset:-2px}
+.cr-gh small{margin-left:auto;font-size:12px;font-weight:400;color:var(--text-secondary)}
+.cr-gh small.w{color:var(--text-warning)}
+.cr-gb{padding:0 14px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 14px}
+.cr-g.shut .cr-gb{display:none}
+.cr-f{padding:6px 0}
+.cr-f.wide{grid-column:1/-1}
+.cr-lab{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:500;margin-bottom:4px}
+.cr-tag{font-size:11px;font-weight:400;padding:1px 7px;border-radius:999px;background:var(--surface-1);color:var(--text-secondary);white-space:nowrap}
+.cr-tag.inf{background:var(--bg-warning);color:var(--text-warning)}
+.cr-tag.ed{background:var(--t-bg);color:var(--t-tx)}
+.cr input,.cr select,.cr textarea{width:100%;box-sizing:border-box}
+.cr textarea{min-height:56px;resize:vertical}
+.cr-f.blank input,.cr-f.blank select,.cr-f.blank textarea{border-color:var(--border-warning,#d4a24c)}
+.cr-f.bad input,.cr-f.bad select{border-color:var(--text-danger)}
+.cr-msg{font-size:12px;line-height:1.45;margin-top:4px;color:var(--text-secondary)}
+.cr-msg.w{color:var(--text-warning)}.cr-msg.d{color:var(--text-danger)}
+.cr-cf{font-size:12px;line-height:1.45;margin-top:4px;padding:6px 8px;border-radius:8px;background:var(--bg-warning);color:var(--text-warning)}
+.cr-cf button{font-size:12px;padding:1px 8px;height:auto;min-height:0;margin-left:4px}
+.cr-q{font-size:14px;font-weight:500;margin:14px 0 6px;display:block}
+.cr-err{font-size:13px;color:var(--text-danger);margin:8px 0 0}
+</style>
+<div class="cr">
+<div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:0.5px solid var(--border);margin-bottom:14px;flex-wrap:wrap"><span style="width:10px;height:10px;border-radius:2px;background:var(--t-bd)" aria-hidden="true"></span><span id="cl" style="font-size:16px;font-weight:500"></span><code style="font-size:12px;padding:2px 7px;border-radius:var(--radius);background:var(--surface-1);color:var(--text-secondary)">/charter</code><span style="margin-left:auto;font-size:13px;color:var(--text-secondary)">Check and build</span></div>
+<div style="font-size:15px;font-weight:500;margin:0 0 4px">Here is the charter, field by field</div>
+<p class="cr-h" id="sub"></p>
+<div class="cr-sum" id="sum"></div>
+<div id="groups"></div>
+<label class="cr-q" for="notes">Anything else to change?<span style="font-weight:400;color:var(--text-secondary)"> Optional</span></label>
+<input type="text" id="notes" placeholder="Such as: the scope line should mention the member portal">
+<div id="err" class="cr-err" hidden></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap">
+<span id="foot" style="font-size:13px;color:var(--text-secondary)"></span>
+<button id="goBtn" style="background:var(--t-bd);color:var(--t-bg);border-color:var(--t-bd)">Build the charter ↗</button>
+</div>
+<div id="out" hidden style="font-size:13px;white-space:pre-wrap;margin-top:8px"></div>
+</div>
+<script>
+/* CFG is the only line the command changes. values: the builder's field ids. src: where each value came from, in a few words.
+   inf: ids whose value Claude worked out rather than read (shown "Inferred, confirm"). conflicts: {id:[{v,src}]} the other values a source gave.
+   version: the charter version this build will carry. existing: the client's charter page when one exists, else ''. */
+var CFG={client:'Brightwater Health Plan',version:'1.0',existing:'',checked:'the executed order form, the executed PSA and the sales handoff doc',
+values:{client:'Brightwater Health Plan',date:'2026-12-14',version:'1.0',hours:'60',ramp:'',start:'2027-01-01',end:'2027-12-31',fee:'10800',rate:'180',overage:'195',billing:'Monthly',invoiced:'in advance',rollover:"Unused hours don't roll over.",renewal:'Renews automatically',renewTerm:'12',notice:'2027-11-01',dm:'Dana Ruiz',d2d:'Sam Patel',fa:'Jordan Lee',cons:'Riley Chen, Morgan Diaz',dev:'As needed',esc:'',acct:'',scope:'Salesforce administration, enhancements and reporting for member services',cycle:'month',checkin:'Every two weeks',statusDay:'Friday',review:'Quarterly',intake:'',chat:'Slack',hoursTz:'9am to 5pm ET',systems:'Salesforce production and sandboxes'},
+src:{client:'Order form',hours:'Order form §2',start:'Order form §1',end:'Order form §1',fee:'Order form §2',rate:'Order form §2',overage:'PSA §4.2',billing:'Order form §3',invoiced:'PSA §5',rollover:'Order form §2',renewal:'PSA §9.1',renewTerm:'PSA §9.1',notice:'PSA §9.1, 60 days before end',dm:'Handoff doc',d2d:'Handoff doc',fa:'TaskRay project',cons:'TaskRay project',scope:'Order form §1',chat:'Handoff doc'},
+inf:['notice','cycle','checkin','statusDay','review','hoursTz','systems','dev'],
+conflicts:{rate:[{v:'175',src:'Proposal rate card'}]}};
+
+var FIELDS=[
+ {g:'Engagement',id:'client',l:'Client name'},{g:'Engagement',id:'date',l:'Charter date',t:'date'},{g:'Engagement',id:'version',l:'Version',t:'ver'},
+ {g:'Contract',id:'hours',l:'Monthly hours',t:'int'},{g:'Contract',id:'ramp',l:'Months that differ',opt:1,area:1,max:200},
+ {g:'Contract',id:'start',l:'Start date',t:'date'},{g:'Contract',id:'end',l:'End date',t:'date'},
+ {g:'Contract',id:'fee',l:'Monthly fee ($)',t:'money'},{g:'Contract',id:'rate',l:'Hourly rate ($)',t:'money'},{g:'Contract',id:'overage',l:'Overage rate per hour ($)',t:'money'},
+ {g:'Contract',id:'billing',l:'Billing',opts:['Monthly','Quarterly']},{g:'Contract',id:'invoiced',l:'Invoiced',opts:['in advance','in arrears']},
+ {g:'Contract',id:'rollover',l:'Unused hours',opts:["Unused hours don't roll over.","Up to 20% of unused hours roll over to the next month, capped at your monthly allotment."],wide:1},
+ {g:'Contract',id:'renewal',l:'Renewal',opts:['Renews automatically','Ends unless renewed']},{g:'Contract',id:'renewTerm',l:'Auto-renews for (months)',t:'months'},{g:'Contract',id:'notice',l:'Renewal notice by',t:'date'},
+ {g:'People',id:'dm',l:'Client decision maker',t:'name'},{g:'People',id:'d2d',l:'Client day-to-day contact',t:'name'},{g:'People',id:'fa',l:'Kicksaw functional architect',t:'name'},
+ {g:'People',id:'cons',l:'Kicksaw consultants',t:'name'},{g:'People',id:'dev',l:'Developer or specialist',t:'name'},{g:'People',id:'esc',l:'Kicksaw escalation point',t:'name'},{g:'People',id:'acct',l:'Account contact',t:'name'},
+ {g:'Ways of working',id:'scope',l:'Scope, one sentence in the client’s terms',area:1,max:240,wide:1},
+ {g:'Ways of working',id:'cycle',l:'Planning cycle',opts:['month','two-week cycle']},{g:'Ways of working',id:'checkin',l:'Planning check-in',opts:['Weekly','Every two weeks']},
+ {g:'Ways of working',id:'statusDay',l:'Status report goes out every',opts:['Monday','Tuesday','Wednesday','Thursday','Friday']},
+ {g:'Ways of working',id:'review',l:'Service review',opts:['Monthly','Quarterly','Twice a year, before renewal']},
+ {g:'Ways of working',id:'intake',l:'Intake channel',sug:['the Kicksaw Jira service desk',"the client's Jira project",'the shared Slack channel']},
+ {g:'Ways of working',id:'chat',l:'Day-to-day chat',opts:['Slack','Teams','email']},
+ {g:'Ways of working',id:'hoursTz',l:'Business hours and time zone',t:'bhours',ph:'9am to 5pm ET'},
+ {g:'Ways of working',id:'systems',l:'Systems we need access to',sug:['Salesforce production and sandboxes','Salesforce production, sandboxes and connected apps'],wide:1}];
+var FM={};FIELDS.forEach(function(f){FM[f.id]=f});
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function emit(m){if(typeof sendPrompt==='function'){sendPrompt(m);return}var o=$('out');o.hidden=false;o.textContent='Copy this into the chat:\n'+m}
+var V={},BASE={};FIELDS.forEach(function(f){V[f.id]=String(CFG.values[f.id]==null?'':CFG.values[f.id]);BASE[f.id]=V[f.id]});
+var INF={};(CFG.inf||[]).forEach(function(i){INF[i]=1});
+var CONF=CFG.conflicts||{},SETTLED={};
+var isoOk=function(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(new Date(s+'T12:00:00'))};
+function money(n){return '$'+(+n).toLocaleString('en-US',{maximumFractionDigits:2})}
+/* The builder's own checks (core.js issues()), plus the rate check written as the plan asks. */
+function issues(){var out=[],g=function(id){return String(V[id]||'').trim()},err=function(id,m){out.push({id:id,m:m,hard:1})},warn=function(id,m){out.push({id:id,m:m})};
+ FIELDS.forEach(function(f){var s=g(f.id);if(!s)return;
+  if(f.t==='date'&&!isoOk(s))err(f.id,'Use a date.');
+  if(f.t==='money'&&(isNaN(+s)||+s<=0))err(f.id,'Enter an amount in dollars, above zero.');
+  if(f.t==='int'&&!(/^\d+$/.test(s)&&+s>=1&&+s<=744))err(f.id,'Enter whole hours between 1 and 744.');
+  if(f.t==='months'&&!(/^\d+$/.test(s)&&+s>=1&&+s<=60))err(f.id,'Enter whole months between 1 and 60.');
+  if(f.t==='name'&&/[@\d]/.test(s)&&!/^(TBD|As needed)$/i.test(s))warn(f.id,'Use names here, not emails or numbers.');
+  if(f.max&&s.length>f.max)warn(f.id,'Keep this under '+f.max+' characters so it reads as one bullet ('+s.length+' now).');
+  if(f.t==='bhours'&&!/^\d{1,2}(:\d{2})?(am|pm) to \d{1,2}(:\d{2})?(am|pm) [A-Z]{2,4}$/.test(s))err(f.id,'Write it as 9am to 5pm ET.');
+  if(f.t==='ver'&&!/^\d+(\.\d+)*$/.test(s))err(f.id,'Use a number such as 1.0 or 1.1.')});
+ var S=g('start'),E=g('end'),N=g('notice');
+ if(isoOk(S)&&isoOk(E)&&E<=S)err('end','The end date must be after the start date.');
+ if(isoOk(N)&&isoOk(E)&&N>E)err('notice','The notice date must be on or before the end date.');
+ if(isoOk(N)&&isoOk(S)&&N<S)err('notice','The notice date must be after the start date.');
+ var F=+g('fee'),H=+g('hours'),R=+g('rate');
+ if(F>0&&H>0&&R>0&&Math.abs(F-H*R)>.5)warn('fee','This isn’t '+H+' hours × '+money(R)+' = '+money(H*R)+'. Check the order form.');
+ if(/^Up to 20%/.test(g('rollover'))&&H>0&&H<100)warn('rollover','The 20% rollover applies to contracts of 100+ hours a month. This one is '+H+'.');
+ var O=+g('overage');if(O>0&&R>0&&O<R)warn('overage','This is below the hourly rate. Check the order form.');
+ if(g('renewal')==='Ends unless renewed'&&g('renewTerm'))warn('renewTerm','Only used when the contract renews automatically.');
+ return out}
+function needed(f){if(f.opt)return false;if(f.id==='renewTerm')return V.renewal==='Renews automatically';return true}
+function ctl(f){var id='f-'+f.id,v=V[f.id];
+ if(f.opts)return '<select id="'+id+'"><option value="">Choose…</option>'+f.opts.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>';
+ if(f.area)return '<textarea id="'+id+'">'+esc(v)+'</textarea>';
+ if(f.t==='date')return '<input type="date" id="'+id+'" value="'+esc(v)+'">';
+ if(f.t==='money'||f.t==='int'||f.t==='months')return '<input type="number" min="0" step="'+(f.t==='money'?'0.01':'1')+'" id="'+id+'" value="'+esc(v)+'">';
+ return '<input type="text" id="'+id+'" value="'+esc(v)+'" placeholder="'+esc(f.ph||'')+'"'+(f.sug?' list="l-'+f.id+'"':'')+'>'+(f.sug?'<datalist id="l-'+f.id+'">'+f.sug.map(function(o){return '<option value="'+esc(o)+'">'}).join('')+'</datalist>':'')}
+var groups=[];FIELDS.forEach(function(f){if(groups.indexOf(f.g)<0)groups.push(f.g)});
+$('groups').innerHTML=groups.map(function(g){return '<div class="cr-g" data-g="'+esc(g)+'"><button type="button" class="cr-gh" aria-expanded="true"><span>'+esc(g)+'</span><small></small></button><div class="cr-gb">'+
+ FIELDS.filter(function(f){return f.g===g}).map(function(f){return '<div class="cr-f'+(f.area||f.wide?' wide':'')+'" id="w-'+f.id+'"><label class="cr-lab" for="f-'+f.id+'"><span>'+esc(f.l)+'</span><span class="cr-tag" hidden></span></label>'+ctl(f)+'<div class="cr-cfx"></div><div class="cr-msg" hidden></div></div>'}).join('')+'</div></div>'}).join('');
+document.querySelectorAll('.cr-gh').forEach(function(b){b.addEventListener('click',function(){var g=b.parentNode,s=g.classList.toggle('shut');b.setAttribute('aria-expanded',String(!s))})});
+FIELDS.forEach(function(f){var el=$('f-'+f.id);el.addEventListener(f.opts||f.t==='date'?'change':'input',function(){V[f.id]=el.value;sync()})});
+$('cl').textContent=CFG.client;
+$('sub').textContent=(CFG.existing?'Version '+CFG.version+' of the charter, replacing the one live now. ':'')+'Filled from '+(CFG.checked||'the client’s documents')+'. Change anything that is wrong. Blanks show as highlighted gaps in the charter.';
+function setConf(id,v){V[id]=v;$('f-'+id).value=v;SETTLED[id]=1;sync()}
+function sync(){var iss=issues(),by={};iss.forEach(function(i){(by[i.id]=by[i.id]||[]).push(i)});
+ var blank=0,inf=0,conf=0;
+ FIELDS.forEach(function(f){var w=$('w-'+f.id),v=String(V[f.id]||'').trim(),tg=w.querySelector('.cr-tag'),m=w.querySelector('.cr-msg'),cf=w.querySelector('.cr-cfx'),my=by[f.id]||[];
+  var isB=!v&&needed(f),ed=v!==String(BASE[f.id]||'').trim();if(isB)blank++;
+  w.classList.toggle('blank',isB);w.classList.toggle('bad',my.some(function(i){return i.hard}));
+  if(ed){tg.hidden=false;tg.className='cr-tag ed';tg.textContent='Edited'}
+  else if(INF[f.id]&&v){tg.hidden=false;tg.className='cr-tag inf';tg.textContent='Inferred, confirm';inf++}
+  else if(CFG.src[f.id]&&v){tg.hidden=false;tg.className='cr-tag';tg.textContent=CFG.src[f.id]}
+  else if(isB){tg.hidden=false;tg.className='cr-tag inf';tg.textContent='Not found'}
+  else tg.hidden=true;
+  var c=CONF[f.id];if(c&&c.length&&!SETTLED[f.id]){conf++;cf.innerHTML='<div class="cr-cf">Sources disagree. '+c.map(function(x,k){return esc(x.src)+' says '+esc(f.t==='money'?money(x.v):x.v)+'<button type="button" data-k="'+k+'">Use this</button>'}).join(' · ')+'<button type="button" data-keep>Keep '+esc(f.t==='money'&&v?money(v):v||'blank')+'</button></div>';
+   cf.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){setConf(f.id,String(c[+b.dataset.k].v))}});cf.querySelector('[data-keep]').onclick=function(){SETTLED[f.id]=1;sync()}}else cf.innerHTML='';
+  m.hidden=!my.length;m.className='cr-msg'+(my.some(function(i){return i.hard})?' d':' w');m.textContent=my.map(function(i){return i.m}).join(' ')});
+ groups.forEach(function(g){var n=FIELDS.filter(function(f){return f.g===g&&needed(f)&&!String(V[f.id]||'').trim()}).length,s=document.querySelector('.cr-g[data-g="'+g+'"] small');s.textContent=n?n+' blank':'Done';s.className=n?'w':''});
+ var hard=iss.filter(function(i){return i.hard}).length,soft=iss.length-hard,tot=FIELDS.filter(needed).length;
+ $('sum').innerHTML='<span class="cr-pill '+(blank?'':'ok')+'">'+(tot-blank)+' of '+tot+' filled</span>'+(blank?'<span class="cr-pill w">'+blank+' blank</span>':'')+(inf?'<span class="cr-pill w">'+inf+' to confirm</span>':'')+(conf?'<span class="cr-pill w">'+conf+(conf===1?' conflict':' conflicts')+'</span>':'')+(hard?'<span class="cr-pill d">'+hard+(hard===1?' error':' errors')+'</span>':'')+(soft?'<span class="cr-pill w">'+soft+(soft===1?' check':' checks')+'</span>':'');
+ $('foot').textContent=hard?'Fix the errors first.':conf?'Settle the conflicts, or keep the value shown.':blank?'Blanks show as highlighted gaps. Build anyway or fill them.':'Ready to build.';
+ $('goBtn').disabled=!!hard}
+$('goBtn').addEventListener('click',function(){var hard=issues().filter(function(i){return i.hard});if(hard.length){$('err').hidden=false;$('err').textContent='Fix first: '+hard.map(function(i){return FM[i.id].l}).join(', ')+'.';return}
+ var ed=FIELDS.filter(function(f){return String(V[f.id]||'').trim()!==String(BASE[f.id]||'').trim()}).map(function(f){return f.id});
+ var conf=Object.keys(CONF).filter(function(k){return !SETTLED[k]});
+ var blank=FIELDS.filter(function(f){return needed(f)&&!String(V[f.id]||'').trim()}).map(function(f){return f.id});
+ var unconf=Object.keys(INF).filter(function(k){return ed.indexOf(k)<0&&String(V[k]||'').trim()});
+ var n=$('notes').value.trim();
+ emit('Charter for '+CFG.client+' · /charter · build\n'+JSON.stringify({values:V,edited:ed,blank:blank,inferred_kept:unconf,conflicts_kept:conf,notes:n}))});
+sync();
+</script>
