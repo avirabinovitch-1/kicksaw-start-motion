@@ -24,6 +24,8 @@ BLOCKS = {  # pre id on the page -> skill folder
     'refSkillText': 'refinement',
     'decSkillText': 'decision',
     'updSkillText': 'update-stories',
+    'chSkillText': 'charter',
+    'srSkillText': 'status-report',
 }
 
 # Lines the page's copy of a skill leaves out or words differently. The page is shared widely and says nothing
