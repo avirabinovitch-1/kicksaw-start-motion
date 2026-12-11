@@ -76,9 +76,10 @@ Work in the session's working folder.
 
 1. Write `prefill.json` in the builder's shape: `{"values": {...}, "sources": {...}}`, with the six lists inside `values`. Drop the `src` keys from the rows.
 2. Build the page: `python3 ms-builders/scripts/build-page.py status prefill.json "<Client> Weekly Status Report.html"`.
-3. Publish it. The first week is a new artifact titled "[Client] Weekly Status Report". Every week after is a new version of the same page, labelled "Week of [Monday's date]", so the page always shows the latest week and its history keeps the rest.
+3. Publish it. The first week is a new artifact titled "[Client] Weekly Status Report". Every week after is a new version of the same page, labelled "Week of [Monday's date]", so the page always shows the latest week and its history keeps the rest. Then turn on the page's Download PDF button: declare the `downloads` capability on the artifact (`{"downloads": true}`, kept alongside anything already declared). Do this on every publish, new page or new version.
 4. Render the PDF: `node ms-builders/scripts/build-pdf.js status prefill.json "<Client> Weekly Status Report <yyyy-mm-dd>.pdf"` (the Monday's date). Install `pdf-lib` and `@pdf-lib/fontkit` with `npm install --no-save` first if they are missing.
 5. Save the PDF to the client's Drive folder with the Google Drive connector, in a "Status reports" folder inside it when there is one, otherwise the client folder. One file per week; never replace an earlier week.
+6. Put the same PDF in the chat as a file the consultant can open and download (the session's send-file tool), so they can export it from the chat without going to Drive or the page.
 
 If node cannot run, say so in one line and point the consultant to the page's Download PDF button. Everything else still runs.
 
@@ -87,7 +88,7 @@ If node cannot run, say so in one line and point the consultant to the page's Do
 A few lines:
 
 - The hours headline in one sentence ("31.5 of 60 hours used, running ahead: about 8 over by month end at this pace")
-- The page and the Drive PDF
+- The page, the Drive PDF, and the PDF itself in the chat
 - What is blank on the report
 - Suggested escalations and overage notes the consultant did not tick, so they can decide
 - Who checked it: "Checked by [name] on [date]"
