@@ -18,6 +18,7 @@
   },
   "differences_from_source": [
     "Fonts: Source Sans 3 and Inter from Google Fonts, subset to Latin (the source embeds its own subsets). Same faces and weights.",
-    "Saved browser edits are kept per charter version and per report week, so a republished charter or a new week's report opens with its new values instead of last week's edits."
+    "Saved browser edits are kept per charter version and per report week, so a republished charter or a new week's report opens with its new values instead of last week's edits.",
+    "Edits save to the page itself (the artifact's db, document drafts/v<version> or drafts/<week>), so they last, reach other devices and are what Claude makes the PDF from. A 'Edits saved' note sits next to the progress bar. The browser copy is the fallback."
   ]
 }

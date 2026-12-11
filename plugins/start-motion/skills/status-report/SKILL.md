@@ -70,20 +70,29 @@ Put each in `sug`. They reach the report only if the consultant ticks them.
 
 **Where no visual can be shown,** show the same in the chat: the hours headline, each section with its items and sources, a line for each section you could not fill asking for it, the suggestions marked as suggestions, and wait.
 
-## 4. Build
+## 4. Build the page
 
 Work in the session's working folder.
 
 1. Write `prefill.json` in the builder's shape: `{"values": {...}, "sources": {...}}`, with the six lists inside `values`. Drop the `src` keys from the rows.
 2. Build the page: `python3 ms-builders/scripts/build-page.py status prefill.json "<Client> Weekly Status Report.html"`.
-3. Publish it. The first week is a new artifact titled "[Client] Weekly Status Report". Every week after is a new version of the same page, labelled "Week of [Monday's date]", so the page always shows the latest week and its history keeps the rest. Then turn on the page's Download PDF button: declare the `downloads` capability on the artifact (`{"downloads": true}`, kept alongside anything already declared). Do this on every publish, new page or new version.
-4. Render the PDF: `node ms-builders/scripts/build-pdf.js status prefill.json "<Client> Weekly Status Report <yyyy-mm-dd>.pdf"` (the Monday's date). Install `pdf-lib` and `@pdf-lib/fontkit` with `npm install --no-save` first if they are missing.
-5. Save the PDF to the client's Drive folder with the Google Drive connector, in a "Status reports" folder inside it when there is one, otherwise the client folder. One file per week; never replace an earlier week.
-6. Put the same PDF in the chat as a file the consultant can open and download (the session's send-file tool), so they can export it from the chat without going to Drive or the page.
+3. Publish it. The first week is a new artifact titled "[Client] Weekly Status Report". Every week after is a new version of the same page, labelled "Week of [Monday's date]", so the page always shows the latest week and its history keeps the rest.
+4. Declare the page's capabilities on every publish, first week or a new week: `{"downloads": true, "db": {"rules": [{"path": "", "read": "admin", "write": "admin"}]}}`. `db` saves the consultant's edits on the page itself, readable and changeable only by the page's owner and its editors, so the PDF can be made from them. `downloads` turns on the page's Download PDF button.
+5. Stop and hand over, in two or three lines: the page is ready to look over and change. Every field and row on the left updates the report on the right; edits save to the page as they are made. When it reads right, they tell you it is ready ("make the PDF", "it's ready", "done") and you make the PDF from the page as they left it. Do not make the PDF before they say so.
+
+## 5. Make the PDF
+
+When the consultant says the page is ready:
+
+1. Read the page's saved edits with the Artifact tool's db read: the document `drafts/<Monday's date as yyyy-mm-dd>` on the report's artifact. Its `values` are the report as the consultant left it. If nothing is saved for this week, nobody changed the page: use `prefill.json`.
+2. Say in one line what changed on the page since the card ("Changed on the page: allotment, two items in Upcoming work"), or "No changes on the page".
+3. Write the values to `final.json` (`{"values": {...}}`) and render the PDF: `node ms-builders/scripts/build-pdf.js status final.json "<Client> Weekly Status Report <yyyy-mm-dd>.pdf"` (the Monday's date). Install `pdf-lib` and `@pdf-lib/fontkit` with `npm install --no-save` first if they are missing.
+4. Save the PDF to the client's Drive folder with the Google Drive connector, in a "Status reports" folder inside it when there is one, otherwise the client folder. One file per week; never replace an earlier week. If they ask for the PDF again after more changes, save it as a new file with the time in its name.
+5. Put the same PDF in the chat as a file the consultant can open and download (the session's send-file tool).
 
 If node cannot run, say so in one line and point the consultant to the page's Download PDF button. Everything else still runs.
 
-## 5. Report back
+## 6. Report back
 
 A few lines:
 
@@ -92,7 +101,7 @@ A few lines:
 - What is blank on the report
 - Suggested escalations and overage notes the consultant did not tick, so they can decide
 - Who checked it: "Checked by [name] on [date]"
-- Send it to the client on the day the charter names (the status report day)
+- Send the PDF to the client on the day the charter names (the status report day)
 
 ## Log the run
 
@@ -104,7 +113,7 @@ Ran by: <name if the session says; otherwise leave it for them>
 Checked by: <the person who pressed Build this week's report>
 Sources reached: <TaskRay time, allocation or charter, Jira or Notion, calendar, last week>
 Had to ask for: <the sections that were boxes>
-Corrected: <what the consultant changed on the card, one to three sentences, or "Nothing">
+Corrected: <what the consultant changed on the card and on the page, one to three sentences, or "Nothing">
 Output: <the page link and the Drive PDF link>
 ```
 

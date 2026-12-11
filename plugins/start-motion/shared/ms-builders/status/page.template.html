@@ -33,6 +33,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.pri{background:var(--orange);border-color:var(--orange)}
 .btn:disabled{opacity:.6;cursor:progress}
 .btn:focus-visible,.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.sv{font:500 12.5px Inter,sans-serif;color:rgba(255,255,255,.75);margin-left:12px;white-space:nowrap}
 .msg{flex-basis:100%;font:500 13.5px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:4px}
 .msg:empty{display:none}
 .wrap{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:24px;padding:20px max(2vw,16px) 60px;max-width:1500px;margin:0 auto;align-items:start}
@@ -41,7 +42,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <header class="bar">
   <div class="mk" id="mk"></div>
   <h1>Weekly status report builder</h1>
-  <div class="prog"><div class="track"><span id="pbar"></span></div><span id="ptxt">Checking fields…</span></div>
+  <div class="prog"><div class="track"><span id="pbar"></span></div><span id="ptxt">Checking fields…</span><span id="sv" class="sv"></span></div>
   <div class="acts"><button class="btn" id="b-reset" type="button">Reset</button><button class="btn pri" id="b-pdf" type="button">Download PDF</button></div>
   <div class="msg" id="msg" role="status"></div>
 </header>
@@ -197,7 +198,14 @@ __CORE__
   let v=fresh();
   try{const s=store&&JSON.parse(store.getItem(KEY)||'null');if(s&&typeof s==='object'){META.forEach(f=>{if(f.id in s)v[f.id]=s[f.id]});LIST_ORDER.forEach(L=>{if(Array.isArray(s[L]))v[L]=s[L]})}}catch(e){}
   const msg=t=>{$('#msg').textContent=t;clearTimeout(msg.t);if(t)msg.t=setTimeout(()=>$('#msg').textContent='',6000)};
-  const save=()=>{try{store&&store.setItem(KEY,JSON.stringify(v))}catch(e){}};
+  const DOC='drafts/'+String(pre.values.weekOf||'week').replace(/[^0-9A-Za-z-]/g,'_');
+
+  /* Saved edits: kept on the page itself (db) so they last, reach other devices and the PDF Claude makes; this browser's copy is the fallback. */
+  let pdb=null,pdbReady=false,pdbT=null;
+  const svs=t=>{const e=$('#sv');if(e)e.textContent=t};
+  function dbWrite(){if(!pdb||!pdbReady)return;clearTimeout(pdbT);svs('Saving…');pdbT=setTimeout(async()=>{try{await pdb.doc(DOC).set({values:JSON.parse(JSON.stringify(v)),savedAt:new Date().toISOString()});svs('Edits saved')}catch(e){svs('Edits not saved')}},700)}
+  function applySaved(s){META.forEach(f=>{if(f.id in s)v[f.id]=s[f.id]});LIST_ORDER.forEach(L=>{if(Array.isArray(s[L]))v[L]=s[L]});META.forEach(f=>{const e=$('#f-'+f.id);if(e)e.value=v[f.id]||''});LIST_ORDER.forEach(drawList);sync()}
+  const save=()=>{try{store&&store.setItem(KEY,JSON.stringify(v))}catch(e){}dbWrite()};
   $('#mk').innerHTML=logoSvg('#FFFFFF',26);
 
   /* ----- form: single fields ----- */
@@ -261,9 +269,16 @@ __CORE__
     if(!w){const m=id.match(/^(\w+)\.(\d+)/);if(m)w=document.getElementById('it-'+m[1]+'-'+m[2])}if(!w)return;
     w.closest('.grp').classList.remove('shut');w.scrollIntoView({block:'center',behavior:'smooth'});(w.querySelector('input,select,textarea'))?.focus();w.classList.add('flash');setTimeout(()=>w.classList.remove('flash'),1200)});
   $('#b-reset').addEventListener('click',()=>{const b=$('#b-reset');
-    if(b.dataset.arm){delete b.dataset.arm;b.textContent='Reset';v=fresh();META.forEach(f=>$('#f-'+f.id).value=v[f.id]||'');LIST_ORDER.forEach(drawList);try{store&&store.removeItem(KEY)}catch(e){}sync();msg('Cleared. Ready for a new week.');return}
+    if(b.dataset.arm){delete b.dataset.arm;b.textContent='Reset';v=fresh();META.forEach(f=>$('#f-'+f.id).value=v[f.id]||'');LIST_ORDER.forEach(drawList);try{store&&store.removeItem(KEY)}catch(e){}save();sync();msg('Cleared. Ready for a new week.');return}
     b.dataset.arm=1;b.textContent='Click again to clear';setTimeout(()=>{delete b.dataset.arm;b.textContent='Reset'},3500)});
 
+
+  (async()=>{let c=null;try{c=(window.claude&&typeof window.claude.use==='function')?await window.claude.use('db'):null}catch(e){}
+    if(!c){svs('Edits stay in this browser');return}
+    pdb=c;const tm=setTimeout(()=>{if(!pdbReady)svs('Saved edits did not load')},10000);
+    try{const snap=await pdb.doc(DOC).get();clearTimeout(tm);const s=snap.exists?(snap.data()||{}):null;
+      if(s&&s.values){applySaved(s.values);svs('Saved edits loaded')}else svs('Edits save to this page');pdbReady=true}
+    catch(e){clearTimeout(tm);svs('Saved edits did not load')}})();
   /* ----- PDF ----- */
   let dlP=null;try{dlP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads'):null}catch(e){}
   const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error(src));document.head.appendChild(s)});

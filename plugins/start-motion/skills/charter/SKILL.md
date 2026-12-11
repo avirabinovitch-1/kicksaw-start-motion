@@ -62,20 +62,29 @@ The card shows every field grouped as the builder groups them (Engagement, Contr
 
 **Where no visual can be shown,** list the fields in the chat in the same groups, one line each with its value and source, mark blanks, inferred values and conflicts, list the checks that fail, and ask the consultant to reply with changes or "build".
 
-## 4. Build
+## 4. Build the page
 
 Work in the session's working folder. The scripts are in this skill's folder.
 
 1. Write the values to `prefill.json` in the builder's shape: `{"values": {...}, "sources": {...}, "notes": [...]}`. `sources` carries the source labels for the fields that kept their source value (so the page shows "From Order form §2"). `notes` lists, in plain words, anything still to confirm: each blank, each inferred value the consultant kept, each conflict they kept. The page shows them under "Check before sending".
 2. Build the page: `python3 ms-builders/scripts/build-page.py charter prefill.json "<Client> Service Charter.html"`.
-3. Publish it as an artifact from that file (the Artifact tool, with the file's path). A first charter is a new artifact titled "[Client] Service Charter". An update publishes a new version of the client's existing charter page, labelled "Version [n]". Then turn on the page's Download PDF button: declare the `downloads` capability on the artifact (`{"downloads": true}`, kept alongside anything already declared). Do this on every publish, new page or new version.
-4. Render the PDF: `node ms-builders/scripts/build-pdf.js charter prefill.json "<Client> Kicksaw Managed Services - Service Charter v<version>.pdf"`. If `pdf-lib` is missing, run `npm install --no-save pdf-lib @pdf-lib/fontkit` in the working folder first. The script refuses to build while a field has an error, and says which.
-5. Save the PDF to the client's Drive folder with the Google Drive connector (create file, the PDF as content, `application/pdf`, conversion off). Put it in the folder that holds the client's engagement documents when there is one; otherwise in the client folder itself. Never replace an earlier version's PDF; each version is its own file.
-6. Put the same PDF in the chat as a file the consultant can open and download (the session's send-file tool), so they can export it from the chat without going to Drive or the page.
+3. Publish it as an artifact from that file (the Artifact tool, with the file's path). A first charter is a new artifact titled "[Client] Service Charter". An update publishes a new version of the client's existing charter page, labelled "Version [n]".
+4. Declare the page's capabilities on every publish, new page or new version: `{"downloads": true, "db": {"rules": [{"path": "", "read": "admin", "write": "admin"}]}}`. `db` saves the consultant's edits on the page itself, readable and changeable only by the page's owner and its editors, so the PDF can be made from them. `downloads` turns on the page's Download PDF button.
+5. Stop and hand over, in two or three lines: the page is ready to look over and change. Every field on the left updates the charter on the right; edits save to the page as they are made. When it reads right, they tell you it is ready ("make the PDF", "it's ready", "done") and you make the PDF from the page as they left it. Do not make the PDF before they say so.
 
-If node cannot run in the session, say so in one line, and tell the consultant to open the published page and use its Download PDF button, then drop the file in the Drive folder. Everything else still runs.
+## 5. Make the PDF
 
-## 5. Report back
+When the consultant says the page is ready:
+
+1. Read the page's saved edits with the Artifact tool's db read: the document `drafts/v<version>` on the charter's artifact, with every character other than letters and digits in the version replaced by `_` (version 1.0 is `drafts/v1_0`). Its `values` are the charter as the consultant left it. If nothing is saved, nobody changed the page: use `prefill.json`.
+2. Say in one line what changed on the page since the card ("Changed on the page: day-to-day contact, status report day"), or "No changes on the page".
+3. Write the values to `final.json` (`{"values": {...}}`) and render the PDF: `node ms-builders/scripts/build-pdf.js charter final.json "<Client> Kicksaw Managed Services - Service Charter v<version>.pdf"`. If `pdf-lib` is missing, run `npm install --no-save pdf-lib @pdf-lib/fontkit` in the working folder first. The script refuses to build while a field has an error, and says which: send them back to that field on the page.
+4. Save the PDF to the client's Drive folder with the Google Drive connector (create file, the PDF as content, `application/pdf`, conversion off). Put it in the folder that holds the client's engagement documents when there is one; otherwise in the client folder itself. Never replace an earlier version's PDF; each version is its own file. If they ask for the PDF again after more changes, save it as a new file with the time in its name.
+5. Put the same PDF in the chat as a file the consultant can open and download (the session's send-file tool).
+
+If node cannot run in the session, say so in one line and tell the consultant to use the page's Download PDF button, then drop the file in the Drive folder. Everything else still runs.
+
+## 6. Report back
 
 A few lines:
 
@@ -94,7 +103,7 @@ After the report, write one run-log row and say in one line that pasting it into
 Run log · start-motion:charter (v0.2.0) · 01 Onboard and Align · <client> · <date>
 Ran by: <the consultant's name if the session says; otherwise leave it for them>
 Checked by: <the person who pressed Build the charter>
-Corrected: <what the consultant changed on the card, in one to three plain sentences. "Nothing" if nothing.>
+Corrected: <what the consultant changed on the card and on the page, in one to three plain sentences. "Nothing" if nothing.>
 Had to ask for: <anything you had to ask for that you should have found. "Nothing" if nothing.>
 Blanks left: <field names, or "None">
 Output: <the page link and the Drive PDF link>
