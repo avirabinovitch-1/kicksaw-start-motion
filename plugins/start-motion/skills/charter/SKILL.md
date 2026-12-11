@@ -1,11 +1,11 @@
 ---
 name: charter
-description: Start Motion managed services, 01 Onboard and Align (/start-motion:charter). Builds or updates a Kicksaw managed services service charter for a client from the executed SOW or order form, the PSA, the handoff or knowledge-transfer doc and the proposal. Reads the sources, shows every charter field on a review card in the chat with where it came from, blanks, conflicts and the builder's checks, then publishes the client's charter page from James Forde's charter builder, renders the PDF and saves it to the client's Drive folder. Use whenever someone says "build the charter for [client]", "service charter", "update the charter", "new charter version" or "charter for [client]" on a managed services client.
+description: Start Motion managed services, 01 Onboard and Align (/start-motion:charter). Builds or updates a Kicksaw managed services service charter for a client from the executed SOW or order form, the PSA, the handoff or knowledge-transfer doc and the proposal. Reads the sources, shows every charter field on a review card in the chat with where it came from, blanks, conflicts and the builder's checks, then publishes the client's charter page from James Forde's charter builder for the consultant to change anything, and when they say it's ready, makes the PDF from the page, saves it to the client's Drive folder and puts it in the chat. Use whenever someone says "build the charter for [client]", "service charter", "update the charter", "new charter version" or "charter for [client]" on a managed services client.
 ---
 
 # Kicksaw managed services charter
 
-One request ("build the charter") gets a filled, checked charter: a published page and a PDF in the client's Drive folder. The consultant checks every value on one card before anything is built. Updating a charter is the same command; it publishes the next version.
+One request ("build the charter") gets a filled, checked charter: the consultant checks every value on one card, changes anything on the published page, and gets the PDF in the chat and in the client's Drive folder. Updating a charter is the same command; it publishes the next version.
 
 Read `references/method.md` and `references/ms-ai-drafts.md` in this skill's folder at the start of every run. The second says where the client, the track and each Salesforce fact come from, and the rule that a charter is a draft until a named person has checked it.
 

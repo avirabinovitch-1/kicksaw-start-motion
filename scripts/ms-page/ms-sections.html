@@ -49,9 +49,9 @@
     <li><div class="path-n">3</div><div class="path-body"><p class="path-when">Before the kickoff call</p><h3>Kickoff deck</h3>
       <p><code>/start-motion:kickoff</code> opens the slide picker already on the client's engagement model (Traditional MS or Project).</p></div></li>
     <li><div class="path-n">4</div><div class="path-body"><p class="path-when">After kickoff</p><h3>Service charter</h3>
-      <p><code>/start-motion:charter</code> fills the charter from the signed documents, shows you every value on one card, then publishes the charter page and saves the PDF to the client's Drive folder.</p></div></li>
+      <p><code>/start-motion:charter</code> fills the charter from the signed documents, shows you every value on one card, then publishes the charter page for you to change anything and makes the PDF when you say it's ready.</p></div></li>
     <li><div class="path-n">5</div><div class="path-body"><p class="path-when">Every week</p><h3>Status report</h3>
-      <p><code>/start-motion:status-report</code> gathers the week's hours from TaskRay and the work from Jira or Notion, asks you for anything it cannot find, then publishes this week's report and saves the PDF.</p></div></li>
+      <p><code>/start-motion:status-report</code> gathers the week's hours from TaskRay and the work from Jira or Notion, asks you for anything it cannot find, then publishes the report page for you to change anything and makes the PDF when you say it's ready.</p></div></li>
     <li><div class="path-n">6</div><div class="path-body"><p class="path-when">Any time</p><h3>Decisions and refinement</h3>
       <p><code>/start-motion:decision</code> builds a client decision slide. <code>/start-motion:refinement</code> prepares a refinement session from the stories in Jira, by sprint, by epic or one at a time.</p></div></li>
   </ol>
@@ -152,7 +152,7 @@
     <ol class="path">
       <li><div class="path-n">1</div><div class="path-body"><p class="path-when">Before kickoff</p><h3>Build the kickoff deck</h3><p>Run <code>/start-motion:kickoff</code>. The picker opens on the client's engagement model.</p></div></li>
       <li><div class="path-n">2</div><div class="path-body"><p class="path-when">After kickoff</p><h3>Build the charter</h3>
-        <p>Run <code>/start-motion:charter</code>. Claude reads the signed documents and shows you every charter field on one card, with where each value came from, the blanks, any conflicts and the builder's own checks. Fix anything, then press Build the charter. Claude publishes the charter page and saves the PDF to the client's Drive folder. Updating a charter is the same command; it publishes the next version.</p>
+        <p>Run <code>/start-motion:charter</code>. Claude reads the signed documents and shows you every charter field on one card, with where each value came from, the blanks, any conflicts and the builder's own checks. Fix anything, then press Build the charter. Claude publishes the charter page: change anything there, using the Check before sending list. Then tell Claude "make the PDF": it goes to the client's Drive folder and into the chat. Updating a charter is the same command; it asks first whether it's the same term or a new term, and publishes the next version.</p>
         <div class="prompt"><code id="msCharterAsk">Use the /start-motion:charter skill to build the service charter for [Client] from the signed documents in the client's Drive folder. Show me every field and its source before you build.</code><button type="button" class="btn" data-ms-copy="msCharterAsk">Copy</button></div>
         <div class="path-actions"><button type="button" class="btn" data-ms-copy="chSkillText">Copy the instructions</button></div>
         <details class="peek"><summary>See the instructions</summary><pre class="code skill" id="chSkillText"><code></code></pre></details>
@@ -220,7 +220,7 @@
   <div class="subpanel" data-panel="md-build" hidden>
     <ol class="path">
       <li><div class="path-n">1</div><div class="path-body"><p class="path-when">Every week, on the status report day</p><h3>Build this week's report</h3>
-        <p>Run <code>/start-motion:status-report</code>. Claude gathers hours used from TaskRay time, the month's allotment (the TaskRay allocation, else the charter, else the order form), the week's work from the client's Jira board or Notion, risks from blocked or flagged tickets, next week's sessions from your calendar and open items from last week. One card shows it all; where Claude could not find something, the card asks you in one box for that section. Press Build this week's report: the client's report page is republished for the week and the PDF goes to the Drive folder.</p>
+        <p>Run <code>/start-motion:status-report</code> and pick the dates the report covers (the past week by default). Claude gathers hours used from TaskRay time, the month's allotment (the TaskRay allocation, else the charter, else the order form), the week's work from the client's Jira board or Notion, risks from blocked or flagged tickets, next week's sessions from your calendar and open items from the last report. One card shows it all; where Claude could not find something, the card asks you in one box for that section. Press Build this week's report: Claude publishes the report page for you to change anything. Then tell Claude "make the PDF": it goes to the client's Drive folder and into the chat.</p>
         <div class="prompt"><code id="msStatusAsk">Use the /start-motion:status-report skill to build this week's status report for [Client]. Ask me for anything you cannot find.</code><button type="button" class="btn" data-ms-copy="msStatusAsk">Copy</button></div>
         <div class="path-actions"><button type="button" class="btn" data-ms-copy="srSkillText">Copy the instructions</button></div>
         <details class="peek"><summary>See the instructions</summary><pre class="code skill" id="srSkillText"><code></code></pre></details>

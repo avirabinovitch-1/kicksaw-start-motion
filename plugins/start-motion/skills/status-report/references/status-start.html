@@ -7,13 +7,9 @@
 .ss-dot{width:10px;height:10px;border-radius:2px;background:var(--t-bd);flex:none}
 .ss-cl{font-size:16px;font-weight:500}
 .ss-cmd{font-size:12px;padding:2px 7px;border-radius:var(--radius);background:var(--surface-1);color:var(--text-secondary)}
-.ss-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
-.ss-lab{font-size:13px;font-weight:500;color:var(--text-secondary);min-width:84px}
-.ss-lines{display:flex;flex-wrap:wrap;gap:6px}
-.ss-lines button{border:0.5px solid var(--border-strong);background:transparent;color:var(--text-secondary);font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;height:auto;min-height:0;cursor:pointer}
-.ss-lines button.on{background:var(--t-on);border-color:var(--t-on);color:var(--t-ontx)}
-.ss-lines button:disabled{cursor:not-allowed;opacity:.55}
-.ss-lines small{font-size:11px;font-weight:400;margin-left:4px}
+.ss-lab{font-size:13px;font-weight:500;color:var(--text-secondary);margin:0 0 6px}
+.ss-seg button:disabled{cursor:not-allowed;opacity:.6}
+.ss-seg small{font-size:11px;font-weight:400;margin-left:6px;opacity:.85}
 .ss-q{font-size:16px;font-weight:500;margin:0 0 4px}
 .ss-sub{font-size:13px;color:var(--text-secondary);line-height:1.5;margin:0 0 14px}
 .ss-seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--surface-1);margin:0 0 14px}
@@ -32,7 +28,8 @@
 </style>
 <div class="ss">
 <div class="ss-top"><span class="ss-dot" aria-hidden="true"></span><span class="ss-cl" id="cl"></span><code class="ss-cmd">/status-report</code></div>
-<div class="ss-line"><span class="ss-lab">Service line</span><div class="ss-lines" role="group" aria-label="Service line" id="lines"></div></div>
+<div class="ss-lab">Service line</div>
+<div class="ss-seg" role="group" aria-label="Service line" id="lines" style="margin-bottom:18px"></div>
 <div class="ss-q">Which dates should this report cover?</div>
 <p class="ss-sub">The work done between these dates goes on the report. Hours show for the month so far.</p>
 <div class="ss-seg" role="group" aria-label="Date range" id="seg"></div>
@@ -47,7 +44,7 @@
 <script>
 /* CFG is the only line the command changes. client: from the Claude Project. today: yyyy-mm-dd in the consultant's time zone.
    lines: the service lines with a status report template. Only those with ready:true can be picked; the first ready one is selected. */
-var CFG={"client":"Electromed","today":"2026-12-10","lines":[{"k":"managed-services","l":"Managed services","ready":true},{"k":"sow","l":"SOW projects","ready":false},{"k":"jumpstart","l":"Jumpstarts","ready":false}]};
+var CFG={"client":"Electromed","today":"2026-12-10","lines":[{"k":"managed-services","l":"Managed services","ready":true},{"k":"sow","l":"SOW projects","ready":false}]};
 function $(i){return document.getElementById(i)}
 function emit(m){if(typeof sendPrompt==='function'){sendPrompt(m);return}var o=$('out');o.hidden=false;o.textContent='Copy this into the chat:\n'+m}
 function pd(s){var a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])}
@@ -63,11 +60,14 @@ var P=[
  {k:'custom',l:'Other dates'}];
 var cur='past';
 var LINES=CFG.lines||[{k:'managed-services',l:'Managed services',ready:true}],line=(LINES.filter(function(x){return x.ready})[0]||LINES[0]).k;
-$('lines').innerHTML=LINES.map(function(x){return '<button type="button" data-l="'+x.k+'"'+(x.ready?'':' disabled title="No status report template for this service line yet"')+' aria-pressed="'+(x.k===line)+'"'+(x.k===line?' class="on"':'')+'>'+x.l+(x.ready?'':'<small>Coming soon</small>')+'</button>'}).join('');
-document.querySelectorAll('#lines button:not(:disabled)').forEach(function(b){b.onclick=function(){line=b.dataset.l;document.querySelectorAll('#lines button').forEach(function(x){var on=x.dataset.l===line;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))})}});
+function paint(sel,key,val){document.querySelectorAll(sel+' button').forEach(function(b){var on=b.dataset[key]===val;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
+ b.style.background=on?'var(--t-on)':'transparent';b.style.color=on?'var(--t-ontx)':'';b.style.boxShadow=on?'0 1px 2px rgba(0,0,0,.18)':'none'})}
+$('lines').innerHTML=LINES.map(function(x){return '<button type="button" data-l="'+x.k+'"'+(x.ready?'':' disabled title="No status report template for this service line yet"')+'>'+x.l+(x.ready?'':'<small>Coming soon</small>')+'</button>'}).join('');
+document.querySelectorAll('#lines button:not(:disabled)').forEach(function(b){b.onclick=function(){line=b.dataset.l;paint('#lines','l',line)}});
+paint('#lines','l',line);
 $('cl').textContent=CFG.client;
 $('seg').innerHTML=P.map(function(p){return '<button type="button" data-k="'+p.k+'" aria-pressed="false">'+p.l+'</button>'}).join('');
-function mark(){document.querySelectorAll('#seg button').forEach(function(b){var on=b.dataset.k===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
+function mark(){paint('#seg','k',cur)}
 function setP(k){cur=k;var p=P.filter(function(x){return x.k===k})[0];if(p&&p.f){$('from').value=p.f;$('to').value=p.t}mark();if(k==='custom')$('from').focus();upd()}
 document.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(){setP(b.dataset.k)}});
 ['from','to'].forEach(function(id){$(id).addEventListener('change',function(){var m=P.filter(function(p){return p.f&&p.f===$('from').value&&p.t===$('to').value})[0];cur=m?m.k:'custom';mark();upd()})});

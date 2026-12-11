@@ -204,7 +204,7 @@ __CORE__
   /* Saved edits: kept on the page itself (db) so they last, reach other devices and the PDF Claude makes; this browser's copy is the fallback. */
   let pdb=null,pdbReady=false,pdbT=null;
   const svs=t=>{const e=$('#sv');if(e)e.textContent=t};
-  function dbWrite(){if(!pdb||!pdbReady)return;clearTimeout(pdbT);svs('Saving…');pdbT=setTimeout(async()=>{try{await pdb.doc(DOC).set({values:JSON.parse(JSON.stringify(v)),savedAt:new Date().toISOString()});svs('Edits saved')}catch(e){svs('Edits not saved')}},700)}
+  function dbWrite(){if(!pdb||!pdbReady)return;clearTimeout(pdbT);svs('Saving…');pdbT=setTimeout(async()=>{try{await pdb.doc(DOC).set({values:JSON.parse(JSON.stringify(v)),savedAt:new Date().toISOString()});svs('Edits saved')}catch(e){svs('Edits not saved to the page; they stay in this browser')}},700)}
   function applySaved(s){META.forEach(f=>{if(f.id in s)v[f.id]=s[f.id]});LIST_ORDER.forEach(L=>{if(Array.isArray(s[L]))v[L]=s[L]});META.forEach(f=>{const e=$('#f-'+f.id);if(e)e.value=v[f.id]||''});LIST_ORDER.forEach(drawList);sync()}
   const save=()=>{try{store&&store.setItem(KEY,JSON.stringify(v))}catch(e){}dbWrite()};
   $('#mk').innerHTML=logoSvg('#FFFFFF',26);
@@ -276,10 +276,10 @@ __CORE__
 
   (async()=>{let c=null;try{c=(window.claude&&typeof window.claude.use==='function')?await window.claude.use('db'):null}catch(e){}
     if(!c){svs('Edits stay in this browser');return}
-    pdb=c;const tm=setTimeout(()=>{if(!pdbReady)svs('Saved edits did not load')},10000);
+    pdb=c;const tm=setTimeout(()=>{if(!pdbReady)svs('Edits stay in this browser')},10000);
     try{const snap=await pdb.doc(DOC).get();clearTimeout(tm);const s=snap.exists?(snap.data()||{}):null;
       if(s&&s.values){applySaved(s.values);svs('Saved edits loaded')}else svs('Edits save to this page');pdbReady=true}
-    catch(e){clearTimeout(tm);svs('Saved edits did not load')}})();
+    catch(e){clearTimeout(tm);pdb=null;svs('Edits stay in this browser')}})();
   /* ----- PDF ----- */
   let dlP=null;try{dlP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads'):null}catch(e){}
   const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error(src));document.head.appendChild(s)});
