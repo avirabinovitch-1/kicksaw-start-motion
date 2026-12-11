@@ -82,7 +82,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .f.blank input,.f.blank select,.f.blank textarea{border-color:light-dark(#efc2b4,#6b3a2c)}
 .f .hint{font-size:13px;color:var(--uimuted);margin-top:3px}
 .chk{margin:8px 18px 4px;padding:10px 12px 4px;border-left:3px solid var(--orange);background:light-dark(#FCEDE8,#3a2a26);border-radius:3px;font-size:14px}
-.chk b{font:600 13.5px Inter,sans-serif}.chk ul{margin:6px 0 6px;padding-left:18px}.chk li{margin:4px 0}
+.chk b{font:600 13.5px Inter,sans-serif}.chk ul{margin:6px 0 6px;padding-left:18px}.chk li{margin:4px 0;list-style:none;margin-left:-18px}.chk li label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.chk li input{margin-top:4px;flex:none}.chk li.done span{text-decoration:line-through;opacity:.6}.chk.alldone{border-left-color:var(--cyan)}
 .ad{display:flex;align-items:stretch}.ad input{border-radius:0;flex:1}
 .ad span{display:flex;align-items:center;padding:0 10px;border:1px solid var(--line);background:light-dark(#F4F6F8,#1a3046);font:500 13px Inter,sans-serif;color:var(--uimuted);white-space:nowrap}
 .ad span:first-child{border-right:0;border-radius:5px 0 0 5px}.ad span:last-child{border-left:0;border-radius:0 5px 5px 0}
@@ -170,7 +170,7 @@ __CORE__
   const today=toIso(new Date());const TIMES=['7am','7:30am','8am','8:30am','9am','9:30am','10am','11am','12pm','1pm','2pm','3pm','4pm','4:30pm','5pm','5:30pm','6pm','7pm','8pm'];const ZONES=['ET','CT','MT','PT','AT','GMT','CET','IST','AEST'];
   const base={};FIELDS.forEach(f=>{base[f.id]=normalize(f,pre.values[f.id]??f.def??(f.id==='date'?today:''))});
   let v={...base};
-  try{const s=store&&JSON.parse(store.getItem(KEY)||'null');if(s)FIELDS.forEach(f=>{if(f.id in s)v[f.id]=normalize(f,s[f.id])})}catch(e){}
+  try{const s=store&&JSON.parse(store.getItem(KEY)||'null');if(s){FIELDS.forEach(f=>{if(f.id in s)v[f.id]=normalize(f,s[f.id])});if(s.__checks)v.__checks=s.__checks}}catch(e){}
   const msg=t=>{$('#msg').textContent=t;clearTimeout(msg.t);if(t)msg.t=setTimeout(()=>$('#msg').textContent='',6000)};
   const DOC='drafts/v'+String(pre.values.version||'1').replace(/[^0-9A-Za-z]/g,'_');
 
@@ -178,13 +178,21 @@ __CORE__
   let pdb=null,pdbReady=false,pdbT=null;
   const svs=t=>{const e=$('#sv');if(e)e.textContent=t};
   function dbWrite(){if(!pdb||!pdbReady)return;clearTimeout(pdbT);svs('Saving…');pdbT=setTimeout(async()=>{try{await pdb.doc(DOC).set({values:JSON.parse(JSON.stringify(v)),savedAt:new Date().toISOString()});svs('Edits saved')}catch(e){svs('Edits not saved')}},700)}
-  function applySaved(s){FIELDS.forEach(f=>{if(f.id in s)v[f.id]=normalize(f,s[f.id])});FIELDS.forEach(setCtl);sync()}
+  function applySaved(s){FIELDS.forEach(f=>{if(f.id in s)v[f.id]=normalize(f,s[f.id])});if(s.__checks)v.__checks=s.__checks;FIELDS.forEach(setCtl);sync()}
 
   $('#mk').innerHTML=logoSvg('#FFFFFF',26);
   /* form */
   const groups=[...new Set(FIELDS.map(f=>f.g))];
   const form=$('#form');
-  if((pre.notes||[]).length){const n=document.createElement('div');n.className='chk';n.innerHTML='<b>Check before sending</b><ul>'+pre.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';form.insertBefore(n,$('#srcnote').nextSibling)}
+  /* Check before sending: each note names its field(s). It ticks itself once its field is changed or filled; the consultant can tick one by hand to confirm a value as it is. */
+  const NOTES=(pre.notes||[]).map(x=>typeof x==='string'?{t:x,f:[]}:{t:String(x.t||x.text||''),f:[].concat(x.f||x.field||[])});
+  let chkBox=null;
+  if(NOTES.length){chkBox=document.createElement('div');chkBox.className='chk';chkBox.innerHTML='<b id="chk-h">Check before sending</b><ul>'+NOTES.map((n,i)=>'<li data-n="'+i+'"><label><input type="checkbox" data-n="'+i+'"> <span>'+esc(n.t)+'</span></label></li>').join('')+'</ul>';form.insertBefore(chkBox,$('#srcnote').nextSibling);
+    chkBox.addEventListener('change',e=>{const c=e.target.closest('input[data-n]');if(!c)return;v.__checks=Object.assign({},v.__checks||{});v.__checks[c.dataset.n]=c.checked;save();updChecks()})}
+  function noteAuto(n){if(!n.f.length)return false;return n.f.every(id=>{const now=String(v[id]||'').trim(),was=String(base[id]||'').trim();return was?now!==was:!!now})}
+  function updChecks(){if(!chkBox)return;let done=0;NOTES.forEach((n,i)=>{const auto=noteAuto(n),man=!!(v.__checks||{})[i],on=auto||man;if(on)done++;
+      const li=chkBox.querySelector('li[data-n="'+i+'"]'),c=li.querySelector('input');c.checked=on;c.disabled=auto;li.classList.toggle('done',on);c.title=auto?'Done: the field was changed or filled':'Tick to confirm it as it is'});
+    $('#chk-h').textContent='Check before sending · '+done+' of '+NOTES.length+' done';chkBox.classList.toggle('alldone',done===NOTES.length)}
   if(Object.keys(pre.sources||{}).length)$('#srcnote').textContent='Fields marked with a source were filled from the client\'s documents. Change anything that\'s wrong; your edits are marked as edited.';
   groups.forEach(g=>{
     const fs=FIELDS.filter(f=>f.g===g);
@@ -291,6 +299,7 @@ __CORE__
       w.scrollIntoView({block:'center',behavior:'smooth'});const c=w.querySelector('input:not([type=hidden]),select,textarea');if(c)c.focus({preventScroll:true});w.classList.add('flash');setTimeout(()=>w.classList.remove('flash'),1200);return true};
     nb.addEventListener('click',()=>window.__goBlank());
     new MutationObserver(upd).observe($('#form'),{subtree:true,attributes:true,attributeFilter:['class']});upd()})();
+  sync=(o=>function(){o();updChecks()})(sync);
   sync();
 }
 </script>

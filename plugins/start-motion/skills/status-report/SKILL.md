@@ -9,35 +9,35 @@ One request ("this week's status report") gets the report built, checked and sav
 
 Read `references/method.md` and `references/ms-ai-drafts.md` in this skill's folder at the start of every run. The second says where every Salesforce fact lives and the rule that the report is a draft until a named person checks it.
 
-## 1. Start: what it can reach
+## 1. Start: pick the dates
 
-The client is the Claude Project. Never ask which client when the session is in one. Read the track line and the TaskRay project link from the Project instructions. The week defaults to this week (Monday to Friday); the consultant can name another week in the request.
+The client is the Claude Project. Never ask which client when the session is in one. Read the track line and the TaskRay project link from the Project instructions.
 
-Report in a few lines what you can reach, then go on without waiting:
+Before reading any work, settle the dates the report covers. Look up only what the card needs (the TaskRay project, whether the Jira board or Notion page opens, where the allotment would come from, whether the calendar connector is there), then show the start card.
 
-- **Hours:** TaskRay time on the project this month, up to today or the Friday of the report week
-- **Allotment:** this month's TaskRay allocation, or the charter, or the order form
-- **Work:** the Jira board or Notion page linked on the TaskRay project, and whether you can open it
-- **Calendar:** next week's sessions with the client
-- **Last week's report:** the client's report page, or the latest status report PDF in the Drive folder
+**In Claude chat or Cowork, when you can show an interactive visual,** show `references/status-start.html` with no text above it. Change only the `CFG` line: `client`, `today` (the consultant's date), `work` (`{text: "Jira EF2MSSA", ok: true|false}`), `allot` (where the allotment will come from in a few words, or `''`), `calendar` (true or false). The card defaults to the past week (the 7 days ending today) and offers this week so far, last week Monday to Sunday, the past two weeks, or any other dates. It lists what will be read for the dates picked.
 
-For example: "Electromed, week of Dec 7. Hours: 25.75 used this month (TaskRay, 10 entries). Allotment: no December allocation in TaskRay; 40 from the charter. Work: Jira EF2MSSA, which your account cannot open, so I will ask you for the work items. Calendar: two sessions next week. Last week: no earlier report."
+"Continue" sends back a message that starts "Status report for [Client] · /status-report · dates" with `from` and `to`. Go straight on to gather for those dates. Do not show the start card again. If the request already names dates ("status report for Dec 1 to Dec 5"), skip the card and use them.
+
+**Where no visual can be shown,** ask in one line: "Report on [date] to [today] (the past week), or other dates?" and wait.
+
+The report's "Week of" is the `from` date and its "as of" date is the `to` date.
 
 ## 2. Gather
 
 Read only, everything. Follow `references/ms-ai-drafts.md` for the Salesforce fields.
 
-- **Hours used:** the sum of TaskRay time on the project from the 1st of the month to the "as of" date (the Friday of the report week, or today if earlier). Leave out nothing: the report shows all hours used. The entries' notes help you write the work items; they never go on the report as they are.
+- **Hours used:** the sum of TaskRay time on the project from the 1st of the month of the `to` date up to the `to` date. Hours are always shown for the month so far, whatever the dates picked. Leave out nothing: the report shows all hours used. The entries' notes help you write the work items; they never go on the report as they are.
 - **Allotment:** this month's `Monthly_Resource_Allocation__c` rows for the project. When there are none, the charter's monthly hours (the client's charter page, or its PDF in Drive), then the order form. Say which on the card. When none of them says, leave it blank: the card asks.
 - **Term:** month of the term and term length from the charter or the order form's dates.
 - **Work from Jira**, when the board can be opened. The project key is in the Jira link (see `references/ms-ai-drafts.md`):
-  - Completed: issues moved to a done status in the report week
+  - Completed: issues moved to a done status between `from` and `to`
   - In progress: issues in an in-progress status
   - Upcoming: the next issues in rank order in the backlog or the next sprint, with their due date
   - Risks and issues: issues that are flagged, blocked, or have "blocked" in their status
   - Actions and decisions: issues waiting on the client (a "Waiting on client" or similar status, or assigned to a client person)
 - **Work from Notion**, when the project uses Notion: the same, from the linked page or database.
-- **No board, or one you cannot open:** leave those lists empty and add them to `ask`. Do not build the lists from TaskRay notes on your own; the consultant types the items in the card's box. You may suggest items from the notes in the line above the card.
+- **No board, or one you cannot open:** leave those lists empty and add them to `ask`. Do not build the lists from TaskRay notes on your own; the consultant types the items in the card's box. You may suggest items from the notes of TaskRay entries between `from` and `to` in the line above the card.
 - **Next week's sessions:** client meetings in the consultant's calendar for the coming week (names, times, attendees from the client's domain). When the calendar is not connected, add `sess` to `ask`.
 - **Carried forward:** open risks and open actions from last week's report, with "Carried from last week" as their source. Closed ones drop off.
 - **Escalation and decisions:** never filled by you. You may suggest an escalation (a high risk open two weeks, hours over allotment) as a suggestion on the card.
@@ -76,7 +76,7 @@ Work in the session's working folder.
 
 1. Write `prefill.json` in the builder's shape: `{"values": {...}, "sources": {...}}`, with the six lists inside `values`. Drop the `src` keys from the rows.
 2. Build the page: `python3 ms-builders/scripts/build-page.py status prefill.json "<Client> Weekly Status Report.html"`.
-3. Publish it. The first week is a new artifact titled "[Client] Weekly Status Report". Every week after is a new version of the same page, labelled "Week of [Monday's date]", so the page always shows the latest week and its history keeps the rest.
+3. Publish it. The first week is a new artifact titled "[Client] Weekly Status Report". Every week after is a new version of the same page, labelled "Week of [the from date]", so the page always shows the latest week and its history keeps the rest.
 4. Declare the page's capabilities on every publish, first week or a new week: `{"downloads": true, "db": {"rules": [{"path": "", "read": "admin", "write": "admin"}]}}`. `db` saves the consultant's edits on the page itself, readable and changeable only by the page's owner and its editors, so the PDF can be made from them. `downloads` turns on the page's Download PDF button.
 5. Stop and hand over, in two or three lines: the page is ready to look over and change. Every field and row on the left updates the report on the right; edits save to the page as they are made. When it reads right, they tell you it is ready ("make the PDF", "it's ready", "done") and you make the PDF from the page as they left it. Do not make the PDF before they say so.
 
@@ -84,9 +84,9 @@ Work in the session's working folder.
 
 When the consultant says the page is ready:
 
-1. Read the page's saved edits with the Artifact tool's db read: the document `drafts/<Monday's date as yyyy-mm-dd>` on the report's artifact. Its `values` are the report as the consultant left it. If nothing is saved for this week, nobody changed the page: use `prefill.json`.
+1. Read the page's saved edits with the Artifact tool's db read: the document `drafts/<the from date as yyyy-mm-dd>` on the report's artifact. Its `values` are the report as the consultant left it. If nothing is saved for this week, nobody changed the page: use `prefill.json`.
 2. Say in one line what changed on the page since the card ("Changed on the page: allotment, two items in Upcoming work"), or "No changes on the page". If any field is still blank, or a check on the page still flags something, list them in one line and ask whether to make the PDF with those as highlighted gaps or fill them on the page first. Wait for the answer; "make it anyway" goes ahead.
-3. Write the values to `final.json` (`{"values": {...}}`) and render the PDF: `node ms-builders/scripts/build-pdf.js status final.json "<Client> Weekly Status Report <yyyy-mm-dd>.pdf"` (the Monday's date). Install `pdf-lib` and `@pdf-lib/fontkit` with `npm install --no-save` first if they are missing.
+3. Write the values to `final.json` (`{"values": {...}}`) and render the PDF: `node ms-builders/scripts/build-pdf.js status final.json "<Client> Weekly Status Report <from date as yyyy-mm-dd>.pdf"`. Install `pdf-lib` and `@pdf-lib/fontkit` with `npm install --no-save` first if they are missing.
 4. Save the PDF to the client's Drive folder with the Google Drive connector, in a "Status reports" folder inside it when there is one, otherwise the client folder. One file per week; never replace an earlier week. If they ask for the PDF again after more changes, save it as a new file with the time in its name.
 5. Put the same PDF in the chat as a file the consultant can open and download (the session's send-file tool).
 

@@ -1,0 +1,84 @@
+<h2 class="sr-only">Start card for a managed services weekly status report: pick the dates the report covers, see what will be read for those dates, then continue to gather the report.</h2>
+<style>
+.ss{--t-bg:#E5F1F8;--t-bd:#0072ba;--t-tx:#005485;padding:.5rem 0}
+[data-mode="dark"] .ss{--t-bg:#005485;--t-bd:#85B7EB;--t-tx:#E5F1F8}
+@media (prefers-color-scheme:dark){:root:not([data-mode]) .ss{--t-bg:#005485;--t-bd:#85B7EB;--t-tx:#E5F1F8}}
+.ss-h{font-size:13px;color:var(--text-secondary);line-height:1.5;margin:0 0 10px}
+.ss-box{border:0.5px solid var(--border-strong);border-radius:12px;background:var(--surface-2);padding:12px 14px;margin:0 0 10px}
+.ss-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.ss-chip{font-size:13px;padding:6px 12px;border-radius:999px;border:0.5px solid var(--border-strong);background:var(--surface-1);color:var(--text-primary);cursor:pointer;height:auto;min-height:0}
+.ss-chip[aria-pressed="true"]{background:var(--t-bg);border-color:var(--t-bd);color:var(--t-tx);font-weight:500}
+.ss-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ss-dates label{display:block;font-size:13px;font-weight:500;margin-bottom:4px}
+.ss-dates input{width:100%;box-sizing:border-box}
+.ss-msg{font-size:12px;margin-top:8px;color:var(--text-secondary)}
+.ss-msg.w{color:var(--text-warning)}.ss-msg.d{color:var(--text-danger)}
+.ss-reads{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.5}
+.ss-reads li{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:5px 0;border-top:0.5px solid var(--border)}
+.ss-reads li:first-child{border-top:0}
+.ss-reads b{font-weight:500}
+.ss-reads .w{color:var(--text-warning)}
+</style>
+<div class="ss">
+<div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:0.5px solid var(--border);margin-bottom:14px;flex-wrap:wrap"><span style="width:10px;height:10px;border-radius:2px;background:var(--t-bd)" aria-hidden="true"></span><span id="cl" style="font-size:16px;font-weight:500"></span><code style="font-size:12px;padding:2px 7px;border-radius:var(--radius);background:var(--surface-1);color:var(--text-secondary)">/status-report</code><span style="margin-left:auto;font-size:13px;color:var(--text-secondary)">Pick the dates</span></div>
+<div style="font-size:15px;font-weight:500;margin:0 0 4px">Which dates should this report cover?</div>
+<p class="ss-h">The report covers the work done between these dates. Hours always show for the month so far, against the month's allotment.</p>
+<div class="ss-box">
+<div class="ss-chips" role="group" aria-label="Date range" id="chips"></div>
+<div class="ss-dates">
+<div><label for="from">From</label><input type="date" id="from"></div>
+<div><label for="to">To</label><input type="date" id="to"></div>
+</div>
+<div class="ss-msg" id="msg" role="status"></div>
+</div>
+<div class="ss-box">
+<div style="font-size:14px;font-weight:500;margin:0 0 6px">What I'll read for those dates</div>
+<ul class="ss-reads" id="reads"></ul>
+</div>
+<div style="display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap">
+<button id="goBtn" style="background:var(--t-bd);color:var(--t-bg);border-color:var(--t-bd)">Continue ↗</button></div>
+<div id="out" hidden style="font-size:13px;white-space:pre-wrap;margin-top:8px"></div>
+</div>
+<script>
+/* CFG is the only line the command changes.
+   client: from the Claude Project. today: yyyy-mm-dd in the consultant's time zone.
+   work: where the week's work comes from, in a few words, and ok:false when it can't be opened.
+   allot: where the month's allotment comes from, or '' when none was found. calendar: true when the calendar connector is there. */
+var CFG={"client":"Electromed","today":"2026-12-10","work":{"text":"Jira EF2MSSA","ok":false},"allot":"","calendar":true};
+function $(i){return document.getElementById(i)}
+function emit(m){if(typeof sendPrompt==='function'){sendPrompt(m);return}var o=$('out');o.hidden=false;o.textContent='Copy this into the chat:\n'+m}
+function pd(s){var a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function fd(s,y){return pd(s).toLocaleDateString('en-US',y?{month:'short',day:'numeric',year:'numeric'}:{month:'short',day:'numeric'})}
+var T=pd(CFG.today),mon=add(T,-((T.getDay()+6)%7));
+var P=[
+ {k:'past',l:'Past week',f:iso(add(T,-6)),t:iso(T)},
+ {k:'this',l:'This week so far',f:iso(mon),t:iso(T)},
+ {k:'last',l:'Last week, Mon to Sun',f:iso(add(mon,-7)),t:iso(add(mon,-1))},
+ {k:'two',l:'Past two weeks',f:iso(add(T,-13)),t:iso(T)}];
+var cur='past';
+$('cl').textContent=CFG.client;
+$('chips').innerHTML=P.map(function(p){return '<button type="button" class="ss-chip" data-k="'+p.k+'" aria-pressed="false">'+p.l+'</button>'}).join('')+'<button type="button" class="ss-chip" data-k="custom" aria-pressed="false">Other dates</button>';
+function setP(k){cur=k;var p=P.filter(function(x){return x.k===k})[0];if(p){$('from').value=p.f;$('to').value=p.t}
+ document.querySelectorAll('.ss-chip').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.k===k))});if(k==='custom')$('from').focus();upd()}
+document.querySelectorAll('.ss-chip').forEach(function(b){b.onclick=function(){setP(b.dataset.k)}});
+['from','to'].forEach(function(id){$(id).addEventListener('change',function(){var m=P.filter(function(p){return p.f===$('from').value&&p.t===$('to').value})[0];cur=m?m.k:'custom';
+ document.querySelectorAll('.ss-chip').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.k===cur))});upd()})});
+function upd(){var f=$('from').value,t=$('to').value,m=$('msg'),ok=!!(f&&t),bad='';
+ if(!ok)bad='Pick both dates.';else if(f>t)bad='The start date is after the end date.';
+ var warn='';if(!bad){var days=Math.round((pd(t)-pd(f))/864e5)+1;if(t>CFG.today)warn='The end date is in the future, so the report reads up to today.';else if(days>31)warn='That is '+days+' days. A weekly report usually covers about a week.'}
+ m.textContent=bad||warn||(ok?'Covers '+fd(f,0)+' to '+fd(t,1)+', '+(Math.round((pd(t)-pd(f))/864e5)+1)+' days.':'');m.className='ss-msg'+(bad?' d':warn?' w':'');
+ var b=$('goBtn');b.disabled=!!bad;b.textContent=bad?'Continue':'Continue with '+fd(f,0)+' to '+fd(t,0)+' ↗';
+ if(!bad){var end=t>CFG.today?CFG.today:t,e=pd(end),first=iso(new Date(e.getFullYear(),e.getMonth(),1)),nx=add(e,1);
+  var rows=[
+   ['Work',CFG.work.ok?CFG.work.text+': items finished, in progress, flagged or waiting on the client between '+fd(f,0)+' and '+fd(end,0)+', and what is next in the backlog':'<span class="w">'+CFG.work.text+' can\'t be opened, so you\'ll type the work items on the next card. I\'ll suggest some from the TaskRay notes between '+fd(f,0)+' and '+fd(end,0)+'.</span>'],
+   ['Hours','TaskRay time for '+e.toLocaleDateString('en-US',{month:'long'})+' so far, '+fd(first,0)+' to '+fd(end,0)],
+   ['Allotment',CFG.allot?CFG.allot:'<span class="w">Not found yet. You can type it on the next card.</span>'],
+   ['Sessions',CFG.calendar?'Your calendar, the 7 days after '+fd(end,0):'<span class="w">No calendar connected. You can add sessions on the next card.</span>'],
+   ['Last report','Open items from the last report, to carry forward']];
+  $('reads').innerHTML=rows.map(function(r){return '<li><b>'+r[0]+'</b><span>'+r[1]+'</span></li>'}).join('')}}
+$('goBtn').onclick=function(){var f=$('from').value,t=$('to').value;if(!f||!t||f>t)return;
+ emit('Status report for '+CFG.client+' · /status-report · dates\n'+JSON.stringify({from:f,to:t>CFG.today?CFG.today:t,range:cur}))};
+setP('past');
+</script>
