@@ -36,7 +36,7 @@ Read only. The command never writes to Kicksaw's Salesforce org.
 | Notion | `TASKRAY__Project__c.Notion_Project_Page_URL__c` | |
 | Start and end | `TASKRAY__Project_Start__c`, `TASKRAY__Project_End__c` | The term on the order form wins when they differ |
 | This month's allotment | `Monthly_Resource_Allocation__c` rows where `TaskRay_Project__c` is the project's 15-character Id and `Date__c = THIS_MONTH`; sum `Monthly_Hours__c`, else `Hours__c` | Most MS projects have none. Fall back to the charter, then the order form |
-| Hours used | `TASKRAY__trTaskTime__c` where `TASKRAY__Project__c` is the project and `TASKRAY__Date__c` is this month; sum `TASKRAY__Hours__c` | Always there. Each row has the person, the date and a note |
+| Hours used | `TASKRAY__trTaskTime__c` where `TASKRAY__Project__c` is the project and `TASKRAY__Date__c` is this month; sum `TASKRAY__Hours__c` | Always there. Each row has the person (`TASKRAY__Owner__r.Name`), the date and a note. The note is in `Notes_Long_Text__c`, else `Notes__c`; `TASKRAY__Notes__c` is usually empty |
 | Owner | `TASKRAY__Project__c.Owner` | |
 
 If a field is empty, say so and who fills it (the project owner in TaskRay, or the account owner for the Drive folder). Never stop for it.

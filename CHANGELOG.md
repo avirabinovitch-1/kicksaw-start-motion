@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (2026-12-11): Managed services track, with /charter and /status-report
+
+James asked for the managed services pieces (Dec 10): the service charter, the weekly status report, managed services modes in the existing commands and a Managed Services track on the page. Avi's top priority, for James and Katelin to test before Dec 21.
+
+- New `/start-motion:charter` (MS 01 Onboard and Align). Reads the TaskRay project, the client's Drive folder (executed SOW or order form, PSA, handoff doc, proposal and rate card only where the signed documents are silent) and any existing charter. Shows every field of James's charter builder on a review card with its source, inferred values to confirm, conflicts and the builder's own checks. Build publishes the client's charter page, renders the PDF and saves it to the Drive folder. Updates publish the next version.
+- New `/start-motion:status-report` (MS 02 Deliver & Optimize). Hours used from TaskRay time, the month's allotment from TaskRay allocation, else the charter, else the order form, with the pace against the month. The week's work from the client's Jira board or Notion; when the board cannot be opened, the card asks the consultant to type each section and suggests items from the time-entry notes. Internal time is left off. Build republishes the client's report page as this week's and saves the PDF.
+- James's two builders are copied into the plugin (`shared/ms-builders/`), since a shared artifact cannot be copied to disk during a run. `ms-builders.json` records the builder versions they came from, so the kit check can flag when James changes his. Differences from James's pages: the fonts are the same faces from Google Fonts; edits saved in a browser no longer show over the next charter version or the next week's report.
+- `shared/ms-ai-drafts.md`: where the track and each Salesforce fact come from, and the rule that a charter or report is a draft until a named person has checked it.
+- `/new-client` works out the track (Core or Managed Services) from the TaskRay project, checks the TaskRay fields and writes the track and TaskRay link into the Project instructions. `/handoff` gains a managed services mode (the six-item knowledge-transfer checklist, two business days). `/kickoff` opens the picker on the client's track, and its Status recap slide links the client's real status report page once one exists.
+- Start Motion page: a Core / Managed Services switch above the rail. The Managed Services track has Overview, Start here, Roles and tools, 00 Qualify and Contract, 01 Onboard and Align, 02 Deliver and Optimize, 03 Renew, Expand or Transition, 04 Account Health, Required and At a glance, with Brightwater Health Plan example pages. Core is unchanged. The kit inventory lists both new commands and a Managed Services assets table.
+
 ## 0.1.11 (2026-12-10): Update stories, for everything the client says after the stories are in Jira
 
 Avi (Dec 10): once out of discovery, nothing writes to the requirements list and Jira is the record, so the kit needs a way to take any later call transcript, email or Slack message and work out, point by point, whether it changes an existing story or needs a new one, then push it to Jira once the SC confirms. Not Managed Services only; for every project.
