@@ -1,11 +1,11 @@
 ---
 name: refinement
-description: Start Motion stage 3 (/start-motion:refinement). Prepares and folds in Kicksaw refinement sessions with a client's product owner. Lets the SC pick the stories for an upcoming session by sprint, by epic or one by one, works up each open question with what we know and Kicksaw's proposal, and builds the refinement deck from the finished slides in the same run, with no stop in between (each story with its questions, a detail slide where a question needs a picture, the acceptance criteria to confirm, and where we landed). The SC gets a briefing in the chat first, on how to run the call and what each story needs, then the draft deck to look over and change before it goes to the client. After the call, folds the product owner's answers into the stories in Jira from the recording. Use whenever someone says "prep refinement for [client]", "build the refinement deck", "which stories should we refine", "get me ready for the [client] refinement call" or "fold in today's refinement".
+description: Start Motion stage 3 (/start-motion:refinement). Prepares and folds in Kicksaw refinement sessions with a client's product owner. Lets the SC pick the stories for an upcoming session by sprint, by epic or one by one, works up each open question with what we know and Kicksaw's proposal, and builds the refinement deck from the finished slides in the same run, with no stop in between (each story with its questions, a detail slide where a question needs a picture, the acceptance criteria to confirm, and where we landed). The SC gets a briefing in the chat first, on how to run the call and what each story needs, then the draft deck to look over and change before it goes to the client. After the call, /start-motion:update-stories folds the product owner's answers into the stories in Jira from the recording. Use whenever someone says "prep refinement for [client]", "build the refinement deck", "which stories should we refine", "get me ready for the [client] refinement call". Folding in a refinement call afterwards is /start-motion:update-stories.
 ---
 
 # Kicksaw refinement
 
-Two requests. "Prep refinement for [Client]" before a session: the SC picks the stories, and gets a deck to send ahead and present, plus a short briefing in the chat on how to run the call. Once the stories are picked, the deck is built in that same run. The SC's review comes after it, on the draft deck, before anything goes to the client. "Fold in today's [Client] refinement" after it: the product owner's answers go into the stories in Jira, from the recording.
+Two requests. "Prep refinement for [Client]" before a session: the SC picks the stories, and gets a deck to send ahead and present, plus a short briefing in the chat on how to run the call. Once the stories are picked, the deck is built in that same run. The SC's review comes after it, on the draft deck, before anything goes to the client. After it, `/start-motion:update-stories` folds the product owner's answers into the stories in Jira, from the recording.
 
 The stories are already in Jira; `/start-motion:user-stories` put them there as New, each with its acceptance criteria and its open questions. Refinement is where those questions get answered and the criteria get confirmed, ahead of the sprint that builds them.
 
@@ -124,7 +124,7 @@ Six parts, under these headings:
   - which criteria to slow down on when confirming, and why
   - roughly how long it should take, and whether the detail slide is worth showing or only there if asked
 - **If an answer is not ready.** How to handle it on the call: give it one owner and one date on the last slide. Then go through the questions: which are safe to build on our proposal, and why (a setting an administrator can change later, a rule that is easy to adjust), and which are not, and why (other work is built on top of it, or changing it later means rework). For the ones that are not safe, say what to do if the product owner cannot answer: who else could, or what the smallest decision is that lets the sprint start.
-- **Closing the call and after.** Fill in the last slide together before the call ends, and read it back so the product owner hears what was agreed. The call is recorded; the same day, `/start-motion:refinement` folds the answers into Jira ("fold in today's [Client] refinement"), and the SC reviews each change before it is saved. Notes taken during the call are welcome and can be pasted into that request; the recording stays the source. Say what happens to the stories next: the approved ones move on in Jira, the SA adds build details and sizes them with the SC, and the PM loads the sprint.
+- **Closing the call and after.** Fill in the last slide together before the call ends, and read it back so the product owner hears what was agreed. The call is recorded; the same day, `/start-motion:update-stories` folds the answers into Jira, and the SC sees every change on one card before anything is saved. Notes taken during the call are welcome and can be pasted into that request; the recording stays the source. Say what happens to the stories next: the SC moves the approved ones on in Jira, the SA adds build details and sizes them with the SC, and the PM loads the sprint.
 
 Keep every line true of this session; leave a part short when there is little to say, and never pad it. For example:
 
@@ -149,7 +149,7 @@ If an answer is not ready
 Write the owner and the date on slide 10. Questions 1, 2, 4 and 5 are safe to build on our proposal: each is a setting we can change in a few minutes once the answer comes in. Questions 3 and 6 are not. The due time in question 3 is used by the reports in sprint 3, so a wrong holiday list shows up as wrong numbers later. Question 6 changes how the web form is connected, and changing that after it is built means redoing it. If Dana cannot answer question 6, ask who owns the website form and get them on a fifteen-minute call this week.
 
 Closing the call and after
-Before you close, fill in slide 10 with Dana and read it back to her. The call is recorded. Today, run /start-motion:refinement and say "fold in today's Tidewell refinement": the answers go into the stories in Jira, and you see each change before it is saved. If you took notes on the call, paste them in. The stories Dana approved move on in Jira; Ben adds the build details and sizes them with you, and the PM loads sprint 2.
+Before you close, fill in slide 10 with Dana and read it back to her. The call is recorded. Today, run /start-motion:update-stories on the call: the answers go into the stories in Jira, and you see each change before it is saved. If you took notes on the call, paste them in. The stories Dana approved move on in Jira; Ben adds the build details and sizes them with you, and the PM loads sprint 2.
 ```
 
 ## 4. Build the deck
@@ -191,44 +191,23 @@ Close by telling the SC the two ways to change the deck, and what to say when it
 
 When the SC replies with changes, read the deck as it stands first, so nothing they edited by hand is overwritten. Make the changes in the same deck. Never build a second one. Renumber the questions if one was dropped or added, and bring `today`, the criteria marks, `landed` and the speaker notes into line. Look at every slide you touched. Then reply with what changed, by slide number, and give again only the parts of the briefing the change affects. Repeat until the SC says it is ready.
 
-When the SC says it is ready, confirm in one line and name what comes next: the deck goes to the product owner with the note from the briefing, and the same day after the call, "fold in today's [Client] refinement". The run log (below) goes here, not earlier.
+When the SC says it is ready, confirm in one line and name what comes next: the deck goes to the product owner with the note from the briefing, and the same day after the call, `/start-motion:update-stories` on the recording. The run log (below) goes here, not earlier.
 
 ## 6. Fold in refinement
 
-When asked ("fold in today's [Client] refinement"), read the refinement deck for that session if there is one (its questions, their numbers and proposals are what the call worked through), then pull the tl;dv transcript for that session (if more than one call for the client happened that day, ask which) and add it to the Sessions and sources tab with the next S-ID. Read all of it and note each speaker. Then, story by story:
+Folding in a refinement call is done by `/start-motion:update-stories`, the same command that folds in every other call, email and Slack message once the stories are in Jira. When asked to "fold in today's [Client] refinement", run it on that call: it reads this session's deck for the question numbers and proposals, matches what the product owner said to each story, writes a "Refined on [date] with [product owner] ([session name])" block on every story that changed, shows the changes on one card for the SC to confirm, and pushes them to Jira. A story the product owner approved moves on only when the SC moves it.
 
-- **Match what was said to the stories in the deck, question by question,** and to any story the product owner brought up that was not on it.
-- **For each story discussed, pull the product owner's words** for every answer, correction and addition, cited as "The client's words" in `/start-motion:user-stories` says. Take the passage where they say what they want and why, not where they say "yes".
-- **Add a Refined on block to the Description**, one per session, between Source traceability and the footer:
-
-  **Refined on Oct 28 2026 with Dana Ruiz (Refinement 2):**
-  - "We never want a lead from a partner to go to a rep... [it goes] to the partner manager" Dana Ruiz, Sales Operations Manager, S-15 Refinement 2, Oct 28 2026, 00:12:05. Changed AC 1: leads with Lead Source = Partner go to the partner manager's queue. Closed open item 2.
-  - "Blank is fine, an error would stop my team cold" Dana Ruiz, Sales Operations Manager, S-15 Refinement 2, Oct 28 2026, 00:14:40. Added AC 7: the field shows blank, not an error, when there is no territory.
-
-  Each bullet is one quote and, in plain words, what it changed: the criterion number added, changed or removed, the open question it closed, or the field it added. If a criterion changes, keep the new wording in the AC field only; the block records why it changed.
-- **Update the AC and the Open Questions fields** to match: rewrite the criteria that changed, add the new ones, remove the questions answered. A question the product owner raised and could not answer goes in as a new open question with their quote, and on the Open items tab. Keep the story's References block (the last block of the Description, see `/start-motion:user-stories`) in step: an answered question's line now says it was answered in this session and which criterion carries the answer; a new question and the session's S-ID each get a line.
-- **Revisit the first estimate** of a story whose criteria changed in the session: if what it builds grew or shrank, change the story points and the Priority/size line, keep "(first estimate)" until the SC and SA have sized it, and say which stories changed and why.
-- **Anything the product owner asked for that is beyond the signed scope** goes in the requirements list with Scope set to Beyond SOW and Scope decision empty, with the quote and citation; it never widens a story silently. Tell the PM that week.
-- **A story the product owner approved** moves to Pending Client Approval or Refined, per the project's workflow. Say which stories moved. Never refuse or hold back a status because a reviewer found a gap: if a story that moved still has one, say so in one line with the question, and leave the call to the SC. Once a story is approved, it is built as written; nothing reviews it again at build.
-- **Record new decisions in the Open items tab** with the quote, and update the Source footer line of the story to add the refinement call. A decision that answers a row on the Decisions tab closes that row as well (Chosen, Why, Decided by, Source with the call and timestamp), and the D-ID comes off the story's open question. An answer to a decision slide is recorded this way too, whichever option the product owner picked; when the pick is not our recommendation, record it with no comment and tell the PM if it changes scope or the timeline.
-- Keep the story's tone and structure; add to it, never rewrite the parts the SC already approved unless the product owner changed them.
-- **Notes the SC took during the call,** when they are pasted into the request, say where to look. Every change still comes from the recording: find the passage, and if a note has no passage behind it, say so and leave that change for the SC.
-- **Where the product owner agreed with a proposal,** the criterion written on that proposal stands; record the agreement in the Refined on block with their words. Where the answer was different, rewrite the criterion to the answer.
-- **Fill in the deck's last slide** if it was left empty: what was agreed, what is still open with its owner and date.
-
-Stories then flow: New, Pending Client Approval, Refined, Build Ready, In Progress, Ready for QA, QA Testing, UAT, Done. The SC and SA size refined stories together; the PM, SC and SA load the sprint from them with input from the team.
+Then fill in the deck's last slide if it was left empty: what was agreed, and what is still open with its owner and date.
 
 ## 7. Report back
 
 After a prep, in this order: the briefing (section 3), then the link to the draft deck and the second look (section 5). Nothing else: no recap of what you read, and no run log yet.
 
-After a fold-in, three short paragraphs: which stories changed and the criteria touched, which stories moved status, and what is still open with its owner and date. Then any quote that could not be found in the transcript, and anything the product owner asked for beyond the signed scope. No recap of steps.
-
-End with one line naming what comes next: after a prep, the same day after the call, `/start-motion:refinement` folds the answers in; after a fold-in, the SA adds build details to the approved stories and sizes them with the SC, and the PM loads the sprint; before the next session, `/start-motion:refinement` preps it.
+End with one line naming what comes next: after a prep, the same day after the call, `/start-motion:update-stories` folds the answers in; before the next session, `/start-motion:refinement` preps it.
 
 ## Log the run
 
-After a fold-in report, or after a prep once the SC has said the deck is ready (never in the reply that carries the draft deck), write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
+After a prep, once the SC has said the deck is ready (never in the reply that carries the draft deck), write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
 
 ```
 Run log · start-motion:refinement (v0.1.10) · refinement · <client> · <date>
