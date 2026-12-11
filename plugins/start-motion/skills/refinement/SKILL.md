@@ -210,7 +210,7 @@ End with one line naming what comes next: after a prep, the same day after the c
 After a prep, once the SC has said the deck is ready (never in the reply that carries the draft deck), write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
 
 ```
-Run log · start-motion:refinement (v0.1.11) · refinement · <client> · <date>
+Run log · start-motion:refinement (v0.2.0) · refinement · <client> · <date>
 Ran by: <the name of the person running it, if the session says; otherwise leave it for them>
 Corrected: <what the person corrected during the run, in one to three plain sentences: a proposal they rewrote, stories they swapped, an assumption that was wrong. "Nothing" if nothing.>
 Had to ask for: <anything you had to ask for that you should have found on your own (a project key, a link, a name already in a note). "Nothing" if nothing.>
