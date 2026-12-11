@@ -15,9 +15,9 @@ The client is the Claude Project. Never ask which client when the session is in 
 
 Before reading any work, settle the dates the report covers.
 
-**In Claude chat or Cowork, when you can show an interactive visual,** show `references/status-start.html` with no text above it. Change only the `CFG` line: `client` and `today` (the consultant's date). The card defaults to the past week (the 7 days ending today) and offers this week so far, last week (Monday to Sunday), the past two weeks, or any other dates.
+**In Claude chat or Cowork, when you can show an interactive visual,** show `references/status-start.html` with no text above it. Change only the `CFG` line: `client`, `today` (the consultant's date) and `lines`, left as it is in the file. `lines` lists the service lines; only Managed services has a status report template today, so it is the one selected and the others show as Coming soon and cannot be picked. When another service line gets its own template, set its `ready` to true here and add that template's build. The card also defaults to the past week (the 7 days ending today) and offers this week so far, last week (Monday to Sunday), the past two weeks, or any other dates.
 
-"Continue" sends back a message that starts "Status report for [Client] · /status-report · dates" with `from` and `to`. Go straight on to gather for those dates. Do not show the start card again. If the request already names dates ("status report for Dec 1 to Dec 5"), skip the card and use them.
+"Continue" sends back a message that starts "Status report for [Client] · /status-report · dates" with `service_line`, `from` and `to`. Build with the template for that service line (only `managed-services` today). Go straight on to gather for those dates. Do not show the start card again. If the request already names dates ("status report for Dec 1 to Dec 5"), skip the card and use them.
 
 **Where no visual can be shown,** ask in one line: "Report on [date] to [today] (the past week), or other dates?" and wait.
 
