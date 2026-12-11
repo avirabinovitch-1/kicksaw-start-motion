@@ -13,9 +13,9 @@ Read `references/method.md` and `references/ms-ai-drafts.md` in this skill's fol
 
 The client is the Claude Project. Never ask which client when the session is in one. Read the track line and the TaskRay project link from the Project instructions.
 
-Before reading any work, settle the dates the report covers. Look up only what the card needs (the TaskRay project, whether the Jira board or Notion page opens, where the allotment would come from, whether the calendar connector is there), then show the start card.
+Before reading any work, settle the dates the report covers.
 
-**In Claude chat or Cowork, when you can show an interactive visual,** show `references/status-start.html` with no text above it. Change only the `CFG` line: `client`, `today` (the consultant's date), `work` (`{text: "Jira EF2MSSA", ok: true|false}`), `allot` (where the allotment will come from in a few words, or `''`), `calendar` (true or false). The card defaults to the past week (the 7 days ending today) and offers this week so far, last week Monday to Sunday, the past two weeks, or any other dates. It lists what will be read for the dates picked.
+**In Claude chat or Cowork, when you can show an interactive visual,** show `references/status-start.html` with no text above it. Change only the `CFG` line: `client` and `today` (the consultant's date). The card defaults to the past week (the 7 days ending today) and offers this week so far, last week (Monday to Sunday), the past two weeks, or any other dates.
 
 "Continue" sends back a message that starts "Status report for [Client] · /status-report · dates" with `from` and `to`. Go straight on to gather for those dates. Do not show the start card again. If the request already names dates ("status report for Dec 1 to Dec 5"), skip the card and use them.
 
