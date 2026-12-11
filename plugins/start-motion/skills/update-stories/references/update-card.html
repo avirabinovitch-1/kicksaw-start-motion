@@ -1,0 +1,177 @@
+<h2 class="sr-only">Story update card: every point from a client call, email or Slack message, grouped by what needs the consultant, with the client's words, the exact change to each story, and one button to push.</h2>
+<style>
+.su{--k:#0072ba;--kn:#03355e;--kt:#E5F1F8;--am:#BA7517;--gr:#3B6D11;--gy:#888780;padding:.5rem 0}
+[data-mode="dark"] .su{--k:#49c8f5;--kn:#B5D4F4;--kt:#005485;--am:#EF9F27;--gr:#97C459;--gy:#B4B2A9}
+@media (prefers-color-scheme:dark){:root:not([data-mode]) .su{--k:#49c8f5;--kn:#B5D4F4;--kt:#005485;--am:#EF9F27;--gr:#97C459;--gy:#B4B2A9}}
+.su .rw{display:grid;grid-template-columns:20px 18px 104px minmax(0,1fr) auto 104px;gap:10px;align-items:center;padding:10px 4px;border-bottom:0.5px solid var(--border);cursor:pointer}
+.su .rw:hover{background:var(--surface-1)}
+.su .cv{font-size:16px;color:var(--text-secondary);transition:transform .15s}.su .op .cv{transform:rotate(90deg);color:var(--k)}
+.su .ky{font-family:var(--font-mono);font-size:13px;color:var(--k)}
+.su .nm{font-size:14px;line-height:1.35}.su .mt{font-size:12px;color:var(--text-muted);margin-top:2px}
+.su .pl{font-size:12px;padding:3px 10px;border-radius:var(--radius);white-space:nowrap}
+.su .pl.new{background:var(--bg-success);color:var(--text-success)}.su .pl.ed{background:var(--bg-warning);color:var(--text-warning)}
+.su .pt{font-size:12px;color:var(--text-secondary);text-align:right;line-height:1.35}.su .wt{color:var(--am)}.su .pl.go{background:var(--kt);color:var(--kn)}
+.su .gp{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;padding:18px 4px 6px}
+.su .gp small{font-size:12px;font-weight:400;color:var(--text-secondary)}
+.su .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.su .dt{padding:14px 16px 16px 52px;border-bottom:0.5px solid var(--border);background:var(--surface-1)}
+.su .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:10px}
+.su .bx{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55}
+.su .bx+.bx{margin-top:10px}
+.su .lb{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;margin-bottom:4px}
+.su .sm{font-size:13px;padding:5px 12px;height:auto}
+.su .pri{background:var(--k)!important;border-color:var(--k)!important;color:var(--surface-2)!important}.su .pri:hover{opacity:.9}
+.su .lk{border:0;background:none;padding:0;height:auto;font-size:13px;color:var(--k);cursor:pointer;text-decoration:none}
+.su .fl{font-size:12px;font-weight:500;color:var(--k);margin:14px 0 2px}
+.su .q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:6px 0;border-top:0.5px solid var(--border)}.su .q:first-of-type{border-top:0}
+.su .qt{font-size:14px;line-height:1.5;border-left:2px solid var(--border-strong);border-radius:0;padding-left:10px}
+.su .qw{font-size:12px;color:var(--text-secondary);white-space:nowrap;text-align:right}
+.su .cr{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;gap:4px;align-items:start;font-size:14px;line-height:1.55}
+.su .n{color:var(--text-secondary);padding-top:5px}
+.su .tx{padding:5px 8px;margin-left:-8px;border-radius:var(--radius);cursor:text;outline:none;transition:background .12s}
+.su .tx:hover{background:var(--surface-1)}
+.su .tx:focus{background:var(--kt);box-shadow:0 0 0 1.5px var(--k);color:var(--text-primary)}
+.su .rm{border:0;background:none;padding:6px 4px;height:auto;color:var(--text-muted);cursor:pointer;opacity:.55}
+.su .rm:hover{color:var(--text-danger);opacity:1}
+.su .chg{display:inline-block;font-size:11px;font-weight:500;padding:1px 8px;border-radius:999px;background:var(--kt);color:var(--kn);white-space:nowrap}
+.su .chg.add{background:var(--bg-success);color:var(--text-success)}.su .chg.del{background:var(--bg-neutral);color:var(--text-secondary)}
+.su .was{font-size:12px;color:var(--text-muted);text-decoration:line-through;padding:0 0 4px}
+.su .gone .tx{text-decoration:line-through;color:var(--text-muted)}
+.su .ft{font-size:12px;color:var(--text-secondary);line-height:1.6}
+.su .db{font-size:13px;line-height:1.55;color:var(--text-secondary);border-left:2px solid var(--k);border-radius:0;padding:2px 0 2px 10px;margin-top:4px}
+</style>
+<div class="su" id="su">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="width:10px;height:10px;border-radius:2px;background:var(--k)" aria-hidden="true"></span><span id="cl" style="font-size:16px;font-weight:500"></span><code style="font-size:12px;padding:2px 7px;border-radius:var(--radius);background:var(--surface-1);color:var(--text-secondary)">/update-stories</code></div><div id="hd" style="font-size:13px;color:var(--text-secondary);margin-top:6px;padding-left:20px"></div><div style="border-bottom:0.5px solid var(--border);margin-top:12px"></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 6px" id="tiles"></div>
+<div style="display:flex;gap:8px;align-items:center;padding:8px 0 0;flex-wrap:wrap">
+<button class="sm" id="all">Check all shown</button><button class="sm" id="none">Uncheck all</button>
+<select id="vf" style="width:auto;min-width:170px;margin-left:auto" aria-label="Show"><option value="">Everything</option><option value="chg">Changes to stories</option><option value="new">New stories</option></select>
+</div>
+<div id="hint" style="font-size:12px;color:var(--text-secondary);padding:10px 4px 0">Ticked rows go to Jira when you push. Open a row to see what was said and exactly what changes.</div><div id="list"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap">
+<span id="foot" style="font-size:13px;color:var(--text-secondary)" role="status"></span>
+<button id="go" class="pri">Push to Jira ↗</button>
+</div>
+<div id="out" hidden style="font-size:13px;white-space:pre-wrap;margin-top:8px"></div>
+</div>
+<script>
+var CFG={client:'Tidewell Solar',dest:'Jira',source:'Weekly check-in',when:'Tue Nov 3',date:'Nov 3 2026',len:'32 min',kind:'call',url:'',jira:'',
+items:[
+{k:'TS-21',e:'E1.2',v:'chg',g:'d',st:'New',t:'Partner leads routed to the partner manager\'s queue',sum:'1 criterion changed',
+prob:'Dana said partner leads go to the partner manager, then said Rob\'s team takes the ones from the installer network. The story sends every partner lead to one queue.',
+rec:'Split the routing by Lead Source: Partner goes to the partner manager\'s queue, Installer Network goes to Rob\'s team. Dana named both teams on the call.',
+qs:[['Every partner lead goes to Priya, that hasn\'t changed.','Dana Ruiz','00:12:05'],['The installer network ones... those are Rob\'s, not Priya\'s.','Dana Ruiz','00:14:40']],
+ac:[{n:1,o:'When a lead is created with Lead Source = Partner, it is assigned to the partner manager\'s queue.',p:'When a lead is created with Lead Source = Partner, it is assigned to the partner manager\'s queue. When Lead Source = Installer Network, it is assigned to the installer team\'s queue.'}],oq:[],
+ask:{q:'Installer network leads. Dana said they go to Rob\'s team, not the partner manager. Do they get their own queue, and who else is on Rob\'s team? Affects AC #1.',db:['Discussed, not settled. Dana Ruiz, 00:12:05 and 00:14:40: partner leads to Priya, installer network leads to Rob. No criteria changed; added to the open questions for the client.']},
+db:['Dana Ruiz, 00:14:40: installer network leads go to Rob\'s team. Changed AC 1.']},
+{k:'TS-27',e:'E1.4',v:'chg',g:'l',st:'New',t:'Duplicate lead warning before saving',sum:'1 criterion added · 1 question answered',
+prob:'Dana said a match on email or phone counts as a duplicate. She did not say whether a different first name changes that.',
+rec:'I wrote the match on email or phone alone. Edit AC 6 if you want the name in it.',
+qs:[['If the email or the phone matches, it\'s the same person to us.','Dana Ruiz','00:21:30']],
+ac:[{n:6,o:null,p:'When a lead is saved with the same Email or Phone as an existing lead, the rep sees the existing lead before the save completes.'}],
+oq:[{o:'Matching. Which fields make two leads a duplicate? Affects AC #2.',p:null}],
+db:['Dana Ruiz, 00:21:30: email or phone is a match. Added AC 6; answered open question 1.']},
+{k:'NEW 1',e:'E1.7',v:'new',g:'l',st:'New',t:'Lead: site survey date set when the survey is booked',sum:'3 criteria',
+prob:'Nothing in the backlog covers the site survey date. Dana asked for it on this call.',rec:'Create it under E1 with no sprint.',
+us:'As a sales rep, I should have the site survey date on the lead as soon as the survey is booked, so that I know when to follow up.',
+qs:[['I need to see the survey date on the lead, not dig for it in the calendar.','Dana Ruiz','00:26:10']],
+ac:[{n:1,o:null,p:'When a site survey is booked for a lead, the lead\'s Site Survey Date is set to the booked date.'},{n:2,o:null,p:'When the survey is moved, Site Survey Date changes to the new date.'},{n:3,o:null,p:'When the survey is cancelled, Site Survey Date is cleared.'}],oq:[],
+db:['Description: what happens today, the boundary with TS-29, Source traceability with the quote above, footer and References.']},
+{k:'TS-29',e:'E1.5',v:'chg',g:'c',st:'Refined',t:'Lead converted to an opportunity with the site survey attached',sum:'1 criterion changed',
+qs:[['Close date should be 60 days out, not 30.','Dana Ruiz','00:30:02']],
+ac:[{n:4,o:'When a lead is converted, the opportunity\'s Close Date is set to 30 days after conversion.',p:'When a lead is converted, the opportunity\'s Close Date is set to 60 days after conversion (worked check: converted 2026-01-10, Close Date 2026-03-11).'}],oq:[],
+db:['Dana Ruiz, 00:30:02: Close Date 60 days out. Changed AC 4. The story stays Refined.']},
+{k:'TS-24',e:'E1.3',v:'no',g:'n',st:'New',t:'First call due within one business day',why:'AC 2 already says one business day.',qs:[['One business day is right.','Dana Ruiz','00:17:45']]},
+{k:'',e:'',v:'no',g:'n',st:'',t:'Action items, not stories',why:'Dana sends the installer team list by Friday.',qs:[]}
+]};
+var D=CFG.dest||'Jira',I=CFG.items,G={d:['Needs a decision','Only you can settle these','var(--am)'],l:['Worth a look','My call, flagged so you can check it','var(--k)'],c:['Ready','Nothing flagged','var(--gr)'],n:['No change','Nothing goes to '+D,'var(--gy)']},on={},open={},note={},dec={},showN=false;
+I.forEach(function(x,i){x.i=i;on[i]=x.g==='l'||x.g==='c';if(x.ask)x.aq=[{o:null,p:x.ask.q,t:x.ask.q,x:false}];(x.ac||[]).forEach(function(a){a.t=a.p;a.x=a.p===null});(x.oq||[]).forEach(function(a){a.t=a.p;a.x=a.p===null});x.us0=x.us});
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function edited(x){if(x.v==='no')return!!note[x.i];var n=0;['ac','oq'].forEach(function(f){x[f].forEach(function(a){if(a.x!==(a.p===null)||(!a.x&&a.t!==a.p))n++})});if(dec[x.i]==='ask'&&x.aq[0].t!==x.aq[0].p)n++;if(x.us!==x.us0)n++;if(note[x.i])n++;return n}
+function vpill(x){if(edited(x))return['ed',x.v==='no'?'To work out':'Edited, not sent yet'];if(dec[x.i]==='rec')return['go','Going with it'];if(dec[x.i]==='ask')return['go','Asking the client'];return x.v==='new'?['new','New story']:['','']}
+function stat(x){if(x.v==='no'||!x.st)return'';if(x.v==='new')return'Created as New';return(x.st0&&x.st0!==x.st)?x.st0+' → '+x.st:'Stays '+x.st}
+function tag(x,a,f,j){if(x.v==='new')return'';if(a.x)return a.o?'<span class="chg del">Removed</span>'+(a.p!==null?' <button class="lk" data-back="'+j+'" data-f="'+f+'" data-i="'+x.i+'">Put it back</button>':''):'';if(a.o===null)return'<span class="chg add">Added</span>';if(a.t!==a.o)return'<span class="chg">Changed</span><div class="was">'+esc(a.o)+'</div>';return''}
+function line(x,a,f,j,num){return'<div class="cr'+(a.x?' gone':'')+'"><span class="n">'+(num||'')+'</span><div><div class="tx"'+(a.x?'':' contenteditable="true" role="textbox" aria-label="'+(f==='ac'?'Criterion '+num:'Open question')+'"')+' data-i="'+x.i+'" data-f="'+f+'" data-j="'+j+'">'+esc(a.x?(a.o||a.p):a.t)+'</div><div class="tg">'+tag(x,a,f,j)+'</div></div>'+(a.x?'<span></span>':'<button class="rm" data-rm="'+j+'" data-f="'+f+'" data-i="'+x.i+'" aria-label="Remove"><i class="ti ti-trash" style="font-size:15px" aria-hidden="true"></i></button>')+'</div>'}
+function said(x){if(!x.qs.length)return'';return'<div class="bx"><div class="lb" style="color:var(--k)"><i class="ti ti-quote" style="font-size:16px" aria-hidden="true"></i>What they said</div>'+x.qs.map(function(q){return'<div class="q"><span class="qt">"'+esc(q[0])+'"</span><span class="qw">'+esc(q[1])+'<br>'+esc(q[2])+'</span></div>'}).join('')+'</div>'}
+function jira(x){return CFG.jira&&x.v!=='new'&&x.k?'<a class="lk" href="'+esc(CFG.jira+x.k)+'">Open in '+D+'</a>':''}
+function change(x){if(dec[x.i]==='ask')return askview(x);return change0(x)}
+function askview(x){var h='<div class="bx"><div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)"><i class="ti ti-pencil" style="font-size:14px" aria-hidden="true"></i>What goes to '+D+'. Click the question to edit it. Press Enter when you are done.<span style="margin-left:auto">'+jira(x)+'</span></div>';
+h+='<div class="fl">Acceptance criteria</div><div class="ft" style="font-size:14px">No change. They stay as they are until the client answers.</div>';
+h+='<div class="fl">Open questions</div>'+line(x,x.aq[0],'aq',0,'').replace(/<button class="rm"[\s\S]*?<\/button>/,'<span></span>');
+h+='<div class="fl">Added to the Description</div><div class="db"><div style="color:var(--text-primary);font-weight:500">Updated on '+esc(CFG.date)+', '+esc(CFG.source)+' ('+CFG.kind+')</div>'+x.ask.db.map(function(d){return'<div>'+esc(d)+'</div>'}).join('')+'</div>';
+h+='<div class="ft er" style="color:var(--text-danger)" role="status"></div><div class="ft" style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border)">Status after the push: '+esc(stat(x))+'</div>';
+return h+'<div class="fl">Anything else for Claude on this one</div><input type="text" data-note="'+x.i+'" value="'+esc(note[x.i]||'')+'" placeholder="Anything I should change before this goes to '+D+'" style="margin-top:4px"></div>'}
+function change0(x){var h='<div class="bx"><div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)"><i class="ti ti-pencil" style="font-size:14px" aria-hidden="true"></i>'+(x.v==='new'?'The new story.':'What changes in '+D+'.')+' Click any line to edit it. Press Enter when you are done.'+(edited(x)?'<button class="lk" data-undo="'+x.i+'" style="margin-left:auto">Undo my changes</button>':'<span style="margin-left:auto">'+jira(x)+'</span>')+'</div>';
+if(x.tw)h+='<div class="fl">Title</div><div style="font-size:14px">'+esc(x.e+' - '+x.t)+'<div class="tg"><span class="chg">Changed</span><div class="was">'+esc(x.e+' - '+x.tw)+'</div></div></div>';
+if(x.v==='new')h+='<div class="fl">Title</div><div style="font-size:14px">'+esc(x.e+' - '+x.t)+'</div>';
+if(x.us)h+='<div class="fl">User story</div><div class="tx" contenteditable="true" role="textbox" aria-label="User story" data-i="'+x.i+'" data-f="us">'+esc(x.us)+'</div>';
+if(x.ac.length){h+='<div class="fl">Acceptance criteria'+(x.v==='chg'?', only the ones that change':'')+'</div>';x.ac.forEach(function(a,j){h+=line(x,a,'ac',j,a.n+'.')})}
+if(x.v==='new')h+='<button class="lk" data-add="'+x.i+'" style="margin:6px 0 0 20px"><i class="ti ti-plus" style="font-size:14px;vertical-align:-2px" aria-hidden="true"></i> Add a criterion</button>';
+if(x.oq.length){h+='<div class="fl">Open questions</div>';x.oq.forEach(function(a,j){h+=line(x,a,'oq',j,'')})}
+h+='<div class="fl">'+(x.v==='new'?'Description':'Added to the Description')+'</div>'+(x.v==='new'?'<div class="ft">'+esc(x.db[0])+'</div>':'<div class="db"><div style="color:var(--text-primary);font-weight:500">Updated on '+esc(CFG.date)+', '+esc(CFG.source)+' ('+CFG.kind+')</div>'+x.db.map(function(d){return'<div>'+esc(d)+'</div>'}).join('')+'</div>');
+h+='<div class="ft er" style="color:var(--text-danger)" role="status"></div><div class="ft" style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border)">Status after the push: '+esc(stat(x))+(x.v==='new'?' · Epic '+esc(x.e.split('.')[0])+' · no sprint':'')+'</div>';
+return h+'<div class="fl">Anything else for Claude on this one</div><input type="text" data-note="'+x.i+'" value="'+esc(note[x.i]||'')+'" placeholder="Anything I should change before this goes to '+D+'" style="margin-top:4px"></div>'}
+function detail(x){var h='<div class="dt">';
+if(x.v==='no')return h+'<div class="bx"><div class="lb" style="color:var(--text-secondary)"><i class="ti ti-circle-check" style="font-size:16px" aria-hidden="true"></i>Why nothing changes</div>'+esc(x.why)+'</div>'+said(x)+'<div class="bx"><div class="fl" style="margin-top:0">If this should change a story, say how</div><input type="text" data-note="'+x.i+'" value="'+esc(note[x.i]||'')+'" placeholder="Add a criterion to E5.8 that retries stop at 5" style="margin-top:4px"></div></div>';
+if(x.g==='c')h+='<div style="font-size:13px;color:var(--text-secondary);margin-bottom:10px"><i class="ti ti-circle-check" style="font-size:16px;vertical-align:-3px;color:var(--gr)" aria-hidden="true"></i> Both reviewers passed. Nothing is flagged.</div>';
+else{var c=x.g==='d'?'var(--am)':'var(--k)',act=x.g==='d'?(dec[x.i]?'<span class="chg">'+(dec[x.i]==='rec'?'Going with my recommendation':'Asking the client first')+'</span> <button class="lk" data-dec="" data-i="'+x.i+'">Change</button>':'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="sm pri" data-dec="rec" data-i="'+x.i+'">Go with my recommendation</button><button class="sm" data-dec="ask" data-i="'+x.i+'">Ask the client first</button></div><div class="ft" style="margin-top:6px">Asking puts the question and the quotes on the story. The criteria stay as they are.</div>'):'<button class="sm pri" data-ok="'+x.i+'">Looks right</button>';
+h+='<div class="two"><div class="bx"><div class="lb" style="color:'+c+'"><i class="ti ti-'+(x.g==='d'?'alert-triangle':'eye')+'" style="font-size:16px" aria-hidden="true"></i>'+(x.g==='d'?'The problem':'Why it is flagged')+'</div>'+esc(x.prob)+'</div><div class="bx" style="margin-top:0"><div class="lb" style="color:var(--k)"><i class="ti ti-bulb" style="font-size:16px" aria-hidden="true"></i>What I would do</div>'+esc(x.rec)+'<div style="margin-top:10px">'+act+'</div></div></div>'}
+return h+said(x)+change(x)+'</div>'}
+function shown(){var f=$('vf').value;return I.filter(function(x){return!f||x.v===f})}
+function foot(){var c=0,n=0,w=0,r=0;I.forEach(function(x){if(x.v==='no'){if(note[x.i])r++;return}if(on[x.i]){x.v==='new'?n++:c++}else if(x.g==='d'&&!dec[x.i])w++});
+var parts=[c?c+(c===1?' change':' changes'):'',n?n+(n===1?' new story':' new stories'):''].filter(Boolean);
+$('go').textContent=parts.length?'Push '+parts.join(' and ')+' to '+D+' ↗':'Push to '+D+' ↗';
+$('foot').textContent=[w?w+(w===1?' needs':' need')+' your call before going to '+D:'',r?r+' no-change '+(r===1?'item':'items')+' to work out':'',w?'':parts.length?'Nothing goes to '+D+' until you push':'Tick what should go to '+D].filter(Boolean).join(' · ')}
+function tiles(){$('tiles').innerHTML=['d','l','c','n'].map(function(g){var n=I.filter(function(x){return x.g===g&&!(g==='d'&&dec[x.i])}).length;return'<div style="background:var(--bg-neutral);border-radius:var(--radius);padding:10px 14px"><div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary)"><span class="dot" style="background:'+G[g][2]+'"></span>'+G[g][0]+'</div><div style="font-size:24px;font-weight:500">'+n+'</div></div>'}).join('');}
+function render(){tiles();var h='';['d','l','c','n'].forEach(function(g){var rows=shown().filter(function(x){return x.g===g});if(!rows.length)return;
+h+='<div class="gp"><span class="dot" style="background:'+G[g][2]+'"></span>'+G[g][0]+'<small>'+rows.length+' · '+G[g][1]+'</small>'+(g==='n'?'<button class="sm" data-tgl="1" style="margin-left:auto;font-weight:400">'+(showN?'Hide':'Show')+'</button>':'')+'</div>';
+if(g==='n'&&!showN)return;
+rows.forEach(function(x){var p=vpill(x);h+='<div class="rw'+(open[x.i]?' op':'')+'" data-r="'+x.i+'" role="button" aria-expanded="'+(!!open[x.i])+'">'+(x.v==='no'?'<span></span>':'<input type="checkbox" data-c="'+x.i+'"'+(on[x.i]?' checked':'')+' aria-label="Push '+esc(x.k)+'">')+'<i class="ti ti-chevron-right cv" aria-hidden="true"></i><span class="ky">'+esc(x.k)+'</span><span><div class="nm">'+esc(x.t)+'</div><div class="mt">'+esc([x.e,x.v==='no'?'':x.sum].filter(Boolean).join(' · '))+(x.g==='d'&&!dec[x.i]?' · <span class="wt">waiting on your call</span>':'')+'</div></span><span class="pl '+p[0]+'" id="pl-'+x.i+'"'+(p[1]?'':' style="padding:0"')+'>'+esc(p[1])+'</span><span class="pt">'+esc(stat(x))+'</span></div>';
+if(open[x.i])h+=detail(x)})});
+$('list').innerHTML=h;foot()}
+function touch(i){var x=I[i],p=vpill(x),el=$('pl-'+i);if(el){el.className='pl '+p[0];el.textContent=p[1];el.style.padding=p[1]?'':'0'}foot()}
+function emit(m){if(typeof sendPrompt==='function'){sendPrompt(m);return}var o=$('out');o.hidden=false;o.textContent='Copy this into the chat:\n'+m}
+var root=$('su');
+root.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('tx')){e.preventDefault();e.target.blur()}});
+root.addEventListener('paste',function(e){if(e.target.classList&&e.target.classList.contains('tx')){e.preventDefault();var t=(e.clipboardData||window.clipboardData).getData('text').replace(/\s+/g,' ');document.execCommand('insertText',false,t)}});
+root.addEventListener('input',function(e){var i=e.target.dataset&&e.target.dataset.note;if(i!==undefined){note[i]=e.target.value.trim();touch(i)}});
+root.addEventListener('focusout',function(e){var t=e.target;if(!t.classList||!t.classList.contains('tx')||t.getAttribute('contenteditable')!=='true')return;
+var d=t.dataset,x=I[d.i],val=t.textContent.replace(/\s+/g,' ').trim(),er=t.closest('.bx').querySelector('.er');if(er)er.textContent='';
+if(d.f==='us'){if(!val){t.textContent=x.us;if(er)er.textContent='The user story cannot be empty, so I put it back.'}else{x.us=val;t.textContent=val}touch(d.i);return}
+var a=x[d.f][+d.j];if(!val){if(a.o===null&&a.p===null){a.x=true;t.closest('.cr').style.display='none'}else{t.textContent=a.t;if(er)er.textContent='A line cannot be empty. Use the bin to remove it.'}}
+else{a.t=val;t.textContent=val;t.parentNode.querySelector('.tg').innerHTML=tag(x,a,d.f,+d.j)}touch(d.i)});
+root.addEventListener('click',function(e){var t=e.target.closest('button,input,a,.tx,.rw');if(!t||t.tagName==='A'||t.classList.contains('tx'))return;var d=t.dataset,x;
+if(d.note!==undefined)return;
+if(d.tgl){showN=!showN}
+else if(d.c!==undefined){if(I[d.c].g==='d'&&!dec[d.c]){t.checked=false;open[d.c]=true}else{on[d.c]=t.checked;if(!t.checked)dec[d.c]=''}}
+else if(d.dec!==undefined){dec[d.i]=d.dec;on[d.i]=!!d.dec}
+else if(d.ok!==undefined){on[d.ok]=true;open[d.ok]=false}
+else if(d.rm!==undefined){x=I[d.i];var r=x[d.f][+d.rm];r.x=true}
+else if(d.back!==undefined){x=I[d.i];var b=x[d.f][+d.back];b.x=false;b.t=b.p}
+else if(d.undo!==undefined){x=I[d.undo];['ac','oq'].forEach(function(f){x[f]=x[f].filter(function(a){return!(a.o===null&&a.p===null)});x[f].forEach(function(a){a.t=a.p;a.x=a.p===null})});x.us=x.us0;note[d.undo]='';if(x.aq){x.aq[0].t=x.aq[0].p;x.aq[0].x=false}}
+else if(d.add!==undefined){x=I[d.add];x.ac.push({n:x.ac.length+1,o:null,p:null,t:'',x:false});render();var c=root.querySelectorAll('.tx[data-i="'+d.add+'"][data-f="ac"]'),last=c[c.length-1];if(last)last.focus();return}
+else if(t.id==='all'){shown().forEach(function(x){if(x.v!=='no'&&(x.g!=='d'||dec[x.i]))on[x.i]=true})}
+else if(t.id==='none'){on={};dec={}}
+else if(t.id==='go'){send();return}
+else if(d.r!==undefined){open[d.r]=!open[d.r]}
+else return;
+render()});
+$('vf').addEventListener('change',render);
+function send(){var push='',held=[],work='';
+I.forEach(function(x){if(x.v==='no'){if(note[x.i])work+='\n- '+(x.k?x.k+' ':'')+x.t+': '+note[x.i];return}
+if(!on[x.i]){held.push(x.k);return}
+if(dec[x.i]==='ask'){push+='\nUpdate '+x.k+' ('+x.e+') '+x.t+', ask the client first. Leave the criteria as they are.\n- Add the open question: '+x.aq[0].t+'\n- Add to the Description: '+x.ask.db.join(' ')+(note[x.i]?'\n- Note: '+note[x.i]:'');return}
+push+='\n'+(x.v==='new'?'Create '+x.k+' ('+x.e+') ':'Update '+x.k+' ('+x.e+') ')+x.t+(x.g==='d'?', going with your recommendation':'')+(edited(x)?', with my edits:':'');
+if(x.us!==x.us0)push+='\n- User story now reads: '+x.us;
+['ac','oq'].forEach(function(f){var L=f==='ac'?'AC ':'Open question';x[f].forEach(function(a){var nm=f==='ac'?L+a.n:L;
+if(a.x&&a.p!==null)push+=(a.o!==null?'\n- Remove '+nm.toLowerCase()+' from '+D+': '+a.o:'\n- Drop the proposed '+nm.toLowerCase()+': '+a.p);
+else if(!a.x&&a.p===null&&a.o!==null)push+='\n- Keep '+nm.toLowerCase()+' as it is in '+D+': '+a.o;
+else if(!a.x&&a.t!==a.p)push+='\n- '+nm+' now reads: '+a.t})});
+if(note[x.i])push+='\n- Note: '+note[x.i]});
+if(!push&&!work){$('foot').textContent='Nothing to push yet. Tick at least one change or new story first.';return}
+emit('Story update for '+CFG.client+' · /update-stories · '+CFG.source+', '+CFG.when+(push?'\nPush to '+D+':'+push:'')+(held.length?'\nHold back: '+held.join(', '):'')+(work?'\nNo change, but work these out:'+work:''))}
+$('cl').textContent=CFG.client;$('hint').textContent='Ticked rows go to '+D+' when you push. Open a row to see what was said and exactly what changes.';
+$('hd').innerHTML='<i class="ti ti-'+(CFG.kind==='call'?'video':CFG.kind==='email'?'mail':'message')+'" style="vertical-align:-2px" aria-hidden="true"></i> '+esc(CFG.source)+' · '+esc(CFG.when)+(CFG.len?' · '+esc(CFG.len):'')+(CFG.url?' · <a class="lk" href="'+esc(CFG.url)+'">Open the recording</a>':'');
+render();
+</script>

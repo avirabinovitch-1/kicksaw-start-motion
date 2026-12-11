@@ -24,7 +24,8 @@ The signed SOW, and whatever else is in the client's Drive folder. Nothing more.
 | 2.1 Design | `/start-motion:design` | Starts, updates and finalizes the solution design |
 | 2.2 User stories | `/start-motion:user-stories` | Epics, finishing the stories, Jira |
 | Any stage | `/start-motion:decision` | A client decision slide, any time a client has a choice to make: the options, what Kicksaw recommends, why, and the trade-offs. On its own or added to a deck; logs the decision and records the answer. The readout and refinement decks add the same slide themselves |
-| 3 Refinement | `/start-motion:refinement` | Before each session: the SC picks the stories by sprint, epic or one by one, and gets the refinement deck and a briefing on the call. After it: the answers folded into Jira from the recording |
+| 3 Refinement | `/start-motion:refinement` | Before each session: the SC picks the stories by sprint, epic or one by one, and gets the refinement deck and a briefing on the call |
+| 3 Refinement, and any time after the stories are in Jira | `/start-motion:update-stories` | After a refinement call, and after any other call, email or Slack message from the client: works out what changes an existing story, what needs a new one and what changes nothing, shows one card with the client's words beside every change, and pushes to Jira on the SC's go. Jira by default; a Notion database or other board once its fields are mapped |
 
 In chat the commands show as their bare names (`/kickoff`, `/new-client`); in Cowork and Claude Code they carry the prefix.
 
@@ -40,8 +41,8 @@ A review agent is a separate checker with one job. A stage command starts it, ha
 
 | Agent | Its one job | Started by |
 |---|---|---|
-| `source-checker` | Checks every requirement and story quote against the call, SOW section or document it cites; reports only rows that do not say what the client said | `discovery-call`, `user-stories` |
-| `story-reviewer` | Reads each story with nothing but the story in hand; tells the SC where someone would have to guess, with the question to ask. Helps improve a story, never holds one back | `discovery-call`, `user-stories` |
+| `source-checker` | Checks every requirement and story quote against the call, SOW section or document it cites; reports only rows that do not say what the client said | `discovery-call`, `user-stories`, `update-stories` |
+| `story-reviewer` | Reads each story with nothing but the story in hand; tells the SC where someone would have to guess, with the question to ask. Helps improve a story, never holds one back | `discovery-call`, `user-stories`, `update-stories` |
 | `design-reviewer` | Checks the design against the requirements and workflows in scope, the org, the decisions already made and what later epics need | `design` |
 
 Each runs twice at most per run. Claude Code and Cowork start these as separate agents. Claude chat cannot always do that, so each skill carries a copy of the agents it starts at `references/agents/` and runs them as a second pass there, and says on its report which way the check ran.

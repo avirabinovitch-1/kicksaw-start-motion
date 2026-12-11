@@ -1,6 +1,6 @@
 ---
 name: user-stories
-description: Start Motion stage 2.2 (/start-motion:user-stories). Finishes, splits and pushes Kicksaw user stories and acceptance criteria from a signed scope, carrying the client's own words from the call transcripts into every story. Starts from the stories the discovery call skill already drafted on the requirements list's User stories tab, checks them against the signed solution readout and the tl;dv transcripts, proposes the epics, then works the way the SC picks: Work together (one story at a time, each approved before it goes to Jira) or Run with it (the whole backlog created in Jira as a first draft, with a review list of the stories that need the SC). Creates the stories in the client's Jira project either way. Refinement sessions with the product owner are run with /start-motion:refinement. Use whenever someone says "write the stories for [client]", "build the backlog", "push the stories", "draft AC" or "split this story".
+description: Start Motion stage 2.2 (/start-motion:user-stories). Finishes, splits and pushes Kicksaw user stories and acceptance criteria from a signed scope, carrying the client's own words from the call transcripts into every story. Starts from the stories the discovery call skill already drafted on the requirements list's User stories tab, checks them against the signed solution readout and the tl;dv transcripts, proposes the epics, then works the way the SC picks: Work together (one story at a time, each approved before it goes to Jira) or Run with it (the whole backlog created in Jira as a first draft, with a review list of the stories that need the SC). Creates the stories in the client's Jira project either way. Refinement sessions with the product owner are run with /start-motion:refinement. Once the stories are in Jira, anything new from the client (a call, an email, a Slack message) goes through /start-motion:update-stories, not this command. Use whenever someone says "write the stories for [client]", "build the backlog", "push the stories", "draft AC" or "split this story".
 ---
 
 # Kicksaw user stories
@@ -189,7 +189,7 @@ Build/Solution Details, Metadata, Test Steps and build or QA sub-tasks belong to
 
 In Work together, a story is created when the SC approves it; in Run with it, every finished story is created in the same run, in epic order, without waiting. Either way, create it in the client's Jira project under its epic (create the epic first if it is not there): Summary from the Title, and User Story, Description, Acceptance Criteria and Open Questions in their own fields, Priority Medium unless the SC says otherwise, the first estimate in the project's story points field (find it in the issue type's fields; if the project has none, the estimate stays in the Priority/size line and you tell the SC), T-Shirt Size when the SC has sized it, unassigned, the story ID as its label. Status New, with or without open questions. Link dependencies with "blocks". A story the SC edited after the reviewers ran goes through the story reviewer once more before it is created. Show the SC anything new in one line and create the story either way, unless the SC says to wait: a gap nobody has answered goes into Jira as an open question on the story, so the product owner sees it. Read the issue back to confirm the custom fields landed. Then confirm the key to the SC, add it to stories/epic-plan.md, and on the requirements list set the story's row on the User stories tab to In Jira with its key, and write the key in the Jira column of every requirement the story covers.
 
-From here Jira is the story's home: refinement changes go to Jira, and the sheet row keeps the key and status.
+From here Jira is the story's home: every later change, from refinement or any other call, email or Slack message, goes to Jira through `/start-motion:update-stories`, and the requirements list is not updated again.
 
 **Run with it: if the run stops partway.** The User stories tab records which stories are In Jira with their keys. Start again from the first story that is not, and never create a story that already has a key.
 
@@ -214,7 +214,7 @@ End with one line naming what comes next, by move: after the epic plan, `/start-
 After the report, write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
 
 ```
-Run log · start-motion:user-stories (v0.1.10) · stories · <client> · <date>
+Run log · start-motion:user-stories (v0.1.11) · stories · <client> · <date>
 Ran by: <the name of the person running it, if the session says; otherwise leave it for them>
 Corrected: <what the person corrected during the run, in one to three plain sentences: an output they rewrote, a proposal they rejected and why, an assumption that was wrong. "Nothing" if nothing.>
 Had to ask for: <anything you had to ask for that you should have found on your own (a folder, a link, a name already in a note). "Nothing" if nothing.>

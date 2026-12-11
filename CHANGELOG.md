@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.11 (2026-12-10): Update stories, for everything the client says after the stories are in Jira
+
+Avi (Dec 10): once out of discovery, nothing writes to the requirements list and Jira is the record, so the kit needs a way to take any later call transcript, email or Slack message and work out, point by point, whether it changes an existing story or needs a new one, then push it to Jira once the SC confirms. Not Managed Services only; for every project.
+
+- New skill, `/start-motion:update-stories`. One command for every input after the first backlog: refinement calls, check-ins, emails, Slack threads, pasted text. It reads the input against every story on the board and sorts each point into changes a story, new story, or no change with the reason.
+- One card in the chat, approved by Avi on Dec 10 (`skills/update-stories/references/update-card.html`), in the look of the `/user-stories` review list: Needs a decision, Worth a look, Ready and No change; the client's words beside every change; only the criteria and questions that change, with the old text struck through; a preview of the dated block that goes into the Description; the status after the push. Every line edits in place. One button pushes.
+- Nothing the client said is left out. A point that needs a decision is either the recommendation, or "Ask the client first", which puts the question and the quotes on the story and leaves the criteria as they are.
+- A Done story is never reopened; the change becomes a new story. A story the client already refined stays Refined, and the change is logged on it. A new ask goes into Jira right away, with the scope check after.
+- Jira by default. A Notion database or any other board works once the consultant confirms which field holds what; the mapping is saved in the client's Project. Nothing Notion-specific is built.
+- `/start-motion:refinement` keeps the prep, the briefing and the deck; folding in the call afterwards is now `/update-stories`. `/start-motion:user-stories` says the same once its stories are in Jira.
+- The Start Motion page: Refinement step 6 runs `/update-stories` and carries its instructions; the fold-in prompts on Stories and Refinement use it; the kit inventory lists it (`scripts/patch-page-update-stories.py`).
+- Designed on the Fred Hutch Project Cadence Meeting of Dec 10 against FHCCNSMS; nothing was pushed to that board. Not yet run end to end on a client.
+
 ## 2026-12-07 (no version change): Kickoff redesign, first four slides
 
 Avi (Dec 7): the kickoff slides read as stale; the goal is world-class slides. Approved after review: Goals and success (go-live date large on a navy panel, goals as a numbered list with quotes), How we work (the project path with a numbered sprint loop, example story in a navy band), Discovery sessions (a timeline grouped by week ending at the readout), Communication and tools (the meeting rhythm as a four-week calendar, with tools and who decides). The rest of the deck follows in the same direction.
