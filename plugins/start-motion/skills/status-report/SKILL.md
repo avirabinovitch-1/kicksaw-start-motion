@@ -85,7 +85,7 @@ Work in the session's working folder.
 When the consultant says the page is ready:
 
 1. Read the page's saved edits with the Artifact tool's db read: the document `drafts/<Monday's date as yyyy-mm-dd>` on the report's artifact. Its `values` are the report as the consultant left it. If nothing is saved for this week, nobody changed the page: use `prefill.json`.
-2. Say in one line what changed on the page since the card ("Changed on the page: allotment, two items in Upcoming work"), or "No changes on the page".
+2. Say in one line what changed on the page since the card ("Changed on the page: allotment, two items in Upcoming work"), or "No changes on the page". If any field is still blank, or a check on the page still flags something, list them in one line and ask whether to make the PDF with those as highlighted gaps or fill them on the page first. Wait for the answer; "make it anyway" goes ahead.
 3. Write the values to `final.json` (`{"values": {...}}`) and render the PDF: `node ms-builders/scripts/build-pdf.js status final.json "<Client> Weekly Status Report <yyyy-mm-dd>.pdf"` (the Monday's date). Install `pdf-lib` and `@pdf-lib/fontkit` with `npm install --no-save` first if they are missing.
 4. Save the PDF to the client's Drive folder with the Google Drive connector, in a "Status reports" folder inside it when there is one, otherwise the client folder. One file per week; never replace an earlier week. If they ask for the PDF again after more changes, save it as a new file with the time in its name.
 5. Put the same PDF in the chat as a file the consultant can open and download (the session's send-file tool).

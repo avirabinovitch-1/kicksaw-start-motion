@@ -43,7 +43,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="mk" id="mk"></div>
   <h1>Weekly status report builder</h1>
   <div class="prog"><div class="track"><span id="pbar"></span></div><span id="ptxt">Checking fields…</span><span id="sv" class="sv"></span></div>
-  <div class="acts"><button class="btn" id="b-reset" type="button">Reset</button><button class="btn pri" id="b-pdf" type="button">Download PDF</button></div>
+  <div class="acts"><button class="btn" id="b-nb" type="button" hidden>Next blank</button><button class="btn" id="b-reset" type="button">Reset</button><button class="btn pri" id="b-pdf" type="button">Download PDF</button></div>
   <div class="msg" id="msg" role="status"></div>
 </header>
 
@@ -90,6 +90,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .lst h4{font:600 14px Inter,sans-serif;margin:16px 0 6px;color:var(--ui);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .lst h4 small{font:500 12.5px Inter,sans-serif;color:var(--uimuted)}
 .item{border:1px solid var(--line);border-radius:6px;padding:8px 10px 10px;margin:0 0 8px;background:light-dark(#FAFBFC,#112538)}
+.f.flash input,.f.flash select,.f.flash textarea{box-shadow:0 0 0 3px var(--cyan)}
 .item.flash{box-shadow:0 0 0 3px var(--cyan)}
 .item .ih{display:flex;align-items:center;gap:6px;justify-content:space-between}
 .item .ih b{font:600 12.5px Inter,sans-serif;color:var(--uimuted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -307,7 +308,16 @@ __CORE__
     if(parts.length){$('#dlg-t').textContent=parts.join(' ');$('#dlg').classList.add('on');$('#d-go').focus();return}
     makePdf()});
   $('#d-go').addEventListener('click',()=>{$('#dlg').classList.remove('on');makePdf()});
-  $('#d-no').addEventListener('click',()=>{$('#dlg').classList.remove('on')});
+  $('#d-no').addEventListener('click',()=>{$('#dlg').classList.remove('on');window.__goBlank&&window.__goBlank()});
+
+  /* Next blank: steps through the highlighted blank fields on the left. */
+  (()=>{const nb=$('#b-nb');let k=-1;
+    const list=()=>[...document.querySelectorAll('#form .blank')].filter(w=>w.offsetParent!==null||w.closest('.shut'));
+    const upd=()=>{const n=list().length;nb.hidden=!n;nb.textContent='Next blank ('+n+')'};
+    window.__goBlank=()=>{const L=list();if(!L.length){upd();return false}k=(k+1)%L.length;const w=L[k];const g=w.closest('.grp,.lst');if(g)g.classList.remove('shut');
+      w.scrollIntoView({block:'center',behavior:'smooth'});const c=w.querySelector('input:not([type=hidden]),select,textarea');if(c)c.focus({preventScroll:true});w.classList.add('flash');setTimeout(()=>w.classList.remove('flash'),1200);return true};
+    nb.addEventListener('click',()=>window.__goBlank());
+    new MutationObserver(upd).observe($('#form'),{subtree:true,attributes:true,attributeFilter:['class']});upd()})();
   sync();
 }
 </script>

@@ -43,7 +43,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="mk" id="mk"></div>
   <h1>Kicksaw Managed Services - Service Charter builder</h1>
   <div class="prog"><div class="track"><span id="pbar"></span></div><span id="ptxt">Checking fields…</span><span id="sv" class="sv"></span></div>
-  <div class="acts"><button class="btn" id="b-reset" type="button">Reset</button><button class="btn pri" id="b-pdf" type="button">Download PDF</button></div>
+  <div class="acts"><button class="btn" id="b-nb" type="button" hidden>Next blank</button><button class="btn" id="b-reset" type="button">Reset</button><button class="btn pri" id="b-pdf" type="button">Download PDF</button></div>
   <div class="msg" id="msg" role="status"></div>
 </header>
 
@@ -282,6 +282,15 @@ __CORE__
     makePdf()});
   $('#d-go').addEventListener('click',()=>{$('#dlg').classList.remove('on');makePdf()});
   $('#d-no').addEventListener('click',()=>{$('#dlg').classList.remove('on');const i=issues(v).find(x=>x.hard)||issues(v)[0];const f=i?FMAP[i.id]:blanks()[0];if(f){const w=$('#w-'+f.id);w.closest('.grp').classList.remove('shut');w.scrollIntoView({block:'center'});(w.querySelector('input:not([type=hidden]),select,textarea')).focus()}});
+
+  /* Next blank: steps through the highlighted blank fields on the left. */
+  (()=>{const nb=$('#b-nb');let k=-1;
+    const list=()=>[...document.querySelectorAll('#form .blank')].filter(w=>w.offsetParent!==null||w.closest('.shut'));
+    const upd=()=>{const n=list().length;nb.hidden=!n;nb.textContent='Next blank ('+n+')'};
+    window.__goBlank=()=>{const L=list();if(!L.length){upd();return false}k=(k+1)%L.length;const w=L[k];const g=w.closest('.grp,.lst');if(g)g.classList.remove('shut');
+      w.scrollIntoView({block:'center',behavior:'smooth'});const c=w.querySelector('input:not([type=hidden]),select,textarea');if(c)c.focus({preventScroll:true});w.classList.add('flash');setTimeout(()=>w.classList.remove('flash'),1200);return true};
+    nb.addEventListener('click',()=>window.__goBlank());
+    new MutationObserver(upd).observe($('#form'),{subtree:true,attributes:true,attributeFilter:['class']});upd()})();
   sync();
 }
 </script>
