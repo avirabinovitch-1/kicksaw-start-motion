@@ -1,11 +1,11 @@
 ---
 name: status-report
-description: Start Motion managed services, 02 Deliver & Optimize (/start-motion:status-report). Builds a Kicksaw managed services client's weekly status report. Opens with a card to pick the service line and the dates the report covers (the past week by default). Gathers hours used from TaskRay time, the month's allotment (TaskRay allocation, else the charter, else the order form), the week's work from the client's Jira board or Notion, risks from blocked or flagged tickets, next week's sessions from the calendar and open items from the last report, then shows it on a review card in the chat where the consultant fixes anything and types what could not be found. Then publishes the client's report page for the consultant to change anything, and when they say it's ready, makes the PDF from the page, saves it to the client's Drive folder and puts it in the chat. Use whenever someone says "status report for [client]", "weekly status", "this week's report" or "build the status report" on a managed services client.
+description: Start Motion managed services, 02 Deliver & Optimize (/start-motion:status-report). Builds a Kicksaw managed services client's weekly status report. Opens with a card to pick the service line and the dates the report covers (the past week by default). Gathers hours used from TaskRay time, the month's allotment (TaskRay allocation, else the charter, else the order form), the week's work from the client's Jira board or Notion, risks from blocked or flagged tickets, next week's sessions from the calendar and open items from the last report, then shows it on a review card in the chat where the consultant fixes anything and types what could not be found. Then publishes the client's report page for the consultant to change anything. The page's Make the PDF button saves the PDF to the client's Drive folder and downloads a copy; asked in the chat, the command makes the same PDF from the page and puts it in the chat too. Use whenever someone says "status report for [client]", "weekly status", "this week's report" or "build the status report" on a managed services client.
 ---
 
 # Kicksaw managed services weekly status report
 
-One request ("this week's status report") gets the report built, checked and saved: the consultant picks the dates, checks the report on one card, changes anything on the published page, and gets the PDF in the chat and in the Drive folder. Anything the command could not find is asked for in one box per section, never guessed.
+One request ("this week's status report") gets the report built, checked and saved: the consultant picks the dates, checks the report on one card, changes anything on the published page, and presses Make the PDF on the page, which saves the PDF to the client's Drive folder and downloads a copy. Anything the command could not find is asked for in one box per section, never guessed.
 
 Read `references/method.md` and `references/ms-ai-drafts.md` in this skill's folder at the start of every run. The second says where every Salesforce fact lives and the rule that the report is a draft until a named person checks it.
 
@@ -74,15 +74,17 @@ Put each in `sug`. They reach the report only if the consultant ticks them.
 
 Work in the session's working folder.
 
-1. Write `prefill.json` in the builder's shape: `{"values": {...}, "sources": {...}}`, with the six lists inside `values`. Drop the `src` keys from the rows.
+1. Write `prefill.json` in the builder's shape: `{"values": {...}, "sources": {...}, "pdf": {...}}`, with the six lists inside `values`. Drop the `src` keys from the rows. `pdf` is where the page's Make the PDF button saves the file: `{"folderId": <the Drive folder's id>, "folderName": <its name>}`, the "Status reports" folder inside the client folder when there is one, otherwise the client folder (the same folder as step 5). Leave `pdf` out only when you could not find the client's Drive folder; the button then downloads the PDF and says it was not saved to Drive.
 2. Build the page: `python3 ms-builders/scripts/build-page.py status prefill.json "<Client> Weekly Status Report.html"`.
 3. Publish it. The first week is a new artifact titled "[Client] Weekly Status Report". Every week after is a new version of the same page, labelled "Week of [the from date]", so the page always shows the latest week and its history keeps the rest.
-4. Declare the page's capabilities on every publish, first week or a new week: `{"downloads": true, "db": {"rules": [{"path": "", "read": "admin", "write": "admin"}]}}`. `db` saves the consultant's edits on the page itself, readable and changeable only by the page's owner and its editors, so the PDF can be made from them. `downloads` turns on the page's Download PDF button.
-5. Stop and hand over, in two or three lines: the page is ready to look over and change. Every field and row on the left updates the report on the right; edits save to the page as they are made. When it reads right, they tell you it is ready ("make the PDF", "it's ready", "done") and you make the PDF from the page as they left it. Do not make the PDF before they say so.
+4. Declare the page's capabilities on every publish, first week or a new week: `{"downloads": true, "db": {"rules": [{"path": "", "read": "admin", "write": "admin"}]}, "mcp": {"servers": [{"server": "Google Drive", "tools": ["create_file"]}]}}`. `db` saves the consultant's edits on the page itself, readable and changeable only by the page's owner and its editors, so the PDF can be made from them, and records each PDF the button makes. `mcp` lets the page's Make the PDF button save the PDF to the Drive folder with the consultant's own Google Drive connector; the first time, claude.ai asks them to allow it. `downloads` lets the button download a copy.
+5. Stop and hand over, in two or three lines: the page is ready to look over and change. Every field and row on the left updates the report on the right; edits save to the page as they are made. When it reads right, they press Make the PDF on the page: it warns about anything still blank, saves the PDF to the client's Drive folder (named in words), downloads a copy and shows a link to it. The first time, claude.ai asks them to allow the page to use Google Drive. They can also tell you here ("make the PDF") and you make it from the page as they left it. Do not make the PDF before one of those.
 
 ## 5. Make the PDF
 
-When the consultant says the page is ready:
+The page's Make the PDF button is the main way, and needs nothing from you. When the consultant comes back to the chat after using it, read the page's db document `pdfs/<the from date as yyyy-mm-dd>`: its `files` list each PDF the button made, with its name, Drive link and time, or `"drive": "not saved"` when Drive could not be reached. Report from it (step 6). If it was not saved to Drive, offer to make it here.
+
+When the consultant asks you instead ("make the PDF", "it's ready", "done"):
 
 1. Read the page's saved edits with the Artifact tool's db read: the document `drafts/<the from date as yyyy-mm-dd>` on the report's artifact. Its `values` are the report as the consultant left it. If nothing is saved for this week, nobody changed the page: use `prefill.json`.
 2. Say in one line what changed on the page since the card ("Changed on the page: allotment, two items in Upcoming work"), or "No changes on the page". If any field is still blank, or a check on the page still flags something, list them in one line and ask whether to make the PDF with those as highlighted gaps or fill them on the page first. Wait for the answer; "make it anyway" goes ahead.
@@ -90,14 +92,14 @@ When the consultant says the page is ready:
 4. Save the PDF to the client's Drive folder with the Google Drive connector, in a "Status reports" folder inside it when there is one, otherwise the client folder. One file per week; never replace an earlier week. If they ask for the PDF again after more changes, save it as a new file with the time in its name.
 5. Put the same PDF in the chat as a file the consultant can open and download (the session's send-file tool).
 
-If node cannot run, say so in one line and point the consultant to the page's Download PDF button. Everything else still runs.
+If node cannot run, say so in one line and point the consultant to the page's Make the PDF button, which saves to Drive itself. Everything else still runs.
 
 ## 6. Report back
 
 A few lines:
 
 - The hours headline in one sentence ("31.5 of 60 hours used, running ahead: about 8 over by month end at this pace")
-- The page, the Drive PDF, and the PDF itself in the chat
+- The page, the Drive PDF, and the PDF itself in the chat when you made it here
 - What is blank on the report
 - Suggested escalations and overage notes the consultant did not tick, so they can decide
 - Who checked it: "Checked by [name] on [date]"
@@ -108,7 +110,7 @@ A few lines:
 After the report, write one run-log row and say in one line that pasting it into the managed services methodology channel is optional.
 
 ```
-Run log · start-motion:status-report (v0.2.0) · 02 Deliver & Optimize · <client> · <from> to <to>
+Run log · start-motion:status-report (v0.2.1) · 02 Deliver & Optimize · <client> · <from> to <to>
 Ran by: <name if the session says; otherwise leave it for them>
 Checked by: <the person who pressed Build this week's report>
 Sources reached: <TaskRay time, allocation or charter, Jira or Notion, calendar, the last report>

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1 (2026-12-10): Make the PDF from the button on the page
+
+Avi (Dec 10): you shouldn't have to type "make the PDF"; you should just click the button. Typing it still works, but the button is the main way.
+
+- Both builder pages (charter and status report): the main button is now Make the PDF, in place of Download PDF. It warns about anything still blank, any check that still flags and, on the charter, any Check before sending item not ticked (Make it anyway or Keep editing). Then it builds the PDF on the page, saves it to the client's Drive folder with the consultant's own Google Drive connector, downloads a copy and shows the file name with an Open in Drive link. A second PDF from the same visit gets the time in its name, so an earlier one is never replaced.
+- The folder comes from the command: `prefill.json` takes `"pdf": {"folderId", "folderName"}` (the engagement documents folder or the client folder for a charter; Status reports or the client folder for a report). The page declares `mcp` with Google Drive `create_file` only; the first time, claude.ai asks the consultant to allow it.
+- When Drive can't be reached (not connected, needs reconnecting, not allowed, no folder), the page says which, still downloads the copy, and says to add it to the folder or ask Claude in the chat.
+- Each PDF the button makes is noted on the page (db `pdfs/...`), so the command can report the Drive link and write the run log when the consultant comes back to the chat.
+- `/charter` and `/status-report`: the handover tells the consultant to press Make the PDF; "make the PDF" in the chat still makes the same PDF from the page and puts it in the chat too. The Start Motion page says the same in 01 and 02, and its copy-the-instructions boxes carry the new skill text.
+
 ## 0.2.0 (2026-12-11): Managed services track, with /charter and /status-report
 
 James asked for the managed services pieces (Dec 10): the service charter, the weekly status report, managed services modes in the existing commands and a Managed Services track on the page. Avi's top priority, for James and Katelin to test before Dec 21.
