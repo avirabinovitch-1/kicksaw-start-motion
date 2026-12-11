@@ -286,15 +286,15 @@ __CORE__
     if(!SAVE.folderId)return{skip:'No Drive folder was set for this page, so it wasn\'t saved to Drive.'};
     let m=null;try{m=mcpP?await Promise.race([mcpP,new Promise(r=>setTimeout(()=>r(null),15000))]):null}catch(e){m=null}
     if(!m)return{skip:'Saving to Drive isn\'t available in this view.'};
-    let file=null;try{const lt=await m.listTools();if(lt&&lt.fileArgs)file={$file:{data:new Blob([bytes],{type:'application/pdf'}),name:name,type:'application/pdf'}}}catch(e){}
-    try{const res=await m.callTool('Google Drive','create_file',{title:name,parentId:String(SAVE.folderId),base64Content:file||b64(bytes),contentMimeType:'application/pdf',disableConversionToGoogleType:true});
+    const enc=b64(bytes);if(enc.length>900000)return{fail:'The PDF is too large to save to Drive from the page. Ask Claude in the chat to make the PDF.'};
+    try{const res=await m.callTool('Google Drive','create_file',{title:name,parentId:String(SAVE.folderId),base64Content:enc,contentMimeType:'application/pdf',disableConversionToGoogleType:true});
       const p=(res&&res.payload&&typeof res.payload==='object')?res.payload:{};const f=(p.file&&typeof p.file==='object')?p.file:p;
       const id=typeof f.id==='string'?f.id:'';const link=(typeof f.webViewLink==='string'&&f.webViewLink.startsWith('https://'))?f.webViewLink:(id?'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view':'');
       return{ok:true,id:id,link:link}}
-    catch(e){const c=e&&e.code;
+    catch(e){const c=e&&e.code;try{console.warn('[make-pdf] Drive save failed',c,e&&e.message)}catch(x){}
       if(c==='tool_error')return{fail:'Drive refused the file'+(e.message&&e.message.length<160&&!/^\s*[{[]/.test(e.message)?': '+e.message:'.')};
       if(c==='server_unavailable'||c==='upstream_error'||c==='cancelled'||c==='response_too_large')return{fail:'Drive didn\'t answer. The PDF may already be in the folder; check it before pressing again.'};
-      return{fail:DRIVE_MSG[c]||'Couldn\'t save to Drive.'}}}
+      return{fail:DRIVE_MSG[c]||('Couldn\'t save to Drive'+(c?' ('+String(c).replace(/[^a-z_]/g,'')+(e&&e.message?': '+String(e.message).slice(0,140):'')+')':'')+'.')}}}
   async function notePdf(rec){if(!pdb||!pdbReady)return;try{const s=await pdb.doc(PDOC).get();const prev=s.exists&&s.data()&&Array.isArray(s.data().files)?s.data().files:[];
     await pdb.doc(PDOC).set({files:prev.concat([rec]).slice(-20)})}catch(e){}}
   async function makePdf(){

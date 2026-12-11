@@ -22,8 +22,8 @@ NEW_JS = r"""  /* Make the PDF: build it here, save it to the client's Drive fol
     if(!SAVE.folderId)return{skip:'No Drive folder was set for this page, so it wasn\'t saved to Drive.'};
     let m=null;try{m=mcpP?await Promise.race([mcpP,new Promise(r=>setTimeout(()=>r(null),15000))]):null}catch(e){m=null}
     if(!m)return{skip:'Saving to Drive isn\'t available in this view.'};
-    let file=null;try{const lt=await m.listTools();if(lt&&lt.fileArgs)file={$file:{data:new Blob([bytes],{type:'application/pdf'}),name:name,type:'application/pdf'}}}catch(e){}
-    try{const res=await m.callTool('Google Drive','create_file',{title:name,parentId:String(SAVE.folderId),base64Content:file||b64(bytes),contentMimeType:'application/pdf',disableConversionToGoogleType:true});
+    const enc=b64(bytes);if(enc.length>900000)return{fail:'The PDF is too large to save to Drive from the page. Ask Claude in the chat to make the PDF.'};
+    try{const res=await m.callTool('Google Drive','create_file',{title:name,parentId:String(SAVE.folderId),base64Content:enc,contentMimeType:'application/pdf',disableConversionToGoogleType:true});
       const p=(res&&res.payload&&typeof res.payload==='object')?res.payload:{};const f=(p.file&&typeof p.file==='object')?p.file:p;
       const id=typeof f.id==='string'?f.id:'';const link=(typeof f.webViewLink==='string'&&f.webViewLink.startsWith('https://'))?f.webViewLink:(id?'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view':'');
       return{ok:true,id:id,link:link}}
