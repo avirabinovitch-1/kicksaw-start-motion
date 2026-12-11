@@ -1,7 +1,7 @@
 {
   "name": "start-motion",
-  "version": "0.1.11",
-  "description": "Kicksaw Project Start Motion: the delivery stages (handoff, kickoff, discovery plan, discovery call, readout, design, user stories, refinement) as skills, /start-motion:update-stories to fold any later call, email or Slack message into the stories, plus client decision slides, new-client setup and three review agents (source checker, story reviewer, design reviewer), with the templates, logos and scripts they build from. The method stays on the Start Motion page; this plugin is where the work runs.",
+  "version": "0.2.0",
+  "description": "Kicksaw Project Start Motion: the delivery stages (handoff, kickoff, discovery plan, discovery call, readout, design, user stories, refinement) as skills, /start-motion:update-stories to fold any later call, email or Slack message into the stories, the managed services service charter and weekly status report (/start-motion:charter, /start-motion:status-report), plus client decision slides, new-client setup and three review agents (source checker, story reviewer, design reviewer), with the templates, logos and scripts they build from. The method stays on the Start Motion page; this plugin is where the work runs.",
   "author": {
     "name": "Avi Rabinovitch, Kicksaw"
   },

@@ -1,0 +1,280 @@
+<!-- MANAGED SERVICES TRACK (ms-track-2): sections shown when the track switch is on Managed Services -->
+<section class="slide" id="ms-overview" data-track="ms" data-label="Overview" data-n="↗">
+  <p class="eyebrow">Managed Services track</p>
+  <h2>Managed services delivery</h2>
+  <p class="lead">Managed services is a service that runs, not a project that ends. The client buys hours each month, priorities change as their business does, and we keep the platform working and improving inside an agreed boundary until the relationship is renewed, expanded or handed over. This track follows Kicksaw's managed services method stage by stage, and gives you the commands that do the work.</p>
+
+  <div class="mso" aria-label="The managed services stages">
+    <div class="mso-row">
+      <div class="mso-st once"><span class="mso-n">00</span><b>Qualify &amp; Contract</b><small>Once · Sales leads, delivery shapes the boundary</small></div>
+      <span class="mso-ar" aria-hidden="true">→</span>
+      <div class="mso-st once"><span class="mso-n">01</span><b>Onboard and Align</b><small>Once · kickoff, charter, intake</small></div>
+      <span class="mso-ar" aria-hidden="true">→</span>
+      <div class="mso-loop"><span class="mso-n">02</span><b>Deliver &amp; Optimize</b>
+        <ol><li>Plan the service</li><li>Classify and prioritize</li><li>Execute and validate</li><li>Release and document</li><li>Control exceptions and overages</li><li>Connect work to value</li></ol>
+        <small>↺ Every week, for as long as the service runs</small></div>
+      <span class="mso-ar" aria-hidden="true">→</span>
+      <div class="mso-st once"><span class="mso-n">03</span><b>Renew, Expand or Transition</b><small>Before the term ends · shared with Sales</small></div>
+    </div>
+    <div class="mso-band"><span class="mso-n">04</span><b>Account Health</b><span>Always on, alongside every stage: sentiment at least monthly, red risk escalated at once</span></div>
+  </div>
+
+  <div class="dx">
+    <div class="dx-head"><h3>How it differs from Core Delivery</h3><p>The same page pattern, the same plugin and the same done-when bars. What changes is the shape of the work.</p></div>
+    <div class="dx-body">
+      <div class="tbl-wrap"><table class="stat">
+        <thead><tr><th></th><th>Core Delivery</th><th>Managed Services</th></tr></thead>
+        <tbody>
+          <tr><td>Rhythm</td><td>Sessions to a signed scope, then sprints</td><td>Continuous intake and delivery, with planning and review scaled to the client</td></tr>
+          <tr><td>Ends with</td><td>A signed scope and a build-ready backlog</td><td>A platform that keeps improving, demand everyone can see, planning the client can count on, and evidence of value</td></tr>
+          <tr><td>Main gates</td><td>Readout and scope sign-off</td><td>01 readiness accepted by named owners; 02 acceptance recorded on every item; 03 an approved relationship decision</td></tr>
+          <tr><td>Starts from</td><td>The signed SOW</td><td>The signed order form or SOW and the PSA or MSA</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">The method does not use size tiers. Each stage has a few things that are always required, shown on the <button class="go" type="button" data-go="ms-required">Required</button> tab, and the format scales with the client's complexity, risk and what the team already knows. Prices, tiers, service levels and capacity commitments are set outside the method.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="ms-start" data-track="ms" data-label="Start here" data-n="&#9654;">
+  <p class="eyebrow">Start here</p>
+  <h2>Starting a managed services client</h2>
+  <p class="lead">One Claude Project per client, with the Kicksaw Project Start Motion plugin installed. The install is the same as Core Delivery: see <button class="go" type="button" data-go="start">Start here on the Core Delivery track</button>. Then run the commands below inside the client's Project, in this order.</p>
+
+  <ol class="path">
+    <li><div class="path-n">1</div><div class="path-body"><p class="path-when">Once, when the order form is signed</p><h3>Set the client up</h3>
+      <p><code>/start-motion:new-client</code> finds the order form and PSA, works out that the client is on managed services from its TaskRay project, checks the Drive folder, Jira or Notion link and this month's hours allocation in TaskRay, and gives you the lines to paste into the Project's instructions. Every command after reads the track from there.</p></div></li>
+    <li><div class="path-n">2</div><div class="path-body"><p class="path-when">When sales shared a packet</p><h3>Handoff</h3>
+      <p><code>/start-motion:handoff</code> checks the packet against the IKT checklist and builds the handoff document. Sales shares it 2 business days before the handoff call.</p></div></li>
+    <li><div class="path-n">3</div><div class="path-body"><p class="path-when">Before the kickoff call</p><h3>Kickoff deck</h3>
+      <p><code>/start-motion:kickoff</code> opens the slide picker already on the client's engagement model (Traditional MS or Project).</p></div></li>
+    <li><div class="path-n">4</div><div class="path-body"><p class="path-when">After kickoff</p><h3>Service charter</h3>
+      <p><code>/start-motion:charter</code> fills the charter from the signed documents, shows you every value on one card, then publishes the charter page for you to change anything and makes the PDF when you say it's ready.</p></div></li>
+    <li><div class="path-n">5</div><div class="path-body"><p class="path-when">Every week</p><h3>Status report</h3>
+      <p><code>/start-motion:status-report</code> gathers the week's hours from TaskRay and the work from Jira or Notion, asks you for anything it cannot find, then publishes the report page for you to change anything and makes the PDF when you say it's ready.</p></div></li>
+    <li><div class="path-n">6</div><div class="path-body"><p class="path-when">Any time</p><h3>Decisions and refinement</h3>
+      <p><code>/start-motion:decision</code> builds a client decision slide. <code>/start-motion:refinement</code> prepares a refinement session from the stories in Jira, by sprint, by epic or one at a time.</p></div></li>
+  </ol>
+  <p class="note">Everything a command drafts is a draft until a named person checks it. Every command shows you its work on a card before it builds anything.</p>
+</section>
+
+<section class="slide" id="ms-roles" data-track="ms" data-label="Roles &amp; tools" data-n="◎">
+  <p class="eyebrow">Roles &amp; tools</p>
+  <h2>Who does what</h2>
+  <p class="lead">The method names seven responsibility lanes on every stage. One person can hold several lanes, and on a small account one consultant often holds most of them.</p>
+  <div class="tbl-wrap"><table class="glance">
+    <thead><tr><th>Lane</th><th>00 Qualify &amp; Contract</th><th>01 Onboard and Align</th><th>02 Deliver &amp; Optimize</th><th>03 Renew, Expand or Transition</th><th>04 Account Health</th></tr></thead>
+    <tbody>
+      <tr><td><b>Functional delivery</b><br><small>SC</small></td><td>Shapes the service boundary with sales</td><td>Runs kickoff, builds the charter</td><td>Intake, priorities, stories, demos, the weekly status report</td><td>Brings the evidence of value</td><td>Records sentiment and risks</td></tr>
+      <tr><td><b>Platform administration</b><br><small>Admin</small></td><td></td><td>Access, environments, the intake setup</td><td>Configuration, user support, releases</td><td>Hands over access and records</td><td>Raises platform risks</td></tr>
+      <tr><td><b>Quality and validation</b><br><small>QA</small></td><td></td><td>Agrees acceptance with the client</td><td>Tests every item before release</td><td></td><td>Flags repeat defects</td></tr>
+      <tr><td><b>Solution leadership</b><br><small>SA</small></td><td>Checks the boundary is buildable</td><td>Reviews the org and the architecture</td><td>Designs larger items, owns the build quality</td><td>Recommends the next model</td><td>Spots optimization opportunities</td></tr>
+      <tr><td><b>Delivery coordination</b><br><small>PM</small></td><td></td><td>Sets the cadence and the reporting</td><td>Hours, planning, overage control</td><td>Closes or transfers obligations</td><td>Owns corrective actions</td></tr>
+      <tr><td><b>Engagement leadership</b><br><small>EM</small></td><td>Owns the commercial questions with sales</td><td>Accepts readiness</td><td>Approves exceptions and escalations</td><td>Owns the relationship decision with sales</td><td>Owns escalation of red risk</td></tr>
+      <tr><td><b>Technical delivery</b><br><small>Developer</small></td><td></td><td></td><td>Code, integrations and specialist work as needed</td><td>Technical handover</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Tools are the same as Core Delivery: tl;dv for calls, Jira (or Notion, for clients still on it) for the work, a Claude Project and a Slack channel per client, and TaskRay for time and hours.</p>
+</section>
+
+<section class="slide stage" id="ms-qualify" data-track="ms" data-label="Qualify &amp; Contract" data-n="00">
+  <p class="eyebrow"><span class="num">00</span>Stage 00<span class="grp">· Commercial, led by Sales</span></p>
+  <h2>Qualify &amp; Contract</h2>
+  <p class="lead"><strong>Goal:</strong> match the service to the client's real need and how they work, before anything is signed. Net-new qualification stays with Sales; delivery helps shape the boundary for existing clients and hands the deal over cleanly.</p>
+  <dl class="facts">
+    <div><dt>Drives</dt><dd>Sales<small>With the EM for the commercial questions</small></dd></div>
+    <div><dt>Supports</dt><dd>SC, SA<small>Shape the boundary and check it is buildable</small></dd></div>
+    <div><dt>Output</dt><dd>Signed agreement and handoff<small>The order form or SOW, the IKT packet, the handoff call</small></dd></div>
+    <div><dt>Done when</dt><dd>A recurring need and a path to approval<small>The boundary, who decides, the client's responsibilities and the commercial approval are written down. Nothing implies a price, tier, service level or capacity commitment</small></dd></div>
+  </dl>
+  <div class="subtabs big" role="tablist" aria-label="Qualify and Contract">
+    <button type="button" role="tab" data-subtab="mq-think" aria-selected="true"><span class="n">1</span><span class="tt"><b>What to think about</b><small>The boundary, demand, who decides</small></span></button>
+    <button type="button" role="tab" data-subtab="mq-good" aria-selected="false"><span class="n">2</span><span class="tt"><b>What good looks like</b><small>A handoff the team can start from</small></span></button>
+    <button type="button" role="tab" data-subtab="mq-build" aria-selected="false"><span class="n">3</span><span class="tt"><b>How to create it</b><small>The IKT checklist and the handoff</small></span></button>
+  </div>
+  <div class="subpanel" data-panel="mq-think">
+    <ul class="clean">
+      <li><b>The engagement model.</b> Traditional MS (ongoing, backlog-driven) or Project (build-first, POC, AVP). It decides the kickoff deck and how work is planned.</li>
+      <li><b>The boundary.</b> What the hours cover, what they do not, and where work outside the boundary is sent (a change order, a separate project).</li>
+      <li><b>Demand and capacity.</b> How much work the client is likely to send and whether the monthly hours fit it. Write the assumptions down so onboarding can check them.</li>
+      <li><b>Who decides.</b> The client's decision maker, and who on our side approves exceptions and overages.</li>
+    </ul>
+  </div>
+  <div class="subpanel" data-panel="mq-good" hidden>
+    <ul class="clean">
+      <li>The signed order form or SOW and the PSA or MSA are in the client's Drive folder.</li>
+      <li>The IKT packet is complete or every gap has an owner and a date: the final agreement and contracts, the proposal, call recordings with transcripts, the client's request and priorities, the commercial terms, and the contacts.</li>
+      <li>The packet reached delivery 2 business days before the handoff call, and the call was recorded.</li>
+    </ul>
+  </div>
+  <div class="subpanel" data-panel="mq-build" hidden>
+    <div class="wic"><b>Work directly in Claude.</b> In the client's Project, run <code>/start-motion:new-client</code> once, then <code>/start-motion:handoff</code> when sales shares a packet. Handoff checks the packet against the IKT checklist.</div>
+    <div class="prompt"><code id="msHandoffAsk">Use the /start-motion:handoff skill in managed services mode for [Client]. Check the packet in the client's Drive folder against the IKT checklist and build the handoff document.</code><button type="button" class="btn" data-ms-copy="msHandoffAsk">Copy</button></div>
+  </div>
+  <div class="ms-soon"><b>Coming soon</b><ul><li><b>Managed Services Agreement</b><span>Sales · in progress</span></li></ul></div>
+</section>
+
+<section class="slide stage" id="ms-onboard" data-track="ms" data-label="Onboard and Align" data-n="01">
+  <p class="eyebrow"><span class="num">01</span>Stage 01<span class="grp">· Once per client</span></p>
+  <h2>Onboard and Align</h2>
+  <p class="lead"><strong>Goal:</strong> make the service ready to run before recurring work begins: the client and the team agree how work comes in, who decides, how we report and what the contract says.</p>
+  <dl class="facts">
+    <div><dt>Drives</dt><dd>SC + PM<small>Run kickoff, build the charter, set the cadence</small></dd></div>
+    <div><dt>Supports</dt><dd>SA, Admin, EM<small>Org review, access, readiness accepted</small></dd></div>
+    <div><dt>Output</dt><dd>Kickoff deck and service charter<small>Plus the intake route and the reporting rhythm</small></dd></div>
+    <div><dt>Done when</dt><dd>Ready to operate<small>Scope is understood, access is in place, decision and escalation contacts are known, intake works, and every readiness risk has an owner</small></dd></div>
+  </dl>
+  <div class="subtabs big" role="tablist" aria-label="Onboard and Align">
+    <button type="button" role="tab" data-subtab="mo-think" aria-selected="true"><span class="n">1</span><span class="tt"><b>What to think about</b><small>Kickoff, the charter, intake</small></span></button>
+    <button type="button" role="tab" data-subtab="mo-good" aria-selected="false"><span class="n">2</span><span class="tt"><b>What good looks like</b><small>The charter and the bar</small></span></button>
+    <button type="button" role="tab" data-subtab="mo-build" aria-selected="false"><span class="n">3</span><span class="tt"><b>How to create it</b><small>/kickoff, then /charter</small></span></button>
+  </div>
+  <div class="subpanel" data-panel="mo-think">
+    <ul class="clean">
+      <li><b>Kickoff is about how we will work, not a requirements session.</b> Who decides, how requests come in, how often we plan together, what the client sees each week.</li>
+      <li><b>The charter is the client's plain-language guide</b> to how managed services works, how to get the most from their hours, and what their contract says. The signed documents stay the binding ones.</li>
+      <li><b>Intake has to work before the first request.</b> One place for every request, with priority and status the client can see.</li>
+      <li><b>Readiness risks get an owner.</b> Missing access, an unclear decision maker or a holiday in the first month are written down with who owns each.</li>
+    </ul>
+  </div>
+  <div class="subpanel" data-panel="mo-good" hidden>
+    <p>An example charter for a made-up client, Brightwater Health Plan: <a href="__BW_CHARTER__" target="_blank" rel="noopener">open the Brightwater charter ↗</a>.</p>
+    <ul class="clean">
+      <li>Every value comes from the signed order form or SOW, the PSA, or the handoff doc, with its source named.</li>
+      <li>Nothing is guessed. A field no source answers is left blank and listed to confirm.</li>
+      <li>Where sources disagree, the signed document wins.</li>
+      <li>The fee matches the hours times the rate, and the renewal notice date falls before the end date.</li>
+      <li>A named person checked it before it was built, and the page and the PDF in Drive are the same version.</li>
+      <li>The client acknowledged it in writing or on a recorded call.</li>
+    </ul>
+  </div>
+  <div class="subpanel" data-panel="mo-build" hidden>
+    <ol class="path">
+      <li><div class="path-n">1</div><div class="path-body"><p class="path-when">Before kickoff</p><h3>Build the kickoff deck</h3><p>Run <code>/start-motion:kickoff</code>. The picker opens on the client's engagement model.</p></div></li>
+      <li><div class="path-n">2</div><div class="path-body"><p class="path-when">After kickoff</p><h3>Build the charter</h3>
+        <p>Run <code>/start-motion:charter</code>. Claude reads the signed documents and shows you every charter field on one card, with where each value came from, the blanks, any conflicts and the builder's own checks. Fix anything, then press Build the charter. Claude publishes the charter page: change anything there, using the Check before sending list. Then tell Claude "make the PDF": it goes to the client's Drive folder and into the chat. Updating a charter is the same command; it asks first whether it's the same term or a new term, and publishes the next version.</p>
+        <div class="prompt"><code id="msCharterAsk">Use the /start-motion:charter skill to build the service charter for [Client] from the signed documents in the client's Drive folder. Show me every field and its source before you build.</code><button type="button" class="btn" data-ms-copy="msCharterAsk">Copy</button></div>
+        <div class="path-actions"><button type="button" class="btn" data-ms-copy="chSkillText">Copy the instructions</button></div>
+        <details class="peek"><summary>See the instructions</summary><pre class="code skill" id="chSkillText"><code></code></pre></details>
+        <p class="note">Working without the plugin? Open James's <a href="https://claude.ai/artifact/8hNR7tckLZj4SaRKLGRrkF" target="_blank" rel="noopener">Service Charter Builder ↗</a> and fill it by hand.</p></div></li>
+      <li><div class="path-n">3</div><div class="path-body"><p class="path-when">Within the first week</p><h3>Get it acknowledged</h3><p>Send the charter with the kickoff follow-up. The client confirms in writing, or you walk through it on a recorded call.</p></div></li>
+    </ol>
+  </div>
+  <div class="ms-soon"><b>Coming soon</b><ul><li><b>Intake and Work Board (Jira)</b><span>Delivery team · Q1 2027</span></li></ul></div>
+</section>
+
+<section class="slide stage" id="ms-deliver" data-track="ms" data-label="Deliver &amp; Optimize" data-n="02">
+  <p class="eyebrow"><span class="num">02</span>Stage 02<span class="grp">· Every week, for as long as the service runs</span></p>
+  <h2>Deliver &amp; Optimize</h2>
+  <p class="lead"><strong>Goal:</strong> plan, prioritize, build, test, release and improve in one loop the client can see, and keep the hours under control.</p>
+  <div class="dloop" aria-label="The delivery loop">
+    <div class="dl-end">
+      <span class="dl-k">Once, from 01</span>
+      <b>The charter and the intake</b>
+      <small>The hours, the boundary, who decides, and one place for every request</small>
+    </div>
+    <div class="dl-core"><div class="dl-steps">
+      <div class="dl-step"><span class="dl-n">1</span><span class="dl-k">Plan</span><b>Plan the service</b><p>Agree the top priorities for the month or cycle and plan the hours against them.</p></div>
+      <span class="dl-arrow" aria-hidden="true">→</span>
+      <div class="dl-step"><span class="dl-n">2</span><span class="dl-k">Sort</span><b>Classify and prioritize</b><p>Every request gets a type (incident, request, maintenance, enhancement, advisory or project candidate) and a place in the order.</p></div>
+      <span class="dl-arrow" aria-hidden="true">→</span>
+      <div class="dl-step"><span class="dl-n">3</span><span class="dl-k">Build</span><b>Execute, validate, release</b><p>Build, test against the agreed acceptance criteria, release and document.</p></div>
+
+    </div><div class="dl-back"><span aria-hidden="true">↺</span>Repeats every week</div></div>
+    <div class="dl-end dl-gate">
+      <span class="dl-k">Every week ends with</span>
+      <b>Hours checked, and the weekly status report</b>
+      <small>Overages raised before they happen, and what the work did for the client</small>
+    </div>
+  </div>
+  <dl class="facts">
+    <div><dt>Drives</dt><dd>SC<small>Intake, priorities, the weekly report</small></dd></div>
+    <div><dt>Supports</dt><dd>Admin, QA, SA, PM, Developer<small>Build, test, release, hours</small></dd></div>
+    <div><dt>Output</dt><dd>Accepted work and a weekly report<small>The board, decisions and risks kept current</small></dd></div>
+    <div><dt>Done when</dt><dd>Each item meets its acceptance criteria<small>And before work outside the plan starts, its effort, impact, risk, capacity and approval are assessed</small></dd></div>
+  </dl>
+  <div class="subtabs big" role="tablist" aria-label="Deliver and Optimize">
+    <button type="button" role="tab" data-subtab="md-think" aria-selected="true"><span class="n">1</span><span class="tt"><b>What to think about</b><small>Hours, demand types, overages</small></span></button>
+    <button type="button" role="tab" data-subtab="md-good" aria-selected="false"><span class="n">2</span><span class="tt"><b>What good looks like</b><small>The weekly status report</small></span></button>
+    <button type="button" role="tab" data-subtab="md-build" aria-selected="false"><span class="n">3</span><span class="tt"><b>How to create it</b><small>/status-report every week</small></span></button>
+  </div>
+  <div class="subpanel" data-panel="md-think">
+    <ul class="clean">
+      <li><b>Hours first, every week.</b> Hours used against how much of the month has passed. Running ahead means raising an overage now, not at month end.</li>
+      <li><b>Two types on every item.</b> What kind of demand it is (incident, request, maintenance, enhancement, advisory or project candidate) and what kind of work item it is (bug, user story, task, epic). Project candidates go to separately managed work.</li>
+      <li><b>Work outside the plan.</b> Before it starts, check its effort, impact, risk and the hours left, and get the approval it needs.</li>
+      <li><b>Risks are not only work items.</b> Time off, holidays and missing access count.</li>
+      <li><b>Daily work uses the Core commands.</b> <code>/start-motion:decision</code> for a client decision, <code>/start-motion:refinement</code> for stories in Jira, by sprint, by epic or one at a time.</li>
+    </ul>
+  </div>
+  <div class="subpanel" data-panel="md-good" hidden>
+    <p>An example weekly report for Brightwater Health Plan: <a href="__BW_STATUS__" target="_blank" rel="noopener">open the Brightwater status report ↗</a>.</p>
+    <ul class="clean">
+      <li>Hours used come from TaskRay time and are shown against the allotment and how much of the month has passed.</li>
+      <li>Every item is in the client's words, with its ticket key.</li>
+      <li>Every upcoming item has the date the client needs it; every open action has an owner and a due date.</li>
+      <li>Nothing internal is on it. No red, yellow or green ratings for the client.</li>
+      <li>A named person checked it, and it went out on the day the charter names.</li>
+    </ul>
+  </div>
+  <div class="subpanel" data-panel="md-build" hidden>
+    <ol class="path">
+      <li><div class="path-n">1</div><div class="path-body"><p class="path-when">Every week, on the status report day</p><h3>Build this week's report</h3>
+        <p>Run <code>/start-motion:status-report</code> and pick the dates the report covers (the past week by default). Claude gathers hours used from TaskRay time, the month's allotment (the TaskRay allocation, else the charter, else the order form), the week's work from the client's Jira board or Notion, risks from blocked or flagged tickets, next week's sessions from your calendar and open items from the last report. One card shows it all; where Claude could not find something, the card asks you in one box for that section. Press Build this week's report: Claude publishes the report page for you to change anything. Then tell Claude "make the PDF": it goes to the client's Drive folder and into the chat.</p>
+        <div class="prompt"><code id="msStatusAsk">Use the /start-motion:status-report skill to build this week's status report for [Client]. Ask me for anything you cannot find.</code><button type="button" class="btn" data-ms-copy="msStatusAsk">Copy</button></div>
+        <div class="path-actions"><button type="button" class="btn" data-ms-copy="srSkillText">Copy the instructions</button></div>
+        <details class="peek"><summary>See the instructions</summary><pre class="code skill" id="srSkillText"><code></code></pre></details>
+        <p class="note">Working without the plugin? Open James's <a href="https://claude.ai/artifact/7VLzsSesVNSN2bMvD8giQ4" target="_blank" rel="noopener">Weekly Status Report Builder ↗</a> and fill it by hand.</p></div></li>
+      <li><div class="path-n">2</div><div class="path-body"><p class="path-when">Before you send it</p><h3>Check it and send it</h3><p>Read it as the client will. Decide on any overage or escalation Claude suggested. Send it on the day the charter names.</p></div></li>
+    </ol>
+  </div>
+  <div class="ms-soon"><b>Coming soon</b><ul>
+    <li><b>Intake on the Jira Work Board</b><span>Delivery team · Q1 2027</span></li>
+    <li><b>Discovery readout and story template</b><span>Erick, Brandi · Q1 2027</span></li>
+    <li><b>Testing, UAT and acceptance templates</b><span>Erick, Brandi · Q1 2027</span></li>
+    <li><b>Development and deployment guide</b><span>Erick · Q1 2027</span></li>
+    <li><b>Technical documentation and components glossary</b><span>Erick · Q1 2027</span></li>
+    <li><b>Jira migration for legacy clients</b><span>Delivery team · Q2 to Q3 2027</span></li>
+  </ul></div>
+</section>
+
+<section class="slide stage" id="ms-renew" data-track="ms" data-label="Renew, Expand or Transition" data-n="03">
+  <p class="eyebrow"><span class="num">03</span>Stage 03<span class="grp">· Shared with Sales</span></p>
+  <h2>Renew, Expand or Transition</h2>
+  <p class="lead"><strong>Goal:</strong> make the next relationship decision on purpose, well before the term ends. A recommendation is not a renewal.</p>
+  <dl class="facts">
+    <div><dt>Drives</dt><dd>EM with Sales<small>Owns the relationship decision</small></dd></div>
+    <div><dt>Supports</dt><dd>SC, SA, PM<small>Evidence of value, the next model, open obligations</small></dd></div>
+    <div><dt>Output</dt><dd>A decision, and the agreement or handover<small>An updated agreement, a new engagement brief, or an accepted transition plan</small></dd></div>
+    <div><dt>Done when</dt><dd>Authorized owners accept it<small>The decision, terms, capacity, responsibilities and any handover obligations</small></dd></div>
+  </dl>
+  <ul class="clean">
+    <li><b>Routing to Sales.</b> Accounts with an account manager go to that account manager. For any other account, ask in #collab_delivery_sales_finance_bizsys and a seller is assigned.</li>
+    <li><b>Close or transfer everything.</b> The backlog, risks, access, records and obligations.</li>
+  </ul>
+  <div class="ms-soon"><b>Coming soon</b><ul>
+    <li><b>Renewal and transition pack</b><span>Branden Sorbo, Katelin, James · January 2027</span></li>
+    <li><b>Renew, expand and transition training</b><span>Branden, Mia · Q1 2027</span></li>
+  </ul></div>
+</section>
+
+<section class="slide stage" id="ms-health" data-track="ms" data-label="Account Health" data-n="04">
+  <p class="eyebrow"><span class="num">04</span>Stage 04<span class="grp">· Always on, alongside every stage</span></p>
+  <h2>Account Health</h2>
+  <p class="lead"><strong>Goal:</strong> keep the client's sentiment, scope, demand, decisions, risks, capacity and value visible, with an owner on everything that matters.</p>
+  <dl class="facts">
+    <div><dt>Drives</dt><dd>SC + EM<small>Sentiment, escalations</small></dd></div>
+    <div><dt>How often</dt><dd>At least monthly<small>And whenever sentiment changes. Red risk is escalated at once</small></dd></div>
+    <div><dt>Output</dt><dd>A current account-health view<small>Decision, change, risk and exception records with owners; a next-quarter roadmap</small></dd></div>
+    <div><dt>Done when</dt><dd>Everything material has a current record<small>Each commitment, decision, risk and exception has an owner, a status and a next checkpoint</small></dd></div>
+  </dl>
+  <div class="ms-soon"><b>Coming soon</b><ul>
+    <li><b>Customer Pulse channel</b><span>James, Erick · January 2027</span></li>
+    <li><b>Service review and value summary</b><span>Branden Sorbo, Katelin, James · January 2027</span></li>
+    <li><b>Account health and org assessment</b><span>Delivery · Q1 2027</span></li>
+    <li><b>QBR templates</b><span>Sales · Q1 2027</span></li>
+    <li><b>Runbooks and escalation playbook</b><span>Delivery · Q1 2027</span></li>
+    <li><b>CSAT for managed services</b><span>Brandi O'Brien · Q1 2027</span></li>
+  </ul></div>
+</section>
+<!-- /MANAGED SERVICES TRACK stages -->

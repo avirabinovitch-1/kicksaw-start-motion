@@ -10,8 +10,8 @@
     {
       "name": "start-motion",
       "source": "./plugins/start-motion",
-      "description": "Kicksaw Project Start Motion: the seven delivery stages as skills, run as /start-motion:handoff, kickoff, discovery-plan, discovery-call, readout, design, user-stories and refinement, plus /start-motion:update-stories to fold any later call, email or Slack message into the stories, /start-motion:decision for a client decision slide at any stage and /start-motion:new-client to set a client up. Three review agents check requirements, stories and the design before they reach the SC or SA.",
-      "version": "0.1.11",
+      "description": "Kicksaw Project Start Motion: the seven delivery stages as skills, run as /start-motion:handoff, kickoff, discovery-plan, discovery-call, readout, design, user-stories and refinement, plus /start-motion:update-stories to fold any later call, email or Slack message into the stories, /start-motion:charter and /start-motion:status-report for managed services clients, /start-motion:decision for a client decision slide at any stage and /start-motion:new-client to set a client up. Three review agents check requirements, stories and the design before they reach the SC or SA.",
+      "version": "0.2.0",
       "category": "delivery"
     }
   ]

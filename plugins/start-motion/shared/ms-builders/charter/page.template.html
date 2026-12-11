@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="A fill-in builder for a Kicksaw managed services charter. A form on the left fills a live, branded charter preview on the right, and a button downloads it as a paginated PDF. Fields can arrive pre-filled from source documents, each labelled with where it came from, and can be overridden.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<!-- Built by /start-motion:charter from James Forde's Service Charter Builder. Builder version: __BUILDER_VERSION__ -->
+<style>
+:root{color-scheme:light dark;
+--navy:#03355E;--blue:#0071B9;--cyan:#44C8F5;--orange:#DD6443;--charcoal:#414042;--muted:#676668;
+--bg:light-dark(#EFEFEF,#0f1c28);--panel:light-dark(#FFFFFF,#13283b);--ui:light-dark(#343335,#F1F3F5);--uimuted:light-dark(#676668,#A9B6C2);--line:light-dark(#dde3e9,#2a4258);--field:light-dark(#fff,#0f2132);
+--paper:#FFFFFF;--ink:#343335;--ink2:#414042;--head:#03355E;--rule:#dde3e9;--tint:#EEF6FB;--fill:#FCEDE8;--fillink:#9a3d23}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ui);font:16px/1.55 "Source Sans 3",-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select,textarea{font:inherit;color:inherit}
+</style>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px max(2vw,16px)}
+.bar .mk{display:flex;align-items:center}.bar .mk svg{display:block;height:26px;width:auto}
+.bar h1{font:600 16px/1.2 Inter,sans-serif;margin:0;color:rgba(255,255,255,.88)}
+.prog{flex:1 1 220px;display:flex;align-items:center;gap:10px;font:500 13.5px Inter,sans-serif;color:rgba(255,255,255,.85)}
+.prog .track{flex:1;height:6px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden;max-width:220px}
+.prog .track span{display:block;height:100%;background:var(--cyan);width:0;transition:width .3s}
+.bar .acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.btn.pri{background:var(--orange);border-color:var(--orange)}
+.btn:disabled{opacity:.6;cursor:progress}
+.btn:focus-visible,.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.sv{font:500 12.5px Inter,sans-serif;color:rgba(255,255,255,.75);margin-left:12px;white-space:nowrap}
+.msg{flex-basis:100%;font:500 13.5px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:4px}
+.msg:empty{display:none}
+.wrap{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:24px;padding:20px max(2vw,16px) 60px;max-width:1500px;margin:0 auto;align-items:start}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}}
+</style>
+<header class="bar">
+  <div class="mk" id="mk"></div>
+  <h1>Kicksaw Managed Services - Service Charter builder</h1>
+  <div class="prog"><div class="track"><span id="pbar"></span></div><span id="ptxt">Checking fields…</span><span id="sv" class="sv"></span></div>
+  <div class="acts"><button class="btn" id="b-nb" type="button" hidden>Next blank</button><button class="btn" id="b-reset" type="button">Reset</button><button class="btn pri" id="b-pdf" type="button">Download PDF</button></div>
+  <div class="msg" id="msg" role="status"></div>
+</header>
+
+<style>
+.dlg{display:none;margin:16px max(2vw,16px) 0;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:4px;max-width:900px}
+.dlg.on{display:block}
+.dlg p{margin:0 0 12px}
+.dlg .row{display:flex;gap:8px;flex-wrap:wrap}
+.dlg .btn{color:var(--navy);border-color:var(--navy)}.dlg .btn.pri{color:#fff}
+:root[data-theme=dark] .dlg .btn:not(.pri){color:#fff;border-color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dlg .btn:not(.pri){color:#fff;border-color:#fff}}
+</style>
+<div class="dlg" id="dlg" role="alertdialog" aria-labelledby="dlg-t">
+  <p id="dlg-t"></p>
+  <div class="row"><button class="btn pri" id="d-go" type="button">Download anyway</button><button class="btn" id="d-no" type="button">Keep editing</button></div>
+</div>
+
+<div class="wrap">
+<style>
+.form{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 0 10px;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+@media(max-width:980px){.form{position:static;max-height:none}}
+.form .src{margin:12px 18px 4px;font-size:14px;color:var(--uimuted)}
+.grp{border-top:1px solid var(--line);margin-top:10px}
+.grp>button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 18px 6px;cursor:pointer;font:600 15px Inter,sans-serif;color:var(--ui)}
+.grp>button:focus-visible{outline:3px solid var(--cyan);outline-offset:-3px}
+.grp>button small{font:500 12.5px Inter,sans-serif;color:var(--uimuted)}
+.grp>button small.todo{color:var(--orange)}
+.grp .fs{padding:0 18px}
+.grp.shut .fs{display:none}
+.f{margin:10px 0 0}
+.f label{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font:600 13.5px Inter,sans-serif;margin-bottom:4px}
+.tag{font:500 11.5px Inter,sans-serif;padding:1px 7px;border-radius:10px;white-space:nowrap;background:light-dark(#E6F3FB,#173b57);color:light-dark(#03558f,#9ad8f7)}
+.tag.ed{background:light-dark(#FCEDE8,#3a2a26);color:light-dark(#9a3d23,#F3B6A4)}
+.f input,.f select,.f textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:5px;background:var(--field);font-size:16px}
+.f textarea{min-height:76px;resize:vertical}
+.f.blank input,.f.blank select,.f.blank textarea{border-color:light-dark(#efc2b4,#6b3a2c)}
+.f .hint{font-size:13px;color:var(--uimuted);margin-top:3px}
+.chk{margin:8px 18px 4px;padding:10px 12px 4px;border-left:3px solid var(--orange);background:light-dark(#FCEDE8,#3a2a26);border-radius:3px;font-size:14px}
+.chk b{font:600 13.5px Inter,sans-serif}.chk ul{margin:6px 0 6px;padding-left:18px}.chk li{margin:4px 0;list-style:none;margin-left:-18px}.chk li label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.chk li input{margin-top:4px;flex:none}.chk li.done span{text-decoration:line-through;opacity:.6}.chk.alldone{border-left-color:var(--cyan)}
+.ad{display:flex;align-items:stretch}.ad input{border-radius:0;flex:1}
+.ad span{display:flex;align-items:center;padding:0 10px;border:1px solid var(--line);background:light-dark(#F4F6F8,#1a3046);font:500 13px Inter,sans-serif;color:var(--uimuted);white-space:nowrap}
+.ad span:first-child{border-right:0;border-radius:5px 0 0 5px}.ad span:last-child{border-left:0;border-radius:0 5px 5px 0}
+.ad input:first-child{border-radius:5px 0 0 5px}
+.bh{display:grid;grid-template-columns:1fr 1fr .8fr;gap:6px}
+.f .err{font-size:13px;margin-top:4px;color:light-dark(#b42318,#ff9b8f);font-weight:600}
+.f .err.soft{color:light-dark(#8a5a00,#f5c56b)}
+.f.bad input,.f.bad select,.f.bad textarea{border-color:light-dark(#d92d20,#ff9b8f)!important;border-width:2px}
+.f.warn input,.f.warn select,.f.warn textarea{border-color:light-dark(#dba13a,#f5c56b)!important}
+input[type=date]{min-height:44px}
+.f .from{font-size:13px;color:var(--uimuted);margin-top:3px}
+.f .from button{all:unset;color:var(--blue);cursor:pointer;text-decoration:underline}
+.f.flash input,.f.flash select,.f.flash textarea{box-shadow:0 0 0 3px var(--cyan)}
+</style>
+<aside class="form" id="form" aria-label="Charter fields">
+  <p class="src" id="srcnote">Fill in the fields and the charter updates as you type. Anything still highlighted in the charter is blank.</p>
+</aside>
+
+<style>
+.paper{color-scheme:light;background:var(--paper);color:var(--ink);font-size:16.5px;line-height:1.6;box-shadow:0 1px 2px rgba(3,53,94,.06),0 18px 40px -24px rgba(3,53,94,.35);max-width:880px;margin:0 auto}
+.cover{background:var(--navy);color:#fff;padding:clamp(28px,5vw,52px) clamp(22px,5vw,56px) clamp(28px,4vw,40px);position:relative;overflow:hidden}
+.cover svg.blades{position:absolute;right:-12%;top:-9%;height:118%;width:auto;aspect-ratio:47.5/45.2;pointer-events:none}
+.cover .mark{position:relative;line-height:0}.cover .mark svg{height:34px;width:auto}
+.cover h1{font:700 clamp(30px,4.6vw,48px)/1.05 Inter,sans-serif;letter-spacing:-.02em;margin:52px 0 10px;text-wrap:balance;position:relative}
+.cover .rule{width:64px;height:4px;background:var(--orange);margin:18px 0}
+.cover p.sub{font-size:19px;color:rgba(255,255,255,.82);max-width:560px;margin:0;position:relative}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:30px;font-size:14px;color:rgba(255,255,255,.72);position:relative}
+.meta b{color:#fff;font-weight:600}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.glance div{padding:20px clamp(14px,2.4vw,26px);border-right:1px solid var(--rule)}
+.glance div:last-child{border-right:0}
+.glance small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.glance strong{font:600 19px/1.25 Inter,sans-serif;color:var(--head)}
+.paper .body{padding:clamp(24px,5vw,52px) clamp(22px,5vw,56px)}
+.intro{font-size:18px;color:var(--ink2);margin:0 0 8px}
+.paper section{margin-top:44px}
+.paper h2{font:700 clamp(23px,3vw,29px)/1.15 Inter,sans-serif;color:var(--head);letter-spacing:-.015em;margin:0}
+.paper h2::after{content:"";display:block;width:44px;height:3px;background:var(--orange);margin:14px 0 18px}
+.paper h3{font:600 17px/1.3 Inter,sans-serif;color:var(--head);margin:26px 0 8px}
+.paper p{margin:0 0 12px}
+.paper ul{margin:0 0 12px;padding-left:20px}.paper li{margin:4px 0}.paper li::marker{color:var(--blue)}
+.fill{background:var(--fill);color:var(--fillink);padding:0 5px;border-radius:3px;font-weight:600;cursor:pointer}
+.val{background-image:linear-gradient(transparent 62%,rgba(68,200,245,.28) 62%);cursor:pointer}
+.meta .fill{color:var(--fillink)}.meta .val{color:#fff}
+.paper table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:15px}
+.paper th{font:600 13px/1.3 Inter,sans-serif;text-align:left;color:#fff;background:var(--navy);padding:10px 12px}
+.paper td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.paper tr:nth-child(even) td{background:var(--tint)}
+.paper td:first-child{font-weight:600;color:var(--head)}
+.card{border:1px solid var(--rule);border-top:3px solid var(--blue);padding:16px 18px 6px}
+.card h3{margin-top:0!important}
+ol.status{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ol.status li{background:var(--tint);padding:14px;margin:0;font-size:15px}
+ol.status li b{display:block;font:600 15px Inter,sans-serif;color:var(--head);margin-bottom:4px}
+.note{border-left:3px solid var(--cyan);background:var(--tint);padding:12px 16px;margin:16px 0}
+.check{list-style:none;padding:0!important;columns:2;column-gap:28px}
+.check li{padding-left:28px;position:relative;break-inside:avoid;margin:0 0 10px}
+.check li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border:2px solid var(--blue);border-radius:3px}
+.ack{border:1px solid var(--rule);border-left:4px solid var(--orange);padding:18px 22px;background:var(--tint)}
+.ack p{margin:0 0 8px}.ack p.small{font-size:14.5px;color:var(--muted);margin:0}
+.paper footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:16px clamp(22px,5vw,56px);border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.pnote{max-width:880px;margin:0 auto 10px;font-size:14px;color:var(--uimuted)}
+@media(max-width:1180px){ol.status{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.glance{grid-template-columns:1fr 1fr}.glance div:nth-child(2){border-right:0}.glance div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.check{columns:1}}
+@media(max-width:600px){.paper table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--muted);white-space:normal}.stack td:empty{display:none}ol.status{grid-template-columns:1fr}.cover svg.blades{opacity:.35}}
+</style>
+<div>
+  <p class="pnote">Live preview. The PDF uses the same content, laid out on letter pages. Click a highlighted blank to jump to its field.</p>
+  <main class="paper" id="paper"></main>
+</div>
+</div>
+
+<script type="application/json" id="prefill">__PREFILL__</script>
+<script type="application/json" id="fonts">__FONTS__</script>
+<script>
+__CORE__
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+  const $=s=>document.querySelector(s);
+  let pre={values:{},sources:{}};try{pre=Object.assign(pre,JSON.parse($('#prefill').textContent))}catch(e){}
+  const KEY='ks-charter-builder-v2:'+(pre.values.client||'blank')+':'+(pre.values.version||'')+':'+location.pathname;
+  let store=null;try{store=window.localStorage;store.getItem('x')}catch(e){store=null}
+  const today=toIso(new Date());const TIMES=['7am','7:30am','8am','8:30am','9am','9:30am','10am','11am','12pm','1pm','2pm','3pm','4pm','4:30pm','5pm','5:30pm','6pm','7pm','8pm'];const ZONES=['ET','CT','MT','PT','AT','GMT','CET','IST','AEST'];
+  const base={};FIELDS.forEach(f=>{base[f.id]=normalize(f,pre.values[f.id]??f.def??(f.id==='date'?today:''))});
+  let v={...base};
+  try{const s=store&&JSON.parse(store.getItem(KEY)||'null');if(s){FIELDS.forEach(f=>{if(f.id in s)v[f.id]=normalize(f,s[f.id])});if(s.__checks)v.__checks=s.__checks}}catch(e){}
+  const msg=t=>{$('#msg').textContent=t;clearTimeout(msg.t);if(t)msg.t=setTimeout(()=>$('#msg').textContent='',6000)};
+  const DOC='drafts/v'+String(pre.values.version||'1').replace(/[^0-9A-Za-z]/g,'_');
+
+  /* Saved edits: kept on the page itself (db) so they last, reach other devices and the PDF Claude makes; this browser's copy is the fallback. */
+  let pdb=null,pdbReady=false,pdbT=null;
+  const svs=t=>{const e=$('#sv');if(e)e.textContent=t};
+  function dbWrite(){if(!pdb||!pdbReady)return;clearTimeout(pdbT);svs('Saving…');pdbT=setTimeout(async()=>{try{await pdb.doc(DOC).set({values:JSON.parse(JSON.stringify(v)),savedAt:new Date().toISOString()});svs('Edits saved')}catch(e){svs('Edits not saved to the page; they stay in this browser')}},700)}
+  function applySaved(s){FIELDS.forEach(f=>{if(f.id in s)v[f.id]=normalize(f,s[f.id])});if(s.__checks)v.__checks=s.__checks;FIELDS.forEach(setCtl);sync()}
+
+  $('#mk').innerHTML=logoSvg('#FFFFFF',26);
+  /* form */
+  const groups=[...new Set(FIELDS.map(f=>f.g))];
+  const form=$('#form');
+  /* Check before sending: each note names its field(s). It ticks itself once its field is changed or filled; the consultant can tick one by hand to confirm a value as it is. */
+  const NOTES=(pre.notes||[]).map(x=>typeof x==='string'?{t:x,f:[]}:{t:String(x.t||x.text||''),f:[].concat(x.f||x.field||[])});
+  let chkBox=null;
+  if(NOTES.length){chkBox=document.createElement('div');chkBox.className='chk';chkBox.innerHTML='<b id="chk-h">Check before sending</b><ul>'+NOTES.map((n,i)=>'<li data-n="'+i+'"><label><input type="checkbox" data-n="'+i+'"> <span>'+esc(n.t)+'</span></label></li>').join('')+'</ul>';form.insertBefore(chkBox,$('#srcnote').nextSibling);
+    chkBox.addEventListener('change',e=>{const c=e.target.closest('input[data-n]');if(!c)return;v.__checks=Object.assign({},v.__checks||{});v.__checks[c.dataset.n]=c.checked;save();updChecks()})}
+  function noteAuto(n){if(!n.f.length)return false;return n.f.every(id=>{const now=String(v[id]||'').trim(),was=String(base[id]||'').trim();return was?now!==was:!!now})}
+  function updChecks(){if(!chkBox)return;let done=0;NOTES.forEach((n,i)=>{const auto=noteAuto(n),man=!!(v.__checks||{})[i],on=auto||man;if(on)done++;
+      const li=chkBox.querySelector('li[data-n="'+i+'"]'),c=li.querySelector('input');c.checked=on;c.disabled=auto;li.classList.toggle('done',on);c.title=auto?'Done: the field was changed or filled':'Tick to confirm it as it is'});
+    $('#chk-h').textContent='Check before sending · '+done+' of '+NOTES.length+' done';chkBox.classList.toggle('alldone',done===NOTES.length)}
+  if(Object.keys(pre.sources||{}).length)$('#srcnote').textContent='Fields marked with a source were filled from the client\'s documents. Change anything that\'s wrong; your edits are marked as edited.';
+  groups.forEach(g=>{
+    const fs=FIELDS.filter(f=>f.g===g);
+    const d=document.createElement('div');d.className='grp';d.dataset.g=g;
+    d.innerHTML='<button type="button" aria-expanded="true"><span>'+esc(g)+'</span><small></small></button><div class="fs">'+fs.map(f=>{
+      const id='f-'+f.id,ph=' placeholder="'+esc(f.ph)+'"';
+      const ctl=f.opts?'<select id="'+id+'"><option value="">Choose…</option>'+f.opts.map(o=>'<option>'+esc(o)+'</option>').join('')+'</select>'
+        :f.area?'<textarea id="'+id+'"'+ph+(f.max?' maxlength="'+(f.max+60)+'"':'')+'></textarea>'
+        :f.t==='date'?'<input id="'+id+'" type="date" min="2020-01-01" max="2040-12-31">'
+        :f.t==='money'?'<div class="ad"><span>$</span><input id="'+id+'" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"><span>USD</span></div>'
+        :f.t==='int'?'<div class="ad"><input id="'+id+'" type="number" min="1" max="744" step="1" inputmode="numeric" placeholder="40"><span>hours / month</span></div>'
+        :f.t==='months'?'<div class="ad"><input id="'+id+'" type="number" min="1" max="60" step="1" inputmode="numeric" placeholder="12"><span>months</span></div>'
+        :f.t==='ver'?'<input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" placeholder="1.0">'
+        :f.t==='bhours'?'<input id="'+id+'" type="hidden"><div class="bh"><select id="'+id+'-a" aria-label="Start time"><option value="">Start</option>'+TIMES.slice(0,12).map(t=>'<option>'+t+'</option>').join('')+'</select><select id="'+id+'-b" aria-label="End time"><option value="">End</option>'+TIMES.slice(8).map(t=>'<option>'+t+'</option>').join('')+'</select><select id="'+id+'-z" aria-label="Time zone"><option value="">Zone</option>'+ZONES.map(t=>'<option>'+t+'</option>').join('')+'</select></div>'
+        :'<input id="'+id+'" type="text" autocomplete="off"'+ph+(f.sug?' list="l-'+f.id+'"':'')+'>'+(f.sug?'<datalist id="l-'+f.id+'">'+f.sug.map(o=>'<option value="'+esc(o)+'">').join('')+'</datalist>':'');
+      return '<div class="f" id="w-'+f.id+'"><label for="f-'+f.id+'"><span>'+esc(f.l)+'</span><span class="tag" hidden></span></label>'+ctl+
+        (f.hint?'<div class="hint">'+esc(f.hint)+'</div>':'')+'<div class="err" hidden></div><div class="from" hidden></div></div>'}).join('')+'</div>';
+    form.appendChild(d);
+    d.firstElementChild.addEventListener('click',()=>{const shut=d.classList.toggle('shut');d.firstElementChild.setAttribute('aria-expanded',String(!shut))});
+  });
+  const setCtl=f=>{const el=$('#f-'+f.id),val=v[f.id]||'';el.value=val;
+    if(f.t==='bhours'){const m=String(val).match(/^(\S+) to (\S+) (\S+)$/)||[];$('#f-'+f.id+'-a').value=m[1]||'';$('#f-'+f.id+'-b').value=m[2]||'';$('#f-'+f.id+'-z').value=m[3]||''}};
+  FIELDS.forEach(f=>{setCtl(f);
+    if(f.t==='bhours'){const parts=['a','b','z'].map(k=>$('#f-'+f.id+'-'+k));parts.forEach(p=>p.addEventListener('change',()=>{
+        v[f.id]=parts.every(x=>x.value)?parts[0].value+' to '+parts[1].value+' '+parts[2].value:(parts.some(x=>x.value)?'…':'');save();sync()}));return}
+    const el=$('#f-'+f.id);el.addEventListener('input',()=>{v[f.id]=el.value;save();sync()});
+    el.addEventListener('blur',()=>{const n=normalize(f,el.value);if(n!==el.value&&f.t!=='money'){el.value=n;v[f.id]=n;save();sync()}})});
+  form.addEventListener('click',e=>{const b=e.target.closest('[data-revert]');if(!b)return;const id=b.dataset.revert;v[id]=base[id];setCtl(FMAP[id]);save();sync()});
+
+  function save(){try{store&&store.setItem(KEY,JSON.stringify(v))}catch(e){}dbWrite()}
+  function blanks(){const used=usedFields(v);return FIELDS.filter(f=>used.has(f.id)&&!f.opt&&!String(v[f.id]||'').trim())}
+  function sync(){
+    $('#paper').innerHTML=renderHtml(v);
+    const used=usedFields(v),b=blanks(),tot=FIELDS.filter(f=>used.has(f.id)&&!f.opt).length,done=tot-b.length;
+    $('#pbar').style.width=(done/tot*100)+'%';
+    $('#ptxt').textContent=b.length?done+' of '+tot+' filled · '+b.length+' blank':'All '+tot+' fields filled';
+    const iss=issues(v),byId={};iss.forEach(i=>(byId[i.id]=byId[i.id]||[]).push(i));
+    const hard=iss.filter(i=>i.hard).length;if(hard||iss.length)$('#ptxt').textContent+=' · '+(hard?hard+(hard===1?' error':' errors'):'')+(hard&&iss.length>hard?', ':'')+(iss.length>hard?(iss.length-hard)+(iss.length-hard===1?' check':' checks'):'');
+    FIELDS.forEach(f=>{const w=$('#w-'+f.id),val=String(v[f.id]||'').trim(),src=pre.sources&&pre.sources[f.id];
+      const my=byId[f.id]||[],er=w.querySelector('.err');er.hidden=!my.length;er.textContent=my.map(i=>i.m).join(' ');
+      w.classList.toggle('bad',my.some(i=>i.hard));w.classList.toggle('warn',!!my.length&&!my.some(i=>i.hard));er.classList.toggle('soft',!my.some(i=>i.hard));
+      w.querySelectorAll('input,select,textarea').forEach(x=>x.setAttribute('aria-invalid',String(my.some(i=>i.hard))));
+      w.classList.toggle('blank',!val&&!f.opt&&used.has(f.id));
+      const tag=w.querySelector('.tag'),from=w.querySelector('.from');
+      const edited=src&&String(v[f.id]||'')!==String(base[f.id]||'');
+      tag.hidden=!src;tag.textContent=edited?'Edited':'From '+(src||'');tag.classList.toggle('ed',!!edited);
+      from.hidden=!edited;if(edited)from.innerHTML='Source said “'+esc(fmtVal(f,String(base[f.id]||''))||'blank')+'” · <button type="button" data-revert="'+f.id+'">Use source value</button>';
+    });
+    groups.forEach(g=>{const n=FIELDS.filter(f=>f.g===g&&used.has(f.id)&&!f.opt&&!String(v[f.id]||'').trim()).length;
+      const s=document.querySelector('.grp[data-g="'+g+'"] small');s.textContent=n?n+' blank':'Done';s.classList.toggle('todo',!!n)});
+  }
+  $('#paper').addEventListener('click',e=>{const t=e.target.closest('[data-f]');if(!t)return;const id=t.dataset.f,w=$('#w-'+id);if(!w)return;
+    w.closest('.grp').classList.remove('shut');w.querySelector('input:not([type=hidden]),select,textarea').focus();w.scrollIntoView({block:'center',behavior:'smooth'});w.classList.add('flash');setTimeout(()=>w.classList.remove('flash'),1200)});
+  $('#b-reset').addEventListener('click',()=>{
+    if($('#b-reset').dataset.arm){delete $('#b-reset').dataset.arm;$('#b-reset').textContent='Reset';v={...base};FIELDS.forEach(setCtl);try{store&&store.removeItem(KEY)}catch(e){}save();sync();msg(Object.keys(pre.sources||{}).length?'Back to the source values.':'Fields cleared.');return}
+    $('#b-reset').dataset.arm=1;$('#b-reset').textContent='Click again to reset';setTimeout(()=>{delete $('#b-reset').dataset.arm;$('#b-reset').textContent='Reset'},3500)});
+
+
+  (async()=>{let c=null;try{c=(window.claude&&typeof window.claude.use==='function')?await window.claude.use('db'):null}catch(e){}
+    if(!c){svs('Edits stay in this browser');return}
+    pdb=c;const tm=setTimeout(()=>{if(!pdbReady)svs('Edits stay in this browser')},10000);
+    try{const snap=await pdb.doc(DOC).get();clearTimeout(tm);const s=snap.exists?(snap.data()||{}):null;
+      if(s&&s.values){applySaved(s.values);svs('Saved edits loaded')}else svs('Edits save to this page');pdbReady=true}
+    catch(e){clearTimeout(tm);pdb=null;svs('Edits stay in this browser')}})();
+  /* PDF */
+  let dlP=null;try{dlP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads'):null}catch(e){}
+  const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error(src));document.head.appendChild(s)});
+  let libs=null;const getLibs=()=>libs||(libs=Promise.all([window.PDFLib?0:load('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'),
+    window.fontkit?0:load('https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js').catch(()=>null)]));
+  setTimeout(()=>getLibs().catch(()=>{libs=null}),800);
+  let fonts=null;try{fonts=JSON.parse($('#fonts').textContent)}catch(e){}
+  const pdfBtn=$('#b-pdf');
+  async function makePdf(){
+    pdfBtn.disabled=true;msg('Building your PDF…');
+    try{
+      const dl=dlP?await dlP:null;
+      if(!dl){msg('Downloads aren\'t available in this view. Open the page on claude.ai in a browser to download the PDF.');return}
+      await getLibs();
+      if(!window.PDFLib)throw new Error('lib');
+      const r=await buildPdf(window.PDFLib,window.fontkit||null,fonts,v);
+      const name=((v.client||'').trim()?v.client.trim().replace(/[^\p{L}\p{N} ._-]/gu,'')+' ':'')+'Kicksaw Managed Services - Service Charter.pdf';
+      await dl.save({filename:name,data:new Blob([r.bytes],{type:'application/pdf'})});
+      msg('PDF saved: '+r.pages+' pages'+(r.custom?'.':', in a standard font because the brand fonts didn\'t load.'));
+    }catch(e){const c=e&&e.code;
+      msg(c==='declined'?'Download cancelled.':c==='rate_limited'?'A download prompt is already open. Try again in a moment.':e&&e.message==='lib'||(e&&String(e.message).includes('http'))?'Couldn\'t load the PDF library. Check your connection and try again.':'Couldn\'t build the PDF. Try again.');
+      libs=null;
+    }finally{pdfBtn.disabled=false}
+  }
+  pdfBtn.addEventListener('click',()=>{const b=blanks(),iss=issues(v),hard=iss.filter(i=>i.hard);
+    if(hard.length){$('#dlg-t').textContent='Fix '+(hard.length===1?'this field':'these fields')+' before downloading: '+hard.map(i=>FMAP[i.id].l+' ('+i.m.replace(/\.$/,'')+')').join('; ')+'.';$('#d-go').hidden=true;$('#dlg').classList.add('on');$('#d-no').focus();return}
+    $('#d-go').hidden=false;
+    const parts=[];if(b.length)parts.push(b.length+(b.length===1?' field is':' fields are')+' still blank: '+b.slice(0,6).map(f=>f.l).join(', ')+(b.length>6?' and more':'')+'. They\'ll show as highlighted placeholders in the PDF.');
+    if(iss.length)parts.push('Worth a look: '+iss.map(i=>FMAP[i.id].l+' ('+i.m.replace(/\.$/,'')+')').join('; ')+'.');
+    if(parts.length){$('#dlg-t').textContent=parts.join(' ');$('#dlg').classList.add('on');$('#d-go').focus();return}
+    makePdf()});
+  $('#d-go').addEventListener('click',()=>{$('#dlg').classList.remove('on');makePdf()});
+  $('#d-no').addEventListener('click',()=>{$('#dlg').classList.remove('on');const i=issues(v).find(x=>x.hard)||issues(v)[0];const f=i?FMAP[i.id]:blanks()[0];if(f){const w=$('#w-'+f.id);w.closest('.grp').classList.remove('shut');w.scrollIntoView({block:'center'});(w.querySelector('input:not([type=hidden]),select,textarea')).focus()}});
+
+  /* Next blank: steps through the highlighted blank fields on the left. */
+  (()=>{const nb=$('#b-nb');let k=-1;
+    const list=()=>[...document.querySelectorAll('#form .blank')].filter(w=>w.offsetParent!==null||w.closest('.shut'));
+    const upd=()=>{const n=list().length;nb.hidden=!n;nb.textContent='Next blank ('+n+')'};
+    window.__goBlank=()=>{const L=list();if(!L.length){upd();return false}k=(k+1)%L.length;const w=L[k];const g=w.closest('.grp,.lst');if(g)g.classList.remove('shut');
+      w.scrollIntoView({block:'center',behavior:'smooth'});const c=w.querySelector('input:not([type=hidden]),select,textarea');if(c)c.focus({preventScroll:true});w.classList.add('flash');setTimeout(()=>w.classList.remove('flash'),1200);return true};
+    nb.addEventListener('click',()=>window.__goBlank());
+    new MutationObserver(upd).observe($('#form'),{subtree:true,attributes:true,attributeFilter:['class']});upd()})();
+  sync=(o=>function(){o();updChecks()})(sync);
+  sync();
+}
+</script>
+</body>
+</html>

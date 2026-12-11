@@ -1,0 +1,129 @@
+<h2 class="sr-only">Review card for a managed services weekly status report: the hours headline, each section of the report with its items in the client's words, boxes for anything the command could not find, and a Build this week's report button.</h2>
+<style>
+.sr{--t-bg:#E5F1F8;--t-bd:#0072ba;--t-tx:#005485;--n-bg:#03355e;--n-tx:#ffffff;padding:.5rem 0}
+[data-mode="dark"] .sr{--t-bg:#005485;--t-bd:#85B7EB;--t-tx:#E5F1F8;--n-bg:#E5F1F8;--n-tx:#03355e}
+@media (prefers-color-scheme:dark){:root:not([data-mode]) .sr{--t-bg:#005485;--t-bd:#85B7EB;--t-tx:#E5F1F8;--n-bg:#E5F1F8;--n-tx:#03355e}}
+.sr-h{font-size:13px;color:var(--text-secondary);line-height:1.5;margin:0 0 8px}
+.sr-box{border:0.5px solid var(--border-strong);border-radius:12px;background:var(--surface-2);padding:12px 14px;margin:0 0 10px}
+.sr-box.hrs{border:2px solid var(--t-bd);padding:11px 13px}
+.sr-bt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:500;margin:0 0 8px}
+.sr-bt small{margin-left:auto;font-size:12px;font-weight:400;color:var(--text-secondary)}
+.sr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.sr-tile{background:var(--surface-1);border-radius:8px;padding:8px 10px}
+.sr-tile small{display:block;font-size:12px;color:var(--text-secondary)}
+.sr-tile b{font-size:20px;font-weight:500}
+.sr-tile input{width:5.5em;font-size:16px;font-weight:500;padding:2px 6px;height:auto;min-height:0}
+.sr-tag{font-size:11px;font-weight:400;padding:1px 7px;border-radius:999px;background:var(--surface-1);color:var(--text-secondary);white-space:nowrap}
+.sr-tag.w{background:var(--bg-warning);color:var(--text-warning)}
+.sr-pace{font-size:12px;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--t-bg);color:var(--t-tx)}
+.sr-pace.w{background:var(--bg-warning);color:var(--text-warning)}
+.sr-pace.d{background:var(--bg-danger);color:var(--text-danger)}
+.sr-row{display:grid;grid-template-columns:86px 1fr 26px;gap:6px;align-items:start;padding:6px 0;border-top:0.5px solid var(--border)}
+.sr-row:first-of-type{border-top:0}
+.sr-row input,.sr-row select,.sr-row textarea,.sr-f input,.sr-f textarea{width:100%;box-sizing:border-box}
+.sr-row textarea{min-height:38px;resize:vertical}
+.sr-two{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.sr-three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px}
+.sr-x{all:unset;cursor:pointer;width:26px;height:26px;display:grid;place-items:center;border-radius:6px;color:var(--text-secondary)}
+.sr-x:hover{background:var(--surface-1)}
+.sr-src{font-size:11px;color:var(--text-secondary);margin-top:2px}
+.sr-add{font-size:13px;margin-top:6px}
+.sr-ask{margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--bg-warning)}
+.sr-ask label{display:block;font-size:13px;font-weight:500;color:var(--text-warning);margin-bottom:4px}
+.sr-ask textarea{width:100%;box-sizing:border-box;min-height:64px}
+.sr-off{font-size:12px;color:var(--text-secondary);margin-top:6px}
+.sr-sug{margin:6px 0 0;padding:8px 10px;border-radius:8px;background:var(--surface-1);font-size:13px;line-height:1.45}
+.sr-sug label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.sr-f{margin-top:8px}.sr-f>span{display:block;font-size:13px;font-weight:500;margin-bottom:4px}
+.sr-q{font-size:14px;font-weight:500;margin:14px 0 6px;display:block}
+</style>
+<div class="sr">
+<div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:0.5px solid var(--border);margin-bottom:14px;flex-wrap:wrap"><span style="width:10px;height:10px;border-radius:2px;background:var(--t-bd)" aria-hidden="true"></span><span id="cl" style="font-size:16px;font-weight:500"></span><code style="font-size:12px;padding:2px 7px;border-radius:var(--radius);background:var(--surface-1);color:var(--text-secondary)">/status-report</code><span id="wk" style="margin-left:auto;font-size:13px;color:var(--text-secondary)"></span></div>
+<div style="font-size:15px;font-weight:500;margin:0 0 4px">Here is this week's report, section by section</div>
+<p class="sr-h" id="sub"></p>
+<div class="sr-box hrs"><div class="sr-bt"><span id="hm">Hours</span><span class="sr-pace" id="pace" hidden></span><small id="hsrc"></small></div>
+<div class="sr-tiles">
+<div class="sr-tile"><small>Hours used</small><input type="number" step="0.25" min="0" id="used" aria-label="Hours used this month"></div>
+<div class="sr-tile"><small>Monthly allotment <span class="sr-tag" id="asrc"></span></small><input type="number" step="1" min="0" id="allot" aria-label="Monthly allotment"></div>
+<div class="sr-tile"><small>Expected by now</small><b id="exp">—</b></div>
+<div class="sr-tile"><small>Hours left</small><b id="left">—</b></div></div>
+<div class="sr-f"><span>Note on hours <span style="font-weight:400;color:var(--text-secondary)">Optional, on the report</span></span><input type="text" id="hoursNote" placeholder="Such as an overage request, or why hours are ahead"></div>
+<div id="sugH"></div></div>
+<div id="secs"></div>
+<div class="sr-box"><div class="sr-bt">Escalation and decisions</div>
+<div class="sr-f"><span>Escalation needed <span style="font-weight:400;color:var(--text-secondary)">Blank reads "None this period"</span></span><input type="text" id="escalation"></div>
+<div id="sugE"></div>
+<div class="sr-f"><span>Decided this period <span style="font-weight:400;color:var(--text-secondary)">Decision, who decided, when</span></span><input type="text" id="decided"></div></div>
+<label class="sr-q" for="notes">Anything else to change?<span style="font-weight:400;color:var(--text-secondary)"> Optional</span></label>
+<input type="text" id="notes" style="width:100%;box-sizing:border-box" placeholder="Such as: reword BW-44 for the client">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap">
+<span id="foot" style="font-size:13px;color:var(--text-secondary)"></span>
+<button id="goBtn" style="background:var(--t-bd);color:var(--t-bg);border-color:var(--t-bd)">Build this week's report ↗</button></div>
+<div id="out" hidden style="font-size:13px;white-space:pre-wrap;margin-top:8px"></div>
+</div>
+<script>
+/* CFG is the only line the command changes.
+   values: the builder's fields and lists (done, prog, risks, acts, next, sess). Every list row may carry src (where it came from).
+   src: allot/used labels. ask: list ids the command could not fill (no board, no calendar) -> a box to type into.
+   off: items left off as internal, in a few words each. sug: suggestions for the consultant, never on the report unless ticked:
+   [{id, to:'hoursNote'|'escalation', text}]. */
+var CFG={client:'Brightwater Health Plan',checked:'TaskRay time (10 entries), the Jira board BW, last week’s report and your calendar',
+values:{client:'Brightwater Health Plan',weekOf:'2026-12-07',asOf:'2026-12-11',preparedBy:'Jordan Lee',termMonth:'12',termTotal:'12',allot:'60',used:'31.5',hoursNote:'',escalation:'',decided:'',board:'',
+done:[{key:'BW-41',item:'Case routing by region',owner:'Riley Chen',update:'New cases now land with the regional team. Live in production Dec 9.',src:'Jira, Done Dec 9'}],
+prog:[{key:'BW-44',item:'Renewal report',owner:'Morgan Diaz',update:'Built in the sandbox; in testing with Sam until Dec 16.',src:'Jira, In Progress'}],
+risks:[{type:'Risk',level:'Medium',what:'Holiday time off Dec 22 to Jan 2 on both sides',next:'Plan January priorities on Dec 18',owner:'Jordan Lee',due:'2026-12-18',status:'Open',src:'Carried from last week'}],
+acts:[],next:[{key:'BW-47',item:'Duplicate member check',pri:'High',owner:'Riley Chen',dep:'Waiting on matching rules from Sam',due:'',src:'Jira, To Do'}],sess:[]},
+src:{allot:'Charter',used:'TaskRay time, as of Dec 11'},ask:['acts','sess'],
+off:['3 time entries on internal planning','BW-45, an internal sandbox refresh'],
+sug:[{id:'h1',to:'hoursNote',text:'Hours are running ahead of the month. Consider raising an overage now: about 8 hours over by month end at this pace.'}]};
+var L={done:{t:'Completed this period',k:['key','item','owner','update'],ph:'What was delivered and what it means for the client',ask:'What was finished this week?'},
+prog:{t:'In progress',k:['key','item','owner','update'],ph:'Where it stands, with dates',ask:'What is underway?'},
+next:{t:'Upcoming work, in priority order',k:['key','item','pri','owner','dep','due'],ph:'Next step, or what it is waiting on',ask:'What is next, in priority order, with the date the client needs each?'},
+risks:{t:'Risks and issues',k:['type','level','what','next','owner','due','status'],ph:'What is happening and why it matters',ask:'Any risks? Time off and missing access count.'},
+acts:{t:'Open actions and decisions',k:['party','type','what','owner','due','impact','status'],ph:'What is needed, with our recommendation for a decision',ask:'What do you need from the client, or from us?'},
+sess:{t:'Next week’s sessions',k:['when','name','agenda','who','prep'],ph:'Topics',ask:'Which sessions are booked next week?'}};
+var ORDER=[['Completed and in progress',['done','prog']],['Risks, actions and decisions',['risks','acts']],['Looking ahead',['next','sess']]];
+var OPT={pri:['High','Medium','Low'],level:['High','Medium','Low'],type:{risks:['Risk','Issue'],acts:['Action','Decision']},status:{risks:['Open','Monitoring','Closed'],acts:['Open','Done']},party:['Client','Kicksaw']};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function emit(m){if(typeof sendPrompt==='function'){sendPrompt(m);return}var o=$('out');o.hidden=false;o.textContent='Copy this into the chat:\n'+m}
+var V=JSON.parse(JSON.stringify(CFG.values));Object.keys(L).forEach(function(k){V[k]=V[k]||[]});
+var ASK={};(CFG.ask||[]).forEach(function(k){ASK[k]=''});var SUG={};
+function iso(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'')}
+function pd(s){var a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])}
+function fd(s){return iso(s)?pd(s).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):s}
+$('cl').textContent=CFG.client;$('wk').textContent='Week of '+fd(V.weekOf);
+$('sub').textContent='Built from '+CFG.checked+'. Items are in the client’s words; change anything. Boxes ask for what I could not find. Nothing internal is on it.';
+['used','allot','hoursNote','escalation','decided'].forEach(function(id){$(id).value=V[id]||'';$(id).addEventListener('input',function(){V[id]=$(id).value;hrs()})});
+$('asrc').textContent=CFG.src.allot||'Not found';$('asrc').className='sr-tag'+(CFG.src.allot?'':' w');$('hsrc').textContent=CFG.src.used||'';
+function hrs(){var A=parseFloat(V.allot),U=parseFloat(V.used),as=iso(V.asOf)?V.asOf:null,E=null,p=null;
+ if(as){var d=pd(as),dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();$('hm').textContent='Hours in '+d.toLocaleDateString('en-US',{month:'long'});if(!isNaN(A))E=Math.round(A*d.getDate()/dim*10)/10}
+ $('exp').textContent=E==null?'—':E;$('left').textContent=isNaN(A)||isNaN(U)?'—':Math.round((A-U)*10)/10;
+ if(!isNaN(A)&&!isNaN(U)&&E!=null)p=U>A?'Over allotment':U>E*1.1+.5?'Running ahead':U<E*.9-.5?'Running behind':'On pace';
+ var pe=$('pace');pe.hidden=!p;pe.textContent=p||'';pe.className='sr-pace'+(p==='Over allotment'?' d':p&&p!=='On pace'?' w':'');foot()}
+function sugs(to,box){var a=(CFG.sug||[]).filter(function(s){return s.to===to});$(box).innerHTML=a.map(function(s){return '<div class="sr-sug"><label><input type="checkbox" data-s="'+esc(s.id)+'"><span><b>Suggested, not on the report unless you tick it.</b> '+esc(s.text)+'</span></label></div>'}).join('');
+ $(box).querySelectorAll('[data-s]').forEach(function(c){c.onchange=function(){var s=a.filter(function(x){return x.id===c.dataset.s})[0];SUG[s.id]=c.checked;if(c.checked&&!V[to]){V[to]=s.text;$(to).value=s.text}foot()}})}
+sugs('hoursNote','sugH');sugs('escalation','sugE');
+function sel(k,list,v){var o=OPT[k];if(o&&!Array.isArray(o))o=o[list];return '<select data-k="'+k+'">'+o.map(function(x){return '<option'+(x===v?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'}
+function inp(k,v,ph,t){return '<input type="'+(t||'text')+'" data-k="'+k+'" value="'+esc(v)+'" placeholder="'+esc(ph)+'">'}
+function row(list,r,i){var a='',D=L[list];
+ if(list==='done'||list==='prog')a=inp('key',r.key,'Ticket')+'<div>'+inp('item',r.item,'Work item')+'<div class="sr-two">'+inp('owner',r.owner,'Owner')+'</div><textarea data-k="update" placeholder="'+esc(D.ph)+'">'+esc(r.update)+'</textarea>';
+ else if(list==='next')a=inp('key',r.key,'Ticket')+'<div>'+inp('item',r.item,'Work item')+'<div class="sr-three">'+sel('pri',list,r.pri||'Medium')+inp('owner',r.owner,'Owner')+inp('due',r.due,'','date')+'</div>'+inp('dep',r.dep,D.ph);
+ else if(list==='risks')a=sel('type',list,r.type||'Risk')+'<div><textarea data-k="what" placeholder="'+esc(D.ph)+'">'+esc(r.what)+'</textarea><div class="sr-three">'+sel('level',list,r.level||'Medium')+inp('owner',r.owner,'Owner')+inp('due',r.due,'','date')+'</div><div class="sr-two">'+inp('next',r.next,'Next step')+sel('status',list,r.status||'Open')+'</div>';
+ else if(list==='acts')a=sel('party',list,r.party||'Client')+'<div><textarea data-k="what" placeholder="'+esc(D.ph)+'">'+esc(r.what)+'</textarea><div class="sr-three">'+sel('type',list,r.type||'Action')+inp('owner',r.owner,'Owner')+inp('due',r.due,'','date')+'</div><div class="sr-two">'+inp('impact',r.impact,'If it slips')+sel('status',list,r.status||'Open')+'</div>';
+ else a=inp('when',r.when,'','datetime-local')+'<div>'+inp('name',r.name,'Session')+'<div class="sr-two">'+inp('agenda',r.agenda,'Agenda')+inp('who',r.who,'Client attendees')+'</div>';
+ return '<div class="sr-row" data-l="'+list+'" data-i="'+i+'">'+a+(r.src?'<div class="sr-src">'+esc(r.src)+'</div>':'')+'</div><button type="button" class="sr-x" data-rm aria-label="Remove">×</button></div>'}
+function draw(){ $('secs').innerHTML=ORDER.map(function(g){return '<div class="sr-box"><div class="sr-bt">'+esc(g[0])+'</div>'+g[1].map(function(list){var D=L[list],rs=V[list];
+  return '<div style="margin:6px 0 10px"><div style="font-size:13px;font-weight:500;color:var(--text-secondary);margin-bottom:2px">'+esc(D.t)+(rs.length?'':' · none yet')+'</div>'+rs.map(function(r,i){return row(list,r,i)}).join('')+
+  (list in ASK?'<div class="sr-ask"><label for="ask-'+list+'">'+esc(D.ask)+' I could not find this. Type it as you would say it; I will put it in the client’s words.</label><textarea id="ask-'+list+'" data-ask="'+list+'">'+esc(ASK[list])+'</textarea></div>':'')+
+  '<button type="button" class="sr-add" data-add="'+list+'">+ Add</button></div>'}).join('')+'</div>'}).join('')+(CFG.off&&CFG.off.length?'<div class="sr-off">Left off as internal: '+CFG.off.map(esc).join('; ')+'.</div>':'');
+ document.querySelectorAll('.sr-row').forEach(function(el){var list=el.dataset.l,i=+el.dataset.i;el.querySelectorAll('[data-k]').forEach(function(f){f.addEventListener('input',function(){V[list][i][f.dataset.k]=f.value;foot()});f.addEventListener('change',function(){V[list][i][f.dataset.k]=f.value;foot()})});
+  el.querySelector('[data-rm]').onclick=function(){V[list].splice(i,1);draw()}});
+ document.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){V[b.dataset.add].push({});draw()}});
+ document.querySelectorAll('[data-ask]').forEach(function(t){t.oninput=function(){ASK[t.dataset.ask]=t.value;foot()}});foot()}
+function foot(){var open=Object.keys(ASK).filter(function(k){return !ASK[k].trim()&&!V[k].length}).map(function(k){return L[k].t});
+ var nodue=V.next.filter(function(r){return !r.due}).length;
+ $('foot').textContent=(isNaN(parseFloat(V.allot))?'No allotment yet: the hours headline needs one. ':'')+(nodue?nodue+' upcoming '+(nodue===1?'item has':'items have')+' no due date. ':'')+(open.length?'Empty sections read “None this period”.':'Ready to build.')}
+$('goBtn').onclick=function(){var n=$('notes').value.trim();emit('Status report for '+CFG.client+' · /status-report · build\n'+JSON.stringify({values:V,typed:ASK,suggestions_ticked:Object.keys(SUG).filter(function(k){return SUG[k]}),notes:n}))};
+hrs();draw();
+</script>

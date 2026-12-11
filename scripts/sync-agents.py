@@ -39,6 +39,16 @@ SHARED = {  # file -> [(skill, folder inside the skill)]
     'decision-cards-2.html': [('decision', 'templates/decision'), ('readout', 'templates/decision'), ('refinement', 'templates/decision')],
     'decision-cards-3.html': [('decision', 'templates/decision'), ('readout', 'templates/decision'), ('refinement', 'templates/decision')],
     'decision-first.html': [('decision', 'templates/decision'), ('readout', 'templates/decision'), ('refinement', 'templates/decision')],
+    # managed services: the copies of James's two builders, the fonts and the build scripts
+    'ms-builders.json': [('charter', '.'), ('status-report', '.')],
+    'ms-builders/fonts.json': [('charter', '.'), ('status-report', '.')],
+    'ms-builders/scripts/build-page.py': [('charter', '.'), ('status-report', '.')],
+    'ms-builders/scripts/build-pdf.js': [('charter', '.'), ('status-report', '.')],
+    'ms-builders/charter/core.js': [('charter', '.')],
+    'ms-builders/charter/page.template.html': [('charter', '.')],
+    'ms-builders/status/core.js': [('status-report', '.')],
+    'ms-builders/status/page.template.html': [('status-report', '.')],
+    'ms-ai-drafts.md': [('charter', 'references'), ('status-report', 'references'), ('new-client', 'references')],
 }
 SHARED_NOTE = {
     '.md': '<!-- Copy of plugins/start-motion/shared/%s, written by scripts/sync-agents.py. Do not edit here. -->\n\n',
