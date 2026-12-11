@@ -1,4 +1,4 @@
-"""Write the plugin's ten skill texts into a saved copy of the Start Motion page, so the page's copy boxes
+"""Write the plugin's eleven skill texts into a saved copy of the Start Motion page, so the page's copy boxes
 hand out the same skill the plugin installs.
 
 Usage:
@@ -23,6 +23,7 @@ BLOCKS = {  # pre id on the page -> skill folder
     'newClientSkillText': 'new-client',
     'refSkillText': 'refinement',
     'decSkillText': 'decision',
+    'updSkillText': 'update-stories',
 }
 
 # Lines the page's copy of a skill leaves out or words differently. The page is shared widely and says nothing
