@@ -86,7 +86,7 @@ function hours(v){
   if(A!=null&&U!=null&&E!=null){pace=U>A?'Over allotment':U>E*1.1+.5?'Running ahead':U<E*.9-.5?'Running behind':'On pace'}
   return {A,U,E,R,day,dim,el,pace,asOf,month:asOf?pDate(asOf).toLocaleDateString('en-US',{month:'long'}):null};
 }
-const PACE_NOTE={'On pace':'Hours are in line with how much of the month has passed.','Running ahead':'More hours used than expected for this point in the month. Raise any overage now, not at month end.','Running behind':'Fewer hours used than expected. Check for blocked work or missing priorities.','Over allotment':'Over the monthly allotment. Overage hours need written approval.'};
+const PACE_NOTE={'On pace':'Hours are in line with how much of the month has passed.','Running ahead':'More hours used than expected for this point in the month.','Running behind':'Fewer hours used than expected. Check for blocked work or missing priorities.','Over allotment':'Over the monthly allotment. Overage hours need written approval.'};
 
 function issues(v){const out=[],err=(id,m)=>out.push({id,m,hard:1}),warn=(id,m)=>out.push({id,m});
   META.forEach(f=>{const s=String(v[f.id]??'').trim();if(!s)return;

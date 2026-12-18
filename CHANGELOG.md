@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 (2026-12-18): Overage line off the client's status report
+
+Brian Bepple flagged in the managed services methodology channel that the report told the client to "Raise any overage now, not at month end." That is guidance for the consultant, not text for the client.
+
+- Status report: the Running ahead hours note now reads only "More hours used than expected for this point in the month." The consultant's guidance on raising overage early stays in the page's How to fill this in panel and the method, which the client doesn't see.
+
 ## 0.2.1 (2026-12-10): Make the PDF from the button on the page
 
 Avi (Dec 10): you shouldn't have to type "make the PDF"; you should just click the button. Typing it still works, but the button is the main way.
