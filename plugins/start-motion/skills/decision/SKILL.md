@@ -120,7 +120,7 @@ To change the slide afterwards, the SC asks in plain words ("make B the recommen
 
 ## 5. Record the answer
 
-When the answer came on a call, the skill that processes the call records it (`/start-motion:discovery-call`, or `/start-motion:refinement` folding in a session), and there is nothing to do here. When it came another way, and the SC says "record [Client]'s decision on [the decision]":
+When the answer came on a call another skill has processed (`/start-motion:discovery-call` during discovery, `/start-motion:update-stories` after it), that skill has already recorded it; check the row on the Decisions tab, and if it is closed there is nothing to do here. Otherwise, whenever the SC says "record [Client]'s decision on [the decision]", however the answer came:
 
 - Ask for the client's words and where they came from (the email, the Slack thread, who said it and when) if the request does not carry them. Never record a pick on the SC's summary alone when the client's own words can be had.
 - Follow "After the client answers" in the reference: close the row and the Open items question, update the stories the pick changes in Jira and show the SC each change before it is saved, and tell the PM when the pick changes scope or the timeline.

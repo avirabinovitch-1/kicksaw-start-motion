@@ -13,7 +13,7 @@ From the Dec 23 review of the plugin (project doc `claude/start-motion-plugin-re
 - Listing: "the seven delivery stages" is "the delivery stages". README: the `.plugin` file line is gone (there are no release files), and the layout lists the two new files.
 - New `scripts/release.py`: eight checks (descriptions, versions, commands, copies, cards, builds, dashes, whats-new) and `--set <version>` to stamp the version into plugin.json, marketplace.json and every run-log row.
 - New `whats-new.json`: the change log people read, one plain entry per release back to 0.1.0. Not yet shown anywhere; the Start Motion page tab comes next.
-- Left as it is, for Avi: `decision/SKILL.md` and `shared/decision-slide.md` still say `/refinement` records a client's pick from a refinement call. `/update-stories` folds that call in now and never writes to the requirements list, so nothing closes the row on the Decisions tab after discovery. Which command should is a method call.
+- A client's pick after discovery (Avi, Dec 23: either command, both should work). `/update-stories` closes the row on the Decisions tab when the client makes a pick on a logged decision, on a refinement call or any later call, email or Slack message. It is the one write that command makes to the requirements list. `/decision` records a pick at any time, however it came. `shared/decision-slide.md`, `decision` and the `update-stories` method file say the same.
 
 ## 0.2.2 (2026-12-18): Overage line off the client's status report
 

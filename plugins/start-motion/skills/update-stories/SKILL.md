@@ -7,7 +7,7 @@ description: Start Motion, any time after the stories are in Jira or the client'
 
 One request ("update the stories from today's [Client] call") turns what the client said into changes in Jira. The stories are already there: `/start-motion:user-stories` put the first backlog in Jira from the signed scope. From then on, every call, email and Slack message can change a story, answer one of its questions, or add a new ask, and this command is how those changes get to Jira with the client's words on them.
 
-After discovery, Jira is the record. This command never writes to the requirements list sheet.
+After discovery, Jira is the record. This command never writes to the requirements list sheet, with one exception: when the client makes a pick on a decision that has a row on the Decisions tab, it closes that row (section 6).
 
 A refinement call is processed here too. `/start-motion:refinement` prepares the session and builds the deck; the same day after the call, this command folds in what the product owner said.
 
@@ -106,6 +106,7 @@ The card sends one message: the stories to push, with the SC's edits and choices
 - **Ask the client first:** leave the criteria as they are. Add the question to the Open Questions field (or, where the project does not use that field, add it as a Jira comment on the story with the quotes), add the "Discussed, not settled" block to the Description, and set On Hold where the project uses it.
 - **New stories:** create each under its epic (create the epic first if it is not there) with the Summary, User Story, Description, Acceptance Criteria and Open Questions fields, the ID as its label, Priority Medium, unassigned, no sprint, status New (or On Hold with open questions, where the project uses it). Link dependencies with "blocks".
 - **A no-change point the SC wants changed:** draft the change, show it on a new card with just that point, and push on the SC's word.
+- **A client's pick on a logged decision:** when a point is the client choosing between the options of a decision that has a row on the Decisions tab (the story's open question carries its D-ID, or the call worked through its decision slide), close that row after the push, as "After the client answers" in `/start-motion:decision`'s `references/decision-slide.md` says: Chosen, Why in the client's words, Decided by, Date, Source with the call and timestamp, Status Decided, and the Open items question with it. This is the only write this command makes to the requirements list. Show it on the card as a line on that point ("Closes D-09 on the Decisions tab") and name it on the report. When the SC chose "Ask the client first" for the point, the row stays open. If the row cannot be found or the sheet cannot be opened, say so on the report: `/start-motion:decision` records it ("record [Client]'s decision on ...").
 - **Read every story back** after writing to confirm the fields landed. Then report.
 - Keep `stories/updates.md` in the client's Project: one line per run (date, the input, the stories changed and created, what is waiting on the client), so the next run knows where the last one stopped.
 
@@ -133,7 +134,7 @@ Notes: <anything else worth a sentence about how the run went, or nothing>
 
 ## Rules
 
-- After discovery, never write to the requirements list sheet. Jira is the record.
+- After discovery, never write to the requirements list sheet, except to close a Decisions tab row the client has answered. Jira is the record.
 - Nothing the client said is dropped. Every point is a change, a new story, an open question on a story, or a no-change line on the card with its reason.
 - Never reopen a Done story. Never change a status to Pending Client Approval or Refined; the SC does that.
 - Never invent a quote, value, field name, date or owner. If it was not said or is not in the org, it is an open question.
