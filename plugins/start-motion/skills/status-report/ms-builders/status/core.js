@@ -118,9 +118,9 @@ function renderHtml(v){
    ((v.termMonth||v.termTotal)?'<span>Month <b>'+mv(v,'termMonth')+'</b> of <b>'+mv(v,'termTotal')+'</b></span>':'')+'</p></header><div class="body">';
   o+='<section class="hrs"><div class="hrs-top"><h2>Hours in '+(h.month?esc(h.month):chip('[Month]','asOf'))+'</h2>'+(h.pace?'<span class="pace p-'+h.pace.split(' ')[1].toLowerCase()+'">'+h.pace+'</span>':'')+'</div>'+
    '<div class="tiles"><div><small>Hours used</small><strong>'+(U!=null?fH(U):chip('[X]','used'))+'</strong><span> of '+(A!=null?fH(A):chip('[X]','allot'))+'</span></div>'+
-   '<div><small>Expected by now</small><strong>'+(h.E!=null?fH(h.E):'—')+'</strong><span> hours</span></div>'+
-   '<div><small>Month passed</small><strong>'+(h.el!=null?Math.round(h.el*100)+'%':'—')+'</strong><span>'+(h.day?' day '+h.day+' of '+h.dim:'')+'</span></div>'+
-   '<div><small>Hours left</small><strong'+(h.R!=null&&h.R<0?' class="neg"':'')+'>'+(h.R!=null?fH(h.R):'—')+'</strong><span> hours</span></div></div>'+
+   '<div><small>Expected by now</small><strong>'+(h.E!=null?fH(h.E):'-')+'</strong><span> hours</span></div>'+
+   '<div><small>Month passed</small><strong>'+(h.el!=null?Math.round(h.el*100)+'%':'-')+'</strong><span>'+(h.day?' day '+h.day+' of '+h.dim:'')+'</span></div>'+
+   '<div><small>Hours left</small><strong'+(h.R!=null&&h.R<0?' class="neg"':'')+'>'+(h.R!=null?fH(h.R):'-')+'</strong><span> hours</span></div></div>'+
    '<div class="hbar" role="img" aria-label="Hours used against the monthly allotment"><i style="width:'+pct+'%"></i><b class="cap" style="left:'+(100/1.25)+'%"></b>'+(mark!=null?'<b class="now" style="left:'+mark+'%"><em>Today</em></b>':'')+'</div>'+
    '<div class="legend"><span>Bar: hours used</span><span>Solid line: monthly allotment · Orange line: how much of the month has passed</span></div>'+
    '<p class="hnote">'+(h.pace?esc(PACE_NOTE[h.pace]):'')+(String(v.hoursNote||'').trim()?' '+esc(v.hoursNote.trim()):'')+'</p></section>';
@@ -197,7 +197,7 @@ async function buildPdf(PDFLib,fontkit,fontsB64,v){
   y=bandH+16;
 
   /* hours box */
-  {const h=hours(v),pad=12,bw=CW,tiles=[['Hours used',h.U!=null?fH(h.U):null,' of '+(h.A!=null?fH(h.A):'[X]'),'used'],['Expected by now',h.E!=null?fH(h.E):'—',' hours'],['Month passed',h.el!=null?Math.round(h.el*100)+'%':'—',h.day?'  day '+h.day+' of '+h.dim:''],['Hours left',h.R!=null?fH(h.R):'—',' hours']];
+  {const h=hours(v),pad=12,bw=CW,tiles=[['Hours used',h.U!=null?fH(h.U):null,' of '+(h.A!=null?fH(h.A):'[X]'),'used'],['Expected by now',h.E!=null?fH(h.E):'-',' hours'],['Month passed',h.el!=null?Math.round(h.el*100)+'%':'-',h.day?'  day '+h.day+' of '+h.dim:''],['Hours left',h.R!=null?fH(h.R):'-',' hours']];
    const boxH=pad+18+8+44+12+14+12+(h.pace?13:0)+(String(v.hoursNote||'').trim()?0:0);
    const noteT=T((h.pace?PACE_NOTE[h.pace]:'')+(String(v.hoursNote||'').trim()?' '+v.hoursNote.trim():''),{...P,size:9},bw-2*pad);
    const BH=pad+18+8+44+30+10+noteT.h+pad;

@@ -1,6 +1,6 @@
 ---
 name: update-stories
-description: Start Motion, any time after the stories are in Jira or the client's own story board (/start-motion:update-stories). Reads anything new from the client (a call recording in tl;dv, including a refinement call, an email thread, a Slack thread, or pasted text) and works out, point by point, whether it changes an existing Jira story, needs a new story, or changes nothing. Shows one card with the client's words beside every change and the exact before and after in Jira, lets the SC edit in place, decide the points that need a call (go with the recommendation, or ask the client first), and pushes everything to Jira on one button. Runs the scope check after. Works for Core projects and Managed Services clients, on Jira or, once its fields are mapped, a Notion database or other board. The first backlog comes from /start-motion:user-stories; this command is for everything that comes in after it. Use whenever someone says "update the stories from today's call", "fold in today's refinement", "what does this email change", "process this Slack thread", "update [client]'s stories" or pastes something the client said.
+description: Start Motion, any time after the stories are in Jira or the client's own story board (/start-motion:update-stories). Reads anything new from the client (a call recording in tl;dv, including a refinement call, an email thread, a Slack thread, or pasted text) and works out, point by point, whether it changes an existing story, needs a new story, or changes nothing. Shows one card with the client's words beside every change, lets the SC edit in place and decide the points that need a call, pushes to Jira on one button, then runs the scope check. Works on Jira or, once its fields are mapped, a Notion database or other board. The first backlog comes from /start-motion:user-stories. Use whenever someone says "update the stories from today's call", "fold in today's refinement", "what does this email change", "process this Slack thread", "update [client]'s stories" or pastes something the client said.
 ---
 
 # Kicksaw update stories
@@ -122,7 +122,7 @@ Three short paragraphs: what changed in Jira (stories changed, created, moved st
 After the report, write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
 
 ```
-Run log · start-motion:update-stories (v0.2.0) · update · <client> · <date>
+Run log · start-motion:update-stories (v0.2.3) · update · <client> · <date>
 Ran by: <the name of the person running it, if the session says; otherwise leave it for them>
 Corrected: <what the person corrected during the run, in one to three plain sentences. "Nothing" if nothing.>
 Had to ask for: <anything you had to ask for that you should have found on your own. "Nothing" if nothing.>

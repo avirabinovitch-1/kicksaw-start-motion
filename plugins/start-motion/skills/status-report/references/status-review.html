@@ -45,8 +45,8 @@
 <div class="sr-tiles">
 <div class="sr-tile"><small>Hours used</small><input type="number" step="0.25" min="0" id="used" aria-label="Hours used this month"></div>
 <div class="sr-tile"><small>Monthly allotment <span class="sr-tag" id="asrc"></span></small><input type="number" step="1" min="0" id="allot" aria-label="Monthly allotment"></div>
-<div class="sr-tile"><small>Expected by now</small><b id="exp">—</b></div>
-<div class="sr-tile"><small>Hours left</small><b id="left">—</b></div></div>
+<div class="sr-tile"><small>Expected by now</small><b id="exp">-</b></div>
+<div class="sr-tile"><small>Hours left</small><b id="left">-</b></div></div>
 <div class="sr-f"><span>Note on hours <span style="font-weight:400;color:var(--text-secondary)">Optional, on the report</span></span><input type="text" id="hoursNote" placeholder="Such as an overage request, or why hours are ahead"></div>
 <div id="sugH"></div></div>
 <div id="secs"></div>
@@ -98,7 +98,7 @@ $('sub').textContent='Built from '+CFG.checked+'. Items are in the client’s wo
 $('asrc').textContent=CFG.src.allot||'Not found';$('asrc').className='sr-tag'+(CFG.src.allot?'':' w');$('hsrc').textContent=CFG.src.used||'';
 function hrs(){var A=parseFloat(V.allot),U=parseFloat(V.used),as=iso(V.asOf)?V.asOf:null,E=null,p=null;
  if(as){var d=pd(as),dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();$('hm').textContent='Hours in '+d.toLocaleDateString('en-US',{month:'long'});if(!isNaN(A))E=Math.round(A*d.getDate()/dim*10)/10}
- $('exp').textContent=E==null?'—':E;$('left').textContent=isNaN(A)||isNaN(U)?'—':Math.round((A-U)*10)/10;
+ $('exp').textContent=E==null?'-':E;$('left').textContent=isNaN(A)||isNaN(U)?'-':Math.round((A-U)*10)/10;
  if(!isNaN(A)&&!isNaN(U)&&E!=null)p=U>A?'Over allotment':U>E*1.1+.5?'Running ahead':U<E*.9-.5?'Running behind':'On pace';
  var pe=$('pace');pe.hidden=!p;pe.textContent=p||'';pe.className='sr-pace'+(p==='Over allotment'?' d':p&&p!=='On pace'?' w':'');foot()}
 function sugs(to,box){var a=(CFG.sug||[]).filter(function(s){return s.to===to});$(box).innerHTML=a.map(function(s){return '<div class="sr-sug"><label><input type="checkbox" data-s="'+esc(s.id)+'"><span><b>Suggested, not on the report unless you tick it.</b> '+esc(s.text)+'</span></label></div>'}).join('');

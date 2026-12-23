@@ -60,7 +60,7 @@ Claude cannot make a Project for the person; say what to do instead, in plain st
 ```
 Client: [short name] ([legal name from the SOW]). Engagement: [SOW title], signed [date].
 Client Drive folder: [link]. The signed SOW and the note "Discovery documents: [short name]" are in it; the note links every document the stages make.
-This project runs on the Kicksaw Project Start Motion plugin. Start each stage with its command (/start-motion:kickoff, discovery-plan, discovery-call, readout, design, user-stories); every command reads the client folder and the note before it asks for anything.
+This project runs on the Kicksaw Project Start Motion plugin. Start each stage with its command (/start-motion:kickoff, discovery-plan, discovery-call, readout, design, user-stories, refinement, then update-stories after any later call, email or Slack message; decision at any stage); every command reads the client folder and the note before it asks for anything.
 ```
 
 On Managed services the block reads:
@@ -70,7 +70,7 @@ Client: [short name] ([legal name from the order form]). Engagement: [order form
 Client Drive folder: [link].
 Track: Managed services ([Traditional MS or Project])
 TaskRay project: [link to the TaskRay project record]
-This project runs on the Kicksaw Project Start Motion plugin, Managed Services track. Commands: /start-motion:handoff, kickoff, charter, status-report, decision, refinement. Every command reads the client folder and these lines before it asks for anything.
+This project runs on the Kicksaw Project Start Motion plugin, Managed Services track. Commands: /start-motion:handoff, kickoff, charter, status-report, decision, refinement, update-stories. Every command reads the client folder and these lines before it asks for anything.
 ```
 
 When the conversation is already inside the client's Project, still check that its instructions name the client and the folder, and hand over the block when they do not.
@@ -100,7 +100,7 @@ End with one line naming what comes next, picked from what exists:
 After the report, write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
 
 ```
-Run log · start-motion:new-client (v0.2.0) · setup · <client> · <date>
+Run log · start-motion:new-client (v0.2.3) · setup · <client> · <date>
 Ran by: <the name of the person running it, if the session says; otherwise leave it for them>
 Corrected: <what the person corrected during the run, in one to three plain sentences. "Nothing" if nothing.>
 Had to ask for: <anything you had to ask for that you should have found on your own (a folder, a link). "Nothing" if nothing.>

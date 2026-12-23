@@ -104,7 +104,7 @@ Then check the charter against the bar in `references/method.md` and say which l
 After the report, write one run-log row and say in one line that pasting it into the managed services methodology channel is optional. No questionnaire.
 
 ```
-Run log · start-motion:charter (v0.2.1) · 01 Onboard and Align · <client> · <date>
+Run log · start-motion:charter (v0.2.3) · 01 Onboard and Align · <client> · <date>
 Ran by: <the consultant's name if the session says; otherwise leave it for them>
 Checked by: <the person who pressed Build the charter>
 Corrected: <what the consultant changed on the card and on the page, in one to three plain sentences. "Nothing" if nothing.>

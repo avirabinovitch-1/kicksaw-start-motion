@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.3 (not released; on branch fix-now-0.2.3): small things out of date, release checks, a change log people read
+
+From the Dec 23 review of the plugin (project doc `claude/start-motion-plugin-review-2026-12-23.md`). Nothing here changes how a stage runs.
+
+- Descriptions: `decision`, `update-stories`, `user-stories`, `status-report` and `refinement` were over the 1,024 character limit and were cut off in the command list, losing the plain requests at the end. All five are shortened and keep every request phrase.
+- `user-stories` said in three places that `/refinement` folds in a refinement call. It is `/update-stories` (since 0.1.11). The story reviewer's description names `/update-stories` as one of its callers.
+- `design` and the README describe Start Motion Build as it is now: build design (not build plan), Cowork or Claude Code, no "Salesforce quality reviewer", no "Agents never delete from an org".
+- `new-client`: the Project instructions line lists every command (Core gains refinement, update-stories and decision; Managed Services gains update-stories).
+- `decision` writes a run-log row like every other command.
+- Status report: a missing hours figure shows a hyphen, not an em dash, on the client's report and on the review card. Recorded in `ms-builders.json` as a difference from James's builder.
+- Listing: "the seven delivery stages" is "the delivery stages". README: the `.plugin` file line is gone (there are no release files), and the layout lists the two new files.
+- New `scripts/release.py`: eight checks (descriptions, versions, commands, copies, cards, builds, dashes, whats-new) and `--set <version>` to stamp the version into plugin.json, marketplace.json and every run-log row.
+- New `whats-new.json`: the change log people read, one plain entry per release back to 0.1.0. Not yet shown anywhere; the Start Motion page tab comes next.
+- Left as it is, for Avi: `decision/SKILL.md` and `shared/decision-slide.md` still say `/refinement` records a client's pick from a refinement call. `/update-stories` folds that call in now and never writes to the requirements list, so nothing closes the row on the Decisions tab after discovery. Which command should is a method call.
+
 ## 0.2.2 (2026-12-18): Overage line off the client's status report
 
 Brian Bepple flagged in the managed services methodology channel that the report told the client to "Raise any overage now, not at month end." That is guidance for the consultant, not text for the client.

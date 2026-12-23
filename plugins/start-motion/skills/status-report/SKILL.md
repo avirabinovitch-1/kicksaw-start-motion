@@ -1,6 +1,6 @@
 ---
 name: status-report
-description: Start Motion managed services, 02 Deliver & Optimize (/start-motion:status-report). Builds a Kicksaw managed services client's weekly status report. Opens with a card to pick the service line and the dates the report covers (the past week by default). Gathers hours used from TaskRay time, the month's allotment (TaskRay allocation, else the charter, else the order form), the week's work from the client's Jira board or Notion, risks from blocked or flagged tickets, next week's sessions from the calendar and open items from the last report, then shows it on a review card in the chat where the consultant fixes anything and types what could not be found. Then publishes the client's report page for the consultant to change anything. The page's Make the PDF button saves the PDF to the client's Drive folder and downloads a copy; asked in the chat, the command makes the same PDF from the page and puts it in the chat too. Use whenever someone says "status report for [client]", "weekly status", "this week's report" or "build the status report" on a managed services client.
+description: Start Motion managed services, 02 Deliver & Optimize (/start-motion:status-report). Builds a Kicksaw managed services client's weekly status report. Opens with a card to pick the service line and the dates (the past week by default). Gathers hours from TaskRay time, the month's allotment, the week's work from the client's Jira board or Notion, risks, next week's sessions and open items from the last report, and shows it on a review card where the consultant fixes anything. Then publishes the client's report page; its Make the PDF button saves the PDF to the client's Drive folder and downloads a copy. Use whenever someone says "status report for [client]", "weekly status", "this week's report" or "build the status report" on a managed services client.
 ---
 
 # Kicksaw managed services weekly status report
@@ -110,7 +110,7 @@ A few lines:
 After the report, write one run-log row and say in one line that pasting it into the managed services methodology channel is optional.
 
 ```
-Run log · start-motion:status-report (v0.2.1) · 02 Deliver & Optimize · <client> · <from> to <to>
+Run log · start-motion:status-report (v0.2.3) · 02 Deliver & Optimize · <client> · <from> to <to>
 Ran by: <name if the session says; otherwise leave it for them>
 Checked by: <the person who pressed Build this week's report>
 Sources reached: <TaskRay time, allocation or charter, Jira or Notion, calendar, the last report>

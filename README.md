@@ -35,7 +35,7 @@ Plain requests work too: "process today's Tog call", "make the kickoff deck for 
 
 Scope sign-off (stage 1.4) is a meeting; the readout skill carries its record.
 
-Build plan and build are a separate, private plugin, Start Motion Build (`kicksaw-start-motion-build`), installed only by the people Avi grants access. It runs in Claude Code against a sandbox and carries its own guardrails. With it installed, `/start-motion:design` also reads the client's org through its org reader.
+Build design and build are a separate, private plugin, Start Motion Build (`kicksaw-start-motion-build`), installed only by the people Avi grants access. It runs in Cowork or Claude Code against a sandbox. With it installed, `/start-motion:design` also reads the client's org through its org reader.
 
 ## The review agents
 
@@ -54,8 +54,6 @@ Each runs twice at most per run. Claude Code and Cowork start these as separate 
 The click-by-click version is the Start here page on Start Motion (https://claude.ai/artifact/Fn4kRrn6xqKypshRUbjBBE#start).
 
 Personal Claude account: Customize, Plugins, Add marketplace, enter `avirabinovitch-1/kicksaw-start-motion`, then install **Kicksaw Project Start Motion**. Turn on **Sync automatically** so each weekly release reaches you without re-saving anything. One install covers chat, Cowork and Claude Code on the same account. You need read access to this repo; ask Avi.
-
-Uploading the `.plugin` file from a release also works, but does not update itself.
 
 ## How the plugin and the page stay in step
 
@@ -76,12 +74,14 @@ plugins/start-motion/                 the plugin
   skills/<command>/references/agents/  copies of the agents that skill starts, written by scripts/sync-agents.py
   skills/<command>/references/        method.md (what the stage is for, the bar, the page link) and other reference files
   skills/<command>/templates|brand|icons|scripts
-scripts/refresh-page-skills.py        writes the eight skill texts into a saved copy of the Start Motion page
+scripts/refresh-page-skills.py        writes the skill texts into a saved copy of the Start Motion page
 scripts/patch-page-work-in-claude.py  added the Work in Claude box to each stage (applied Oct 30, 2026; kept to rebuild the page)
 scripts/patch-page-start-here.py      added the Start here page and the new-client row (applied Oct 30, 2026; kept to rebuild the page)
 scripts/sync-agents.py                copies each agent and shared text into the skills that use them; --check fails on a stale copy
 scripts/edits_0_2_0.py                the Oct 30 reading-rule and handoff-optional edits, applied in place (the record of what changed and why)
-CHANGELOG.md                          what changed in each release
+scripts/release.py                    checks a release before it goes out, and stamps a new version everywhere it is written
+whats-new.json                        the change log people read: one plain entry per release, shown on the Start Motion page
+CHANGELOG.md                          build notes for each release, for whoever works on the plugin
 ```
 
 ## Standing rules every skill keeps
