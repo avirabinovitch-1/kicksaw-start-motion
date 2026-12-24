@@ -2,7 +2,7 @@
 
 ## 0.2.3 (2026-12-24): The design command describes Start Motion Build as it is now
 
-A draft, not merged. Avi (Dec 24): both plugins have to work well with each other. The design command still described the build plugin as it was before Nov 14.
+Avi (Dec 24): both plugins have to work well with each other. The design command still described the build plugin as it was before Nov 14.
 
 - `/start-motion:design`: the org reader runs in Cowork as well as Claude Code; the design links to the build design document (there is no build plan or design and build review page any more); the build is checked against its own build standards (there is no Salesforce quality reviewer).
 - `decisions.md`, the design content list and `drive-copies.md` name the build design document too.
