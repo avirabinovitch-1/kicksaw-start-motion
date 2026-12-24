@@ -35,7 +35,7 @@ Plain requests work too: "process today's Tog call", "make the kickoff deck for 
 
 Scope sign-off (stage 1.4) is a meeting; the readout skill carries its record.
 
-Build plan and build are a separate, private plugin, Start Motion Build (`kicksaw-start-motion-build`), installed only by the people Avi grants access. It runs in Claude Code against a sandbox and carries its own guardrails. With it installed, `/start-motion:design` also reads the client's org through its org reader.
+Planning the build, build design, build, testing and deploy are a separate, private plugin, Start Motion Build (`kicksaw-start-motion-build`), installed only by the people Avi grants access. It runs in Cowork or Claude Code against a sandbox, and reads the stories as `/start-motion:user-stories` writes them. With it installed, `/start-motion:design` also reads the client's org through its org reader.
 
 ## The review agents
 

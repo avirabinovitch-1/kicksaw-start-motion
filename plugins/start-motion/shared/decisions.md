@@ -112,7 +112,7 @@ Client calls appear in the picker so the SA can see them, marked "Client call ·
 - "Reopen" on a Clear row: it becomes an SA call; write its options and put it in the next picker, or in this run if the person is still here.
 - A changed decision is never edited: write a new row, set the old one to Superseded with Superseded by. Then update everything in Affects.
 - Approval, when sent: record it as the stage says (the design's status), never on Claude's own say. A build design is approved from its review page, with the message that page's Approve button hands back.
-- Rebuild the design and build review page from the updated log (Start Motion Build's `references/build-review.md`, "It follows the decisions") and republish it to the same link, once a build design exists.
+- Rebuild the build design document from the updated log (Start Motion Build's `references/build-design-doc.md`) and republish it to the same link, once a build design exists.
 - Then act on it in the same run: update the design section (remove the Open callout, fold the choice in), take the D-ID off the story's open question, mark the build tasks unblocked. Say in one line what changed because of it.
 
 ## How the agents use the log
