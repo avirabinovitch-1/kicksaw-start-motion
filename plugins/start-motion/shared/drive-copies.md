@@ -45,7 +45,7 @@ These two stay Claude links owned by the SC who runs discovery; they are not cop
 
 - Open it from the link in that note. If the note is missing, look in the client's Drive folder and the person's own artifacts for "[Client] Workflows" and "[Client] What We Heard".
 - If the link opens, use it. If it will not open because it was not shared with this person, or it cannot be found at all, say which one, name the SC who owns it (from the note), and ask the person to have the SC share it with them, or share all of the client's workflow diagrams if the person has none. Give them the exact link to ask about when there is one. Then carry on with everything that does not need it, and pick it up once they say it is shared.
-- Never rebuild a workflow or What we heard from memory, from the readout's copy of it or from transcripts in its place. The signed readout's PDF in Drive is the record of what the client signed, and a stage that only needs the signed workflows (build planning) may read them from that PDF and say so.
+- Never rebuild a workflow or What we heard from memory, from the readout's copy of it or from transcripts in its place. The signed readout's PDF in Drive is the record of what the client signed, and a stage that only needs the signed workflows (the build design) may read them from that PDF and say so.
 
 ## When Drive cannot be reached
 

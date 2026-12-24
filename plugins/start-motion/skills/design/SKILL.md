@@ -55,7 +55,7 @@ If the SOW, the requirements list or the workflows are missing, say which and st
 A design written from the requirements alone can name a new field where one already exists, or miss automation the new build will collide with. So when the client has an org, the design starts from what is in it.
 
 - Read a sandbox when there is one. A production org is read only when there is no sandbox to read and the person says so plainly in this conversation, naming the org ("yes, read Harborlight production"). Ask, and wait for that answer; "go ahead" to something else is not it. Hand the org reader the person's name with the confirmation. Reading changes nothing in the org, and it is still the client's live system.
-- Where the Start Motion Build plugin is installed and the session has a terminal with the Salesforce CLI signed in to the org and the client's repo on this computer (Claude Code), start its org reader: `start-motion-build:org-reader`. Hand it the client's name, the org's alias, the repo path, the SOW's countable limits (custom fields per object and the like) and the date of the last summary. It pulls the org's configuration into the repo on its own branch and writes `docs/org-summary.md`. It reads configuration only, never records, and changes nothing in the org.
+- Where the Start Motion Build plugin is installed and the session has a terminal with the Salesforce CLI signed in to the org and the client's repo on this computer (Cowork or Claude Code), start its org reader: `start-motion-build:org-reader`. Hand it the client's name, the org's alias, the repo path, the SOW's countable limits (custom fields per object and the like) and the date of the last summary. It pulls the org's configuration into the repo on its own branch and writes `docs/org-summary.md`. It reads configuration only, never records, and changes nothing in the org.
 - Save a copy of the summary to the client's Drive folder so the SC and PM can read it.
 - Without Start Motion Build, or in Claude chat with no terminal, the org cannot be read from here. Use the org summary or build log in the client's folder if there is one and say its date; if there is none, say the design is being drafted without a read of the org, and mark every object and field it names as "to check against the org".
 - Name existing objects, fields and picklist values exactly as the summary has them, and say plainly what is new. Where the design adds automation to an object that already has some, say how the two will work together.
@@ -122,7 +122,7 @@ Four parts, in this order:
 
 ## 3b. Design it simple and sound
 
-Every section is written to these. The design reviewer checks them, and so does the Salesforce quality reviewer when the design is built.
+Every section is written to these. The design reviewer checks them. When the design is built with Start Motion Build, its own build standards are checked as well.
 
 - **Only what the scope needs.** Every object, field, record type, status and automation in the design answers a requirement in scope. Nothing is added "for later"; a later phase designs its own.
 - **Standard before custom.** Use the standard object, field or feature when it does the job, and say which. A custom one needs its reason in the section.
@@ -132,7 +132,7 @@ Every section is written to these. The design reviewer checks them, and so does 
 - **Picklists over free text** for anything reported on, and a record type only where the process, the layout or the values really differ.
 - **One automation per object and event.** Where the org already has automation on the object, say how the new behavior joins it. Never a second flow beside the first without a reason.
 - **Access through permission sets,** as narrow as the requirement allows. Say what each kind of user can see and do, not only what exists.
-- **Nothing in the org is removed or replaced quietly.** When the design retires a field, a flow, a rule or a sharing setting, it says so in an Open or Dependency callout: what goes, what depends on it (from the org summary), what happens to the data it holds, and that a person carries out the removal. Agents never delete from an org.
+- **Nothing in the org is removed or replaced quietly.** When the design retires a field, a flow, a rule or a sharing setting, it says so in an Open or Dependency callout: what goes, what depends on it (from the org summary), what happens to the data it holds, and that a person carries out the removal. Agents never remove a field, a flow or anything else that is built from an org.
 - **Limits counted.** Where the SOW or the platform sets a limit, the design shows the count before and after.
 
 When the simplest sound design and what the client asked for pull apart, say so as a Recommendation with the reason and what would change it. Do not quietly design the heavier thing, and do not quietly drop what they asked for.
@@ -174,10 +174,10 @@ When the SA answers depends on the mode (section 1). In Build together, the stru
 - Numbered sections; tables over prose. The page builds the contents on the side.
 - API names in code style, for existing metadata and for new objects. Other new things get plain names. TBD as a small chip wherever a detail waits on something, with what it waits on.
 - The Solution map (3c) as its own section after the data model, as a table by object, with the epics in columns.
-- Once a build plan exists (Start Motion Build), a link at the top to its design and build review page, where the SA sees every component the design turns into.
+- Once a build design exists (Start Motion Build), a link at the top to its document, where the SA sees every component the design turns into.
 - A **Key decisions** section, built by the page from the decisions in the content file: each Decided row in a line the client can read (the decision, what was chosen, why, from the Chosen and Why columns), then the open ones with who decides each. Internal reasoning (effort, margin, anything about the relationship) stays on the Decisions tab.
 - Diagrams: draw flows in the document as numbered steps. When the SA draws a diagram by hand in Lucid, embed or link it and caption it. A diagram that also appears in the readout is identical in both.
-- Each capability section's flow names the workflow steps it carries out (W-IDs and step numbers from the workflow document), so the build plan can trace a task back to the client's process.
+- Each capability section's flow names the workflow steps it carries out (W-IDs and step numbers from the workflow document), so the build design can trace a task back to the client's process.
 - A change log at the end: one line per version.
 
 Save it as `references/drive-copies.md` sets out: the new version as HTML and its content file in the `Design` subfolder (and the PDF when the design goes Final or someone asks for one), the previous version moved to `Older versions`, then the Claude link republished from the same HTML. A run that changes the design always ends with a new version saved; a run that changes nothing saves nothing.
@@ -212,7 +212,7 @@ When asked ("get the [Client] design ready to share"), once the client has confi
 - Add the "What it means for [client]" table to each capability section, for every Salesforce term in it. Drafts leave these out.
 - Check the bar: every capability in scope has a section; the data model is complete; security is layer by layer; every recommendation has its reason; every term the client may not know is explained; nothing confidential about the relationship is in it.
 - Set the status to "Final", the version to v1.0, and list what the SC, PM and build lead should review before it goes to the client.
-- Save v1.0 to Drive with its PDF (the PDF is what goes to the client). When the client has a repo, also commit the same HTML as `docs/solution-design.html` on a branch for the SA to merge, with the version in the commit message: the build plan plans against that version.
+- Save v1.0 to Drive with its PDF (the PDF is what goes to the client). When the client has a repo, also commit the same HTML as `docs/solution-design.html` on a branch for the SA to merge, with the version in the commit message: the build design works from that version.
 - Any change after Final (a change order, a decision reversed during build) is v1.1 and up, saved the same way, and the change log says which stories and build tasks it touches.
 
 ## 7. Report back

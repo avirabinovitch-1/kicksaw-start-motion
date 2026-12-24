@@ -17,7 +17,7 @@ Where it lives: next to the design in the client's Drive folder, `Design` subfol
 | `architect` | The SA's name |
 | `date`, `version`, `status` | "Nov 11, 2026", "v0.1", and "Draft" or "Final" |
 | `approved` | Empty until the SA approves the draft; then "Steph McAllister, Nov 12, 2026" |
-| `review_link` | The design and build review page, once a build plan exists; otherwise empty |
+| `review_link` | The build design document, once one exists; otherwise empty |
 | `changed` | What this version changed because of the SA's answers, one plain line each. Empty on a first draft. The page shows it at the top |
 | `sections` | The sections, in order (below) |
 | `decisions` | The decisions, copied from the Decisions tab (below) |

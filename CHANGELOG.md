@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.3 (2026-12-24): The design command describes Start Motion Build as it is now
+
+Avi (Dec 24): both plugins have to work well with each other. The design command still described the build plugin as it was before Nov 14.
+
+- `/start-motion:design`: the org reader runs in Cowork as well as Claude Code; the design links to the build design document (there is no build plan or design and build review page any more); the build is checked against its own build standards (there is no Salesforce quality reviewer).
+- `decisions.md`, the design content list and `drive-copies.md` name the build design document too.
+- README: the current stages of the build plugin.
+- How stories and criteria are written is not changed. Start Motion Build 0.12.0 reads them as they are.
+
 ## 0.2.2 (2026-12-18): Overage line off the client's status report
 
 Brian Bepple flagged in the managed services methodology channel that the report told the client to "Raise any overage now, not at month end." That is guidance for the consultant, not text for the client.
