@@ -75,7 +75,7 @@ The built deck holds only the chosen slides; alternates are not carried as hidde
 
 - Kicksaw Brand Playbook colors only (tokens.json). Orange is the title rule plus at most one other thing per slide.
 - Titles are Inter Bold 72 with the orange rule; everything else is Source Sans 3. Nothing under 24px.
-- The logo is the brand file: `brand/logo-full-color.svg` on white, `brand/logo-inverse.svg` on navy, `brand/icon-mark.svg` for the mark. The topographic pattern is `brand/topo-white.png` (navy slides) and `brand/topo-navy.png` (white slides, 5% at most). The pattern files are in the Kicksaw Slides design system only; when they cannot be read, build without the pattern and say so.
+- The logo is the brand file: `brand/logo-full-color.svg` on white, `brand/logo-inverse.svg` on navy, `brand/icon-mark.svg` for the mark. The topographic pattern is `brand/topo-white.png` (navy slides) and `brand/topo-navy.png` (white slides, 5% at most). Both are in this skill's `brand/` folder.
 - Icons sit in round discs, one meaning per icon, never as bullet decoration.
 - Initials circles stand in for headshots until the deck library has them; a headshot replaces the circle at the same size.
 - Presenter names go in the speaker notes. No em dashes.

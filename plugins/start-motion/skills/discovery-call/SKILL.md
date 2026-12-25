@@ -29,6 +29,7 @@ Look before you ask. The client's name comes from the request; if it is missing,
 3. If the plan shows the call in the request already processed, say so. Never process a call twice.
 4. Read the open comments on the workflow document and the What we heard page (the artifact comments tool). If the SC left any since the last run, fold them in first ("Comments and edits from the SC" below), and say how many in the Start.
 5. Check for missed calls. List the client's calls in tl;dv since the last one on the Sessions and sources tab, up to the call in the request: the planned discovery sessions on the plan, and any other call with the client's people on it (match by the client's email domain, the client team in the note, and the session dates). Leave out internal Kicksaw calls. Any client call in that window that is not on Sessions and sources has not been processed. Processing goes in date order, oldest first, because a later call can change what an earlier one said.
+6. Check whether the stories are already in Jira. When any row on the User stories tab is In Jira, Jira is the record and this call belongs to `/start-motion:update-stories`. Say so in one line ("Tog's stories are in Jira, so I'll run this call through `/start-motion:update-stories`."), run that command on the same call, and write nothing to the requirements list. The one exception is when the SC says discovery is still running for part of the scope: then process the call here, leave every story that has a Jira key as it is on the sheet, and list what the call changes on those stories so `/start-motion:update-stories` can take them. When no story is in Jira yet, signed readout or not, process the call here.
 
 ## What to ask: one message
 
@@ -193,6 +194,7 @@ Every requirement gets its user story and acceptance criteria in the same pass t
 - **Updated after**: the S-ID of the last call that changed the story.
 
 **Keeping the stories current.** On every later call:
+- A story that already has a Jira key is never changed here, on the sheet or in Jira; its changes go through `/start-motion:update-stories` (Start, step 6).
 - A changed requirement changes its stories in the same pass. Later client statements override earlier ones: quote both in Source traceability, say which governs and from which call, and rewrite the affected criteria.
 - An answered open question comes off the story's Open questions and goes into its criteria; its References line says it was answered, where, and which criterion carries the answer. A new call or document the story now cites gets a References line.
 - A story the SC already reviewed that changes goes back to Draft, and the report says so.
@@ -243,7 +245,7 @@ Either way, end with one line naming what comes next: the day before the next se
 After the report, write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
 
 ```
-Run log · start-motion:discovery-call (v0.2.0) · discovery · <client> · <date>
+Run log · start-motion:discovery-call (v0.2.4) · discovery · <client> · <date>
 Ran by: <the name of the person running it, if the session says; otherwise leave it for them>
 Corrected: <what the person corrected during the run, in one to three plain sentences: an output they rewrote, a change they reversed and why, an assumption that was wrong. "Nothing" if nothing.>
 Had to ask for: <anything you had to ask for that you should have found on your own (a folder, a link, a name already in a note). "Nothing" if nothing.>

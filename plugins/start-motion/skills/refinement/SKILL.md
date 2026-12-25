@@ -1,6 +1,6 @@
 ---
 name: refinement
-description: Start Motion stage 3 (/start-motion:refinement). Prepares and folds in Kicksaw refinement sessions with a client's product owner. Lets the SC pick the stories for an upcoming session by sprint, by epic or one by one, works up each open question with what we know and Kicksaw's proposal, and builds the refinement deck from the finished slides in the same run, with no stop in between (each story with its questions, a detail slide where a question needs a picture, the acceptance criteria to confirm, and where we landed). The SC gets a briefing in the chat first, on how to run the call and what each story needs, then the draft deck to look over and change before it goes to the client. After the call, /start-motion:update-stories folds the product owner's answers into the stories in Jira from the recording. Use whenever someone says "prep refinement for [client]", "build the refinement deck", "which stories should we refine", "get me ready for the [client] refinement call". Folding in a refinement call afterwards is /start-motion:update-stories.
+description: Start Motion stage 3 (/start-motion:refinement). Prepares a Kicksaw refinement session with a client's product owner. The SC picks the stories by sprint, by epic or one by one; the command works up each open question with what we know and Kicksaw's proposal, briefs the SC in the chat on how to run the call, and builds the refinement deck in the same run for the SC to look over before it goes to the client. Folding in the call afterwards is /start-motion:update-stories. Use whenever someone says "prep refinement for [client]", "build the refinement deck", "which stories should we refine" or "get me ready for the [client] refinement call".
 ---
 
 # Kicksaw refinement
@@ -210,7 +210,7 @@ End with one line naming what comes next: after a prep, the same day after the c
 After a prep, once the SC has said the deck is ready (never in the reply that carries the draft deck), write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
 
 ```
-Run log · start-motion:refinement (v0.2.0) · refinement · <client> · <date>
+Run log · start-motion:refinement (v0.2.4) · refinement · <client> · <date>
 Ran by: <the name of the person running it, if the session says; otherwise leave it for them>
 Corrected: <what the person corrected during the run, in one to three plain sentences: a proposal they rewrote, stories they swapped, an assumption that was wrong. "Nothing" if nothing.>
 Had to ask for: <anything you had to ask for that you should have found on your own (a project key, a link, a name already in a note). "Nothing" if nothing.>

@@ -87,7 +87,7 @@ The slide and the Decisions tab of the client's requirements list always say the
 
 ## After the client answers
 
-The pick is recorded the same day, by whichever skill processes the call (`/start-motion:discovery-call`, or `/start-motion:refinement` folding in a session), or by `/start-motion:decision` when the answer came by email or Slack:
+The pick is recorded the same day, by whichever skill processes the call (`/start-motion:discovery-call` during discovery; `/start-motion:update-stories` once the stories are in Jira, for a refinement call and any later call, email or Slack message), or by `/start-motion:decision` at any time ("record [Client]'s decision on [the decision]"). Either one works, and they record the same thing:
 
 - The row on the Decisions tab: Chosen, Why in the client's words, Decided by the client's speaker, Date, Source with the call and timestamp (or the email or thread), Status Decided. The Open items question closes with it.
 - The stories the pick changes are updated in Jira, as a refinement answer is: a dated block in the Description with the client's quote and what it changed.

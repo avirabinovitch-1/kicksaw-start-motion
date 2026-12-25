@@ -199,16 +199,23 @@ __CORE__
   const fri=d=>{const x=mon(d);x.setDate(x.getDate()+4);return x};
   const fresh=()=>{const o={weekOf:toIso(mon(new Date())),asOf:toIso(fri(new Date()))};LIST_ORDER.forEach(L=>o[L]=[]);return Object.assign(o,JSON.parse(JSON.stringify(pre.values||{})))};
   let v=fresh();
-  try{const s=store&&JSON.parse(store.getItem(KEY)||'null');if(s&&typeof s==='object'){META.forEach(f=>{if(f.id in s)v[f.id]=s[f.id]});LIST_ORDER.forEach(L=>{if(Array.isArray(s[L]))v[L]=s[L]})}}catch(e){}
+  const clone=x=>x===undefined?x:JSON.parse(JSON.stringify(x)),v0=clone(v),IDS=META.map(f=>f.id).concat(LIST_ORDER);
+  const NAME=id=>LISTS[id]?LISTS[id].t:MFIELD[id].l,FIT=(id,x)=>LISTS[id]?(Array.isArray(x)?clone(x):v[id]):x;
+  /* v0 is what this publish filled in. Saved edits carry the values they were made on (base): a field whose filled value has changed since was corrected in the chat, so the new value shows; every other field keeps the saved edit. */
+  const same=(a,b)=>JSON.stringify(a??'')===JSON.stringify(b??'');
+  let replaced=[],moved=false;
+  function takeSaved(s,b,seen){replaced=[];moved=false;IDS.forEach(id=>{if(!(id in s))return;if(seen&&!same(v[id],seen[id]))return;
+    if(b&&id in pre.values&&!same(v0[id],b[id])){if(!same(s[id],v0[id]))moved=true;if(!same(s[id],v0[id])&&!same(s[id],b[id]))replaced.push(NAME(id));v[id]=clone(v0[id]);return}v[id]=FIT(id,s[id])})}
+  try{const s=store&&JSON.parse(store.getItem(KEY)||'null');if(s&&typeof s==='object')takeSaved(s,s.__base)}catch(e){}
   const msg=t=>{$('#msg').textContent=t;clearTimeout(msg.t);if(t)msg.t=setTimeout(()=>$('#msg').textContent='',6000)};
   const DOC='drafts/'+String(pre.values.weekOf||'week').replace(/[^0-9A-Za-z-]/g,'_');
 
   /* Saved edits: kept on the page itself (db) so they last, reach other devices and the PDF Claude makes; this browser's copy is the fallback. */
-  let pdb=null,pdbReady=false,pdbT=null;
+  let pdb=null,pdbReady=false,pdbT=null,dirty=false;
   const svs=t=>{const e=$('#sv');if(e)e.textContent=t};
-  function dbWrite(){if(!pdb||!pdbReady)return;clearTimeout(pdbT);svs('Saving…');pdbT=setTimeout(async()=>{try{await pdb.doc(DOC).set({values:JSON.parse(JSON.stringify(v)),savedAt:new Date().toISOString()});svs('Edits saved')}catch(e){svs('Edits not saved to the page; they stay in this browser')}},700)}
-  function applySaved(s){META.forEach(f=>{if(f.id in s)v[f.id]=s[f.id]});LIST_ORDER.forEach(L=>{if(Array.isArray(s[L]))v[L]=s[L]});META.forEach(f=>{const e=$('#f-'+f.id);if(e)e.value=v[f.id]||''});LIST_ORDER.forEach(drawList);sync()}
-  const save=()=>{try{store&&store.setItem(KEY,JSON.stringify(v))}catch(e){}dbWrite()};
+  function dbWrite(){if(!pdb||!pdbReady)return;clearTimeout(pdbT);svs('Saving…');pdbT=setTimeout(async()=>{try{await pdb.doc(DOC).set({values:clone(v),base:v0,savedAt:new Date().toISOString()});svs('Edits saved')}catch(e){svs('Edits not saved to the page; they stay in this browser')}},700)}
+  function applySaved(s,b,seen){takeSaved(s,b,seen);META.forEach(f=>{const e=$('#f-'+f.id);if(e)e.value=v[f.id]||''});LIST_ORDER.forEach(drawList);sync()}
+  const save=()=>{dirty=true;try{store&&store.setItem(KEY,JSON.stringify(Object.assign({},v,{__base:v0})))}catch(e){}dbWrite()};
   $('#mk').innerHTML=logoSvg('#FFFFFF',26);
 
   /* ----- form: single fields ----- */
@@ -276,12 +283,20 @@ __CORE__
     b.dataset.arm=1;b.textContent='Click again to clear';setTimeout(()=>{delete b.dataset.arm;b.textContent='Reset'},3500)});
 
 
-  (async()=>{let c=null;try{c=(window.claude&&typeof window.claude.use==='function')?await window.claude.use('db'):null}catch(e){}
-    if(!c){svs('Edits stay in this browser');return}
-    pdb=c;const tm=setTimeout(()=>{if(!pdbReady)svs('Edits stay in this browser')},10000);
-    try{const snap=await pdb.doc(DOC).get();clearTimeout(tm);const s=snap.exists?(snap.data()||{}):null;
-      if(s&&s.values){applySaved(s.values);svs('Saved edits loaded')}else svs('Edits save to this page');pdbReady=true}
-    catch(e){clearTimeout(tm);pdb=null;svs('Edits stay in this browser')}})();
+  /* The fields stay locked until the saved edits are in (10 seconds at most), so nothing typed is overwritten by an older copy. */
+  const lock=on=>{[form,document.querySelector('.acts')].forEach(e=>{if(e)e.inert=on});form.style.opacity=on?'.55':''};
+  (async()=>{if(!(window.claude&&typeof window.claude.use==='function')){svs('Edits stay in this browser');return}
+    lock(true);svs('Loading saved edits…');const seen=clone(v);
+    const tm=setTimeout(()=>{lock(false);if(!pdbReady)svs('Edits stay in this browser')},10000);
+    let c=null;try{c=await window.claude.use('db')}catch(e){}
+    if(!c){clearTimeout(tm);lock(false);svs('Edits stay in this browser');return}
+    pdb=c;
+    try{const snap=await pdb.doc(DOC).get();const s=snap.exists?(snap.data()||{}):null;
+      if(s&&s.values){applySaved(s.values,s.base,seen);svs('Saved edits loaded')}else svs('Edits save to this page');
+      if(replaced.length)msg('Updated in the chat since your last edit: '+replaced.join(', ')+'.');
+      pdbReady=true;if(dirty||moved)dbWrite()}
+    catch(e){pdb=null;svs('Edits stay in this browser')}
+    clearTimeout(tm);lock(false)})();
   /* ----- PDF ----- */
   let dlP=null;try{dlP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads'):null}catch(e){}
   const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error(src));document.head.appendChild(s)});

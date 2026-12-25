@@ -11,7 +11,7 @@ The readout is a page built from a template, the same way the workflow document 
 
 The readout is a client record, so it does not live only in the SC's Claude Project. Every build that changes it also saves the content file, the page's HTML and a PDF to the client's Drive folder (`Readout` subfolder) as a new version, with the previous one moved to `Older versions`, as `references/drive-copies.md` sets out. The project copy is the one the SC's runs work from; the Drive copy is the one anyone else picks the readout up from.
 
-Reference examples: the Fred Hutch CIS Solution Readout (https://claude.ai/artifact/1zGR6YS43gd5uF9fuaaQHH) and its deck (https://claude.ai/artifact/HBeWJkdv6Q2UFQPE7agzvL); the Crossroads readout deck (https://claude.ai/artifact/3EBpjRHritAxrDaDD75qqo) for a future-state-only readout with a dated timeline. Match their depth and tone, not their content. The template preview shows the finished shape: https://claude.ai/artifact/GNshsM2ysqE2gvEqQASbGa.
+Reference examples: the Fred Hutch CIS Solution Readout (https://claude.ai/artifact/1zGR6YS43gd5uF9fuaaQHH) and its deck (https://claude.ai/artifact/HBeWJkdv6Q2UFQPE7agzvL). Match their depth and tone, not their content. The template preview shows the finished shape: https://claude.ai/artifact/GNshsM2ysqE2gvEqQASbGa.
 
 ## Start: where the readout stands
 
@@ -239,7 +239,7 @@ End with one line naming what comes next, by move:
 After the report, write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
 
 ```
-Run log · start-motion:readout (v0.2.0) · readout · <client> · <date>
+Run log · start-motion:readout (v0.2.4) · readout · <client> · <date>
 Ran by: <the name of the person running it, if the session says; otherwise leave it for them>
 Corrected: <what the person corrected during the run, in one to three plain sentences: an output they rewrote, a proposal they rejected and why, an assumption that was wrong. "Nothing" if nothing.>
 Had to ask for: <anything you had to ask for that you should have found on your own (a folder, a link, a name already in a note). "Nothing" if nothing.>

@@ -9,7 +9,7 @@ One request is enough: "Make the kickoff deck for [Client]." Find what you can, 
 
 Every slide is copied from a finished template and only its content changes. Some slides have a standard layout (A) and an alternate (B). The standard deck, with every optional slide and alternate, is the Kicksaw Kickoff Deck Library, shown for Tidewell Solar, a fictional client: https://claude.ai/artifact/4B4KAmSGX7FNz9VFfLpcxb
 
-Where the templates live: this skill's folder carries `templates/kickoff/` (every slide as a finished file), `templates/kickoff-manifest.json`, `icons/` (the white glyphs), `brand/` (the logo files and the icon mark), `references/kickoff-templates.md` (how a deck is built from the templates, when to use each one, its limits, the swap rule and the icon list), and `tokens.json` and `design-system.json` (the Kicksaw Slides design system's tokens). The Kicksaw Slides design system (https://claude.ai/artifact/5cQutE6Y2Vo5Tqja2i1QyH) holds the master copy; the plugin's files are what you build from. The topographic pattern files (`brand/topo-white.png`, `brand/topo-navy.png`) are in the design system only; when they cannot be read, build without the pattern and say so in the report. If the templates cannot be opened at all, say so and stop before building: a deck drawn without the templates is not the standard.
+Where the templates live: this skill's folder carries `templates/kickoff/` (every slide as a finished file), `templates/kickoff-manifest.json`, `icons/` (the white glyphs), `brand/` (the logo files and the icon mark), `references/kickoff-templates.md` (how a deck is built from the templates, when to use each one, its limits, the swap rule and the icon list), and `tokens.json` and `design-system.json` (the Kicksaw Slides design system's tokens). The Kicksaw Slides design system (https://claude.ai/artifact/5cQutE6Y2Vo5Tqja2i1QyH) holds the master copy; the plugin's files are what you build from. The topographic pattern files (`brand/topo-white.png` for navy slides, `brand/topo-navy.png` for white ones) are in `brand/` too; upload the ones the chosen slides use. If the templates cannot be opened at all, say so and stop before building: a deck drawn without the templates is not the standard.
 
 ## 0. Start: where the client stands
 
@@ -247,7 +247,7 @@ Read the notes together with the picks. The notes add detail to the slide: a cha
 After the report, write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
 
 ```
-Run log · start-motion:kickoff (v0.2.0) · kickoff · <client> · <date>
+Run log · start-motion:kickoff (v0.2.4) · kickoff · <client> · <date>
 Ran by: <the name of the person running it, if the session says; otherwise leave it for them>
 Corrected: <what the person corrected during the run, in one to three plain sentences: an output they rewrote, a proposal they rejected and why, an assumption that was wrong. "Nothing" if nothing.>
 Had to ask for: <anything you had to ask for that you should have found on your own (a folder, a link, a name already in a note). "Nothing" if nothing.>
