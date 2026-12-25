@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.2.4 (2026-12-25): Saved edits hold on the charter and status report, later calls go to Jira, and the Dec 23 fixes
+
+From the Dec 25 review of the plugin. The Dec 23 fixes were written as 0.2.3 on their own branch and never merged; they ship here.
+
+- Charter and status report pages: two ways an edit could be lost are fixed (Brian Bepple reported edits not showing on Dec 18; these may be the cause, he has not confirmed it).
+  - The fields stay locked until the saved edits have loaded. Before, anything typed in the first moments was overwritten by the older saved copy, or shown on the page and never saved.
+  - A value corrected in the chat now shows when the same week or version is published again. Before, the older saved edits hid it. Fields that were not corrected keep the consultant's edits, and the page names what the correction replaced.
+  - `/status-report` and `/charter` read the saved edits before they publish the same week or version again, and start from them.
+- `/discovery-call`: once stories are in Jira, a call goes to `/update-stories`. If the SC says discovery is still running, the call goes into the discovery documents and any story with a Jira key is left to `/update-stories`.
+- `/kickoff`: the two topographic pattern files ship with the plugin. They were only in the Kicksaw Slides design system, which most people cannot open, so their decks were built without the pattern.
+- `/design` and `/readout`: three example links that no longer open are gone. `/design` points at the Harborlight example that ships with it.
+- Descriptions: `decision`, `update-stories`, `user-stories`, `status-report` and `refinement` were over the 1,024 character limit and were cut off in the command list, losing the plain requests at the end. All five are shortened and keep every request phrase. Three descriptions with a colon in them (`decision`, `design`, `user-stories`) are quoted, so tools other than Claude can read them.
+- `user-stories` said in three places that `/refinement` folds in a refinement call. It is `/update-stories` (since 0.1.11). The story reviewer's description names `/update-stories` as one of its callers.
+- `new-client`: the Project instructions line lists every command (Core gains refinement, update-stories and decision; Managed Services gains update-stories).
+- `decision` writes a run-log row like every other command.
+- Status report: a missing hours figure shows a hyphen, not an em dash, on the client's report and on the review card. Recorded in `ms-builders.json` as a difference from James's builder.
+- Listing: "the seven delivery stages" is "the delivery stages". README: the `.plugin` file line is gone (there are no release files), and the layout lists the two new files.
+- New `scripts/release.py`: eight checks (descriptions, versions, commands, copies, cards, builds, dashes, whats-new) and `--set <version>` to stamp the version into plugin.json, marketplace.json and every run-log row.
+- New `whats-new.json`: the change log people read, one plain entry per release back to 0.1.0. Not yet shown anywhere; the Start Motion page tab comes next.
+- A client's pick after discovery (Avi, Dec 23: either command, both should work). `/update-stories` closes the row on the Decisions tab when the client makes a pick on a logged decision, on a refinement call or any later call, email or Slack message. It is the one write that command makes to the requirements list. `/decision` records a pick at any time, however it came. `shared/decision-slide.md`, `decision` and the `update-stories` method file say the same.
+
 ## 0.2.3 (2026-12-24): The design command describes Start Motion Build as it is now
 
 Avi (Dec 24): both plugins have to work well with each other. The design command still described the build plugin as it was before Nov 14.

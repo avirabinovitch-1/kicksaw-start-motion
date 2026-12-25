@@ -55,8 +55,6 @@ The click-by-click version is the Start here page on Start Motion (https://claud
 
 Personal Claude account: Customize, Plugins, Add marketplace, enter `avirabinovitch-1/kicksaw-start-motion`, then install **Kicksaw Project Start Motion**. Turn on **Sync automatically** so each weekly release reaches you without re-saving anything. One install covers chat, Cowork and Claude Code on the same account. You need read access to this repo; ask Avi.
 
-Uploading the `.plugin` file from a release also works, but does not update itself.
-
 ## How the plugin and the page stay in step
 
 - This repo is the home of the skill text (since Oct 30, 2026; the first build was taken from the page's embedded texts with `scripts/build-skills-from-page.py`, which is kept for the record and is no longer the source). Fixes land here during the week and go out together as one release on Mondays, with one list of what changed, so a skill does not change under anyone mid-client-week.
@@ -76,12 +74,14 @@ plugins/start-motion/                 the plugin
   skills/<command>/references/agents/  copies of the agents that skill starts, written by scripts/sync-agents.py
   skills/<command>/references/        method.md (what the stage is for, the bar, the page link) and other reference files
   skills/<command>/templates|brand|icons|scripts
-scripts/refresh-page-skills.py        writes the eight skill texts into a saved copy of the Start Motion page
+scripts/refresh-page-skills.py        writes the skill texts into a saved copy of the Start Motion page
 scripts/patch-page-work-in-claude.py  added the Work in Claude box to each stage (applied Oct 30, 2026; kept to rebuild the page)
 scripts/patch-page-start-here.py      added the Start here page and the new-client row (applied Oct 30, 2026; kept to rebuild the page)
 scripts/sync-agents.py                copies each agent and shared text into the skills that use them; --check fails on a stale copy
 scripts/edits_0_2_0.py                the Oct 30 reading-rule and handoff-optional edits, applied in place (the record of what changed and why)
-CHANGELOG.md                          what changed in each release
+scripts/release.py                    checks a release before it goes out, and stamps a new version everywhere it is written
+whats-new.json                        the change log people read: one plain entry per release, shown on the Start Motion page
+CHANGELOG.md                          build notes for each release, for whoever works on the plugin
 ```
 
 ## Standing rules every skill keeps

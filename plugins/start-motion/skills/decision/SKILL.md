@@ -1,6 +1,6 @@
 ---
 name: decision
-description: Start Motion, any stage (/start-motion:decision). Builds a client decision slide for a Kicksaw project, any time a client has a choice to make. Opens with a card that tells the SC what to explain (the decision, the options, what we recommend and why, the trade-offs, who decides), sorts what they say into the slide, checks it against the calls, the stories, the design and the org, raises another real option when it sees one, and shows it back on a review card where the SC fixes anything, chooses whether level of effort is shown and picks the slide layout. Then builds the slide from the finished decision slides (the recommendation first on the left, a picture on every option, levels as Low, Medium or High), on its own or added to a deck that already exists, and logs the decision on the Decisions tab. After the client answers, records the pick. Use whenever someone says "make a decision slide for [client]", "the client needs to decide between", "put the options in front of [client]", "options and a recommendation for [client]", "add a decision slide to this deck" or "record [client]'s decision on".
+description: "Start Motion, any stage (/start-motion:decision). Builds a client decision slide for a Kicksaw project, any time a client has a choice to make: the options, what Kicksaw recommends, why, and the trade-offs. The SC explains the decision on a card, checks it on a review card and picks the slide layout; the slide is built on its own or added to a deck that already exists, and the decision is logged on the Decisions tab. After the client answers, records the pick. Use whenever someone says \"make a decision slide for [client]\", \"the client needs to decide between\", \"put the options in front of [client]\", \"options and a recommendation for [client]\", \"add a decision slide to this deck\" or \"record [client]'s decision on\"."
 ---
 
 # Kicksaw client decisions
@@ -120,11 +120,27 @@ To change the slide afterwards, the SC asks in plain words ("make B the recommen
 
 ## 5. Record the answer
 
-When the answer came on a call, the skill that processes the call records it (`/start-motion:discovery-call`, or `/start-motion:refinement` folding in a session), and there is nothing to do here. When it came another way, and the SC says "record [Client]'s decision on [the decision]":
+When the answer came on a call another skill has processed (`/start-motion:discovery-call` during discovery, `/start-motion:update-stories` after it), that skill has already recorded it; check the row on the Decisions tab, and if it is closed there is nothing to do here. Otherwise, whenever the SC says "record [Client]'s decision on [the decision]", however the answer came:
 
 - Ask for the client's words and where they came from (the email, the Slack thread, who said it and when) if the request does not carry them. Never record a pick on the SC's summary alone when the client's own words can be had.
 - Follow "After the client answers" in the reference: close the row and the Open items question, update the stories the pick changes in Jira and show the SC each change before it is saved, and tell the PM when the pick changes scope or the timeline.
 - Say in two lines what changed because of it.
+
+## Log the run
+
+After the handover, write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
+
+```
+Run log · start-motion:decision (v0.2.4) · decision · <client> · <date>
+Ran by: <the name of the person running it, if the session says; otherwise leave it for them>
+Corrected: <what the person corrected during the run, in one to three plain sentences: a line they rewrote, an option they added or dropped, a recommendation they changed. "Nothing" if nothing.>
+Had to ask for: <anything you had to ask for that you should have found on your own. "Nothing" if nothing.>
+Restarted: <No, or Yes and why>
+Output: <the link to the slide or the deck it went into>
+Notes: <anything else worth a sentence about how the run went, or nothing>
+```
+
+Nothing about the run depends on this; a run is never blocked by its log.
 
 ## Rules
 

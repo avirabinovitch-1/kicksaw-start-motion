@@ -172,15 +172,22 @@ __CORE__
   const today=toIso(new Date());const TIMES=['7am','7:30am','8am','8:30am','9am','9:30am','10am','11am','12pm','1pm','2pm','3pm','4pm','4:30pm','5pm','5:30pm','6pm','7pm','8pm'];const ZONES=['ET','CT','MT','PT','AT','GMT','CET','IST','AEST'];
   const base={};FIELDS.forEach(f=>{base[f.id]=normalize(f,pre.values[f.id]??f.def??(f.id==='date'?today:''))});
   let v={...base};
-  try{const s=store&&JSON.parse(store.getItem(KEY)||'null');if(s){FIELDS.forEach(f=>{if(f.id in s)v[f.id]=normalize(f,s[f.id])});if(s.__checks)v.__checks=s.__checks}}catch(e){}
+  const clone=x=>x===undefined?x:JSON.parse(JSON.stringify(x)),v0=clone(base),IDS=FIELDS.map(f=>f.id);
+  const NAME=id=>FIELDS.find(f=>f.id===id).l,FIT=(id,x)=>normalize(FIELDS.find(f=>f.id===id),x);
+  /* v0 is what this publish filled in. Saved edits carry the values they were made on (base): a field whose filled value has changed since was corrected in the chat, so the new value shows; every other field keeps the saved edit. */
+  const same=(a,b)=>JSON.stringify(a??'')===JSON.stringify(b??'');
+  let replaced=[],moved=false;
+  function takeSaved(s,b,seen){replaced=[];moved=false;IDS.forEach(id=>{if(!(id in s))return;if(seen&&!same(v[id],seen[id]))return;
+    if(b&&id in pre.values&&!same(v0[id],b[id])){if(!same(s[id],v0[id]))moved=true;if(!same(s[id],v0[id])&&!same(s[id],b[id]))replaced.push(NAME(id));v[id]=clone(v0[id]);return}v[id]=FIT(id,s[id])})}
+  try{const s=store&&JSON.parse(store.getItem(KEY)||'null');if(s){takeSaved(s,s.__base);if(s.__checks)v.__checks=s.__checks}}catch(e){}
   const msg=t=>{$('#msg').textContent=t;clearTimeout(msg.t);if(t)msg.t=setTimeout(()=>$('#msg').textContent='',6000)};
   const DOC='drafts/v'+String(pre.values.version||'1').replace(/[^0-9A-Za-z]/g,'_');
 
   /* Saved edits: kept on the page itself (db) so they last, reach other devices and the PDF Claude makes; this browser's copy is the fallback. */
-  let pdb=null,pdbReady=false,pdbT=null;
+  let pdb=null,pdbReady=false,pdbT=null,dirty=false;
   const svs=t=>{const e=$('#sv');if(e)e.textContent=t};
-  function dbWrite(){if(!pdb||!pdbReady)return;clearTimeout(pdbT);svs('Saving…');pdbT=setTimeout(async()=>{try{await pdb.doc(DOC).set({values:JSON.parse(JSON.stringify(v)),savedAt:new Date().toISOString()});svs('Edits saved')}catch(e){svs('Edits not saved to the page; they stay in this browser')}},700)}
-  function applySaved(s){FIELDS.forEach(f=>{if(f.id in s)v[f.id]=normalize(f,s[f.id])});if(s.__checks)v.__checks=s.__checks;FIELDS.forEach(setCtl);sync()}
+  function dbWrite(){if(!pdb||!pdbReady)return;clearTimeout(pdbT);svs('Saving…');pdbT=setTimeout(async()=>{try{await pdb.doc(DOC).set({values:clone(v),base:v0,savedAt:new Date().toISOString()});svs('Edits saved')}catch(e){svs('Edits not saved to the page; they stay in this browser')}},700)}
+  function applySaved(s,b,seen){takeSaved(s,b,seen);if(s.__checks)v.__checks=Object.assign({},s.__checks,v.__checks||{});FIELDS.forEach(setCtl);sync()}
 
   $('#mk').innerHTML=logoSvg('#FFFFFF',26);
   /* form */
@@ -224,7 +231,7 @@ __CORE__
     el.addEventListener('blur',()=>{const n=normalize(f,el.value);if(n!==el.value&&f.t!=='money'){el.value=n;v[f.id]=n;save();sync()}})});
   form.addEventListener('click',e=>{const b=e.target.closest('[data-revert]');if(!b)return;const id=b.dataset.revert;v[id]=base[id];setCtl(FMAP[id]);save();sync()});
 
-  function save(){try{store&&store.setItem(KEY,JSON.stringify(v))}catch(e){}dbWrite()}
+  function save(){dirty=true;try{store&&store.setItem(KEY,JSON.stringify(Object.assign({},v,{__base:v0})))}catch(e){}dbWrite()}
   function blanks(){const used=usedFields(v);return FIELDS.filter(f=>used.has(f.id)&&!f.opt&&!String(v[f.id]||'').trim())}
   function sync(){
     $('#paper').innerHTML=renderHtml(v);
@@ -253,12 +260,20 @@ __CORE__
     $('#b-reset').dataset.arm=1;$('#b-reset').textContent='Click again to reset';setTimeout(()=>{delete $('#b-reset').dataset.arm;$('#b-reset').textContent='Reset'},3500)});
 
 
-  (async()=>{let c=null;try{c=(window.claude&&typeof window.claude.use==='function')?await window.claude.use('db'):null}catch(e){}
-    if(!c){svs('Edits stay in this browser');return}
-    pdb=c;const tm=setTimeout(()=>{if(!pdbReady)svs('Edits stay in this browser')},10000);
-    try{const snap=await pdb.doc(DOC).get();clearTimeout(tm);const s=snap.exists?(snap.data()||{}):null;
-      if(s&&s.values){applySaved(s.values);svs('Saved edits loaded')}else svs('Edits save to this page');pdbReady=true}
-    catch(e){clearTimeout(tm);pdb=null;svs('Edits stay in this browser')}})();
+  /* The fields stay locked until the saved edits are in (10 seconds at most), so nothing typed is overwritten by an older copy. */
+  const lock=on=>{[form,document.querySelector('.acts')].forEach(e=>{if(e)e.inert=on});form.style.opacity=on?'.55':''};
+  (async()=>{if(!(window.claude&&typeof window.claude.use==='function')){svs('Edits stay in this browser');return}
+    lock(true);svs('Loading saved edits…');const seen=clone(v);
+    const tm=setTimeout(()=>{lock(false);if(!pdbReady)svs('Edits stay in this browser')},10000);
+    let c=null;try{c=await window.claude.use('db')}catch(e){}
+    if(!c){clearTimeout(tm);lock(false);svs('Edits stay in this browser');return}
+    pdb=c;
+    try{const snap=await pdb.doc(DOC).get();const s=snap.exists?(snap.data()||{}):null;
+      if(s&&s.values){applySaved(s.values,s.base,seen);svs('Saved edits loaded')}else svs('Edits save to this page');
+      if(replaced.length)msg('Updated in the chat since your last edit: '+replaced.join(', ')+'.');
+      pdbReady=true;if(dirty||moved)dbWrite()}
+    catch(e){pdb=null;svs('Edits stay in this browser')}
+    clearTimeout(tm);lock(false)})();
   /* PDF */
   let dlP=null;try{dlP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads'):null}catch(e){}
   const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error(src));document.head.appendChild(s)});

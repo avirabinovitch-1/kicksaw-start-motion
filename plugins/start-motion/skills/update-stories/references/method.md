@@ -2,7 +2,7 @@
 
 Once the stories are in Jira, the client keeps talking: on refinement calls, on check-ins, in email and in Slack. Every time they say something that changes what we build, the story has to change with it, with their words on it, so the architect builds the right thing and the tester tests the right thing. A new ask becomes a new story. A point that is not settled goes on the story as a question for the client, so nothing that was said is lost between the call and the build.
 
-After discovery, Jira is the record. The requirements list sheet is not updated from here on.
+After discovery, Jira is the record. The requirements list sheet is not updated from here on, except that a decision the client answers is closed on its Decisions tab.
 
 ## Calls the SC makes on each update
 

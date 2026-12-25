@@ -1,6 +1,6 @@
 ---
 name: user-stories
-description: Start Motion stage 2.2 (/start-motion:user-stories). Finishes, splits and pushes Kicksaw user stories and acceptance criteria from a signed scope, carrying the client's own words from the call transcripts into every story. Starts from the stories the discovery call skill already drafted on the requirements list's User stories tab, checks them against the signed solution readout and the tl;dv transcripts, proposes the epics, then works the way the SC picks: Work together (one story at a time, each approved before it goes to Jira) or Run with it (the whole backlog created in Jira as a first draft, with a review list of the stories that need the SC). Creates the stories in the client's Jira project either way. Refinement sessions with the product owner are run with /start-motion:refinement. Once the stories are in Jira, anything new from the client (a call, an email, a Slack message) goes through /start-motion:update-stories, not this command. Use whenever someone says "write the stories for [client]", "build the backlog", "push the stories", "draft AC" or "split this story".
+description: "Start Motion stage 2.2 (/start-motion:user-stories). Finishes, splits and pushes Kicksaw user stories and acceptance criteria from a signed scope, with the client's own words from the call transcripts in every story. Starts from the stories the discovery call skill drafted on the requirements list, checks them against the signed readout, proposes the epics, then works the way the SC picks: Work together (one story at a time) or Run with it (the whole backlog created in Jira as a first draft, with a review list). Refinement prep is /start-motion:refinement; once the stories are in Jira, anything new from the client goes through /start-motion:update-stories. Use whenever someone says \"write the stories for [client]\", \"build the backlog\", \"push the stories\", \"draft AC\" or \"split this story\"."
 ---
 
 # Kicksaw user stories
@@ -132,7 +132,7 @@ In order:
 1. The business situation and what this story does about it. Two to five sentences, written in the client's vocabulary: their names for the records, the teams and the steps, as heard on the calls, not Salesforce names. Say which neighboring stories hold the boundaries ("assigning the lead is E1.2").
 2. Short bolded explainer subsections where a concept needs unpacking ("**How territories are set:** ...", "**Why the match runs first:** ..."). Only when the AC would not make sense without them.
 3. **Source traceability:** the quotes that drive the story, pulled and cited as "The client's words" says. Each on its own line.
-4. **Refined on [date]:** one block per refinement session that changed the story, added by `/start-motion:refinement`. Nothing here before refinement.
+4. **Refined on [date]:** one block per refinement session that changed the story, added by `/start-motion:update-stories` when it folds in the call. Nothing here before refinement.
 5. Footer lines, each on its own line:
    - `Source: Solution readout v{n} (signed {date}), section 8 W-01 Lead intake, steps 2 to 4; section 5 "Lead capture" row. Calls: S-04 Discovery 3: Lead routing (Oct 7 2026), S-06 Discovery 5: Conversion (Oct 14 2026)`. The readout is the shared source the client signed; the calls are where the words came from.
    - `Supersedes: {key}` when this story replaces an earlier one, with one line on what changed.
@@ -199,7 +199,7 @@ The first pass is the whole signed scope in Jira, gaps and all. Discovery never 
 
 ## 4. Refinement
 
-Refinement with the client's product owner has its own command. Before each session, `/start-motion:refinement` lets the SC pick the stories, builds the refinement deck and briefs the SC on the call; the same day after it, the same command folds the product owner's answers into the stories in Jira.
+Refinement with the client's product owner has its own command. Before each session, `/start-motion:refinement` lets the SC pick the stories, builds the refinement deck and briefs the SC on the call; the same day after it, `/start-motion:update-stories` folds the product owner's answers into the stories in Jira.
 
 Stories then flow: New, Pending Client Approval, Refined, Build Ready, In Progress, Ready for QA, QA Testing, UAT, Done. The SC and SA size refined stories together, starting from the first estimate: they confirm it or change it, and the story points field and the Priority/size line are updated to match; the PM, SC and SA load sprint 1 from them with input from the team.
 
@@ -207,14 +207,14 @@ Stories then flow: New, Pending Client Approval, Refined, Build Ready, In Progre
 
 Three short paragraphs: what was finished or changed and under which epics, what the SC needs to check or decide, and what is still open with the client. Then a short list of every story waiting for review, each with the reviewers' findings still open on it (in Run with it the review list is that list; do not repeat it as text), and one line on how the reviewers ran (as separate agents, or as a second pass in this conversation). No recap of steps.
 
-End with one line naming what comes next, by move: after the epic plan, `/start-motion:user-stories` finishes the stories epic by epic; after the SC approves a story, `/start-motion:user-stories` creates it in Jira; in Run with it, once the review list is empty, every story is reviewed and still New, and the SC sends them to the client when they choose; before each refinement session, `/start-motion:refinement` preps it and builds the deck; the same day after it, `/start-motion:refinement` folds the answers in; once sprint 1 is refined, the SA adds build details and sizes the stories with the SC, and the PM loads the sprint.
+End with one line naming what comes next, by move: after the epic plan, `/start-motion:user-stories` finishes the stories epic by epic; after the SC approves a story, `/start-motion:user-stories` creates it in Jira; in Run with it, once the review list is empty, every story is reviewed and still New, and the SC sends them to the client when they choose; before each refinement session, `/start-motion:refinement` preps it and builds the deck; the same day after it, `/start-motion:update-stories` folds the answers in; once sprint 1 is refined, the SA adds build details and sizes the stories with the SC, and the PM loads the sprint.
 
 ## Log the run
 
 After the report, write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
 
 ```
-Run log · start-motion:user-stories (v0.2.0) · stories · <client> · <date>
+Run log · start-motion:user-stories (v0.2.4) · stories · <client> · <date>
 Ran by: <the name of the person running it, if the session says; otherwise leave it for them>
 Corrected: <what the person corrected during the run, in one to three plain sentences: an output they rewrote, a proposal they rejected and why, an assumption that was wrong. "Nothing" if nothing.>
 Had to ask for: <anything you had to ask for that you should have found on your own (a folder, a link, a name already in a note). "Nothing" if nothing.>
