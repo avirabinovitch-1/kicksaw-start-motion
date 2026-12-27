@@ -146,15 +146,17 @@ def _has(cmd):
 def check_builds():
     with tempfile.TemporaryDirectory() as d:
         ds = os.path.join(SKILLS, 'design')
-        r = subprocess.run([sys.executable, '-I', os.path.join(ds, 'scripts', 'build-design.py'),
-                            '--template', os.path.join(ds, 'templates', 'Kicksaw Solution Design.template.html'),
-                            '--content', os.path.join(ds, 'references', 'design-content-example.json'),
-                            '--out', os.path.join(d, 'design.html')], capture_output=True, text=True)
-        out = r.stdout + r.stderr
-        if r.returncode != 0 or not os.path.exists(os.path.join(d, 'design.html')):
-            bad('builds', 'build-design.py failed on its example: %s' % out.strip()[-200:])
-        elif re.search(r'(?m)^CHECK', out):
-            bad('builds', 'build-design.py prints a CHECK on its own example: %s' % re.search(r'(?m)^CHECK.*', out).group(0)[:160])
+        for ex in ('design-content-example.json', 'design-example-finished.json'):
+            out_page = os.path.join(d, ex + '.html')
+            r = subprocess.run([sys.executable, '-I', os.path.join(ds, 'scripts', 'build-design.py'),
+                                '--template', os.path.join(ds, 'templates', 'Kicksaw Solution Design.template.html'),
+                                '--content', os.path.join(ds, 'references', ex),
+                                '--out', out_page], capture_output=True, text=True)
+            out = r.stdout + r.stderr
+            if r.returncode != 0 or not os.path.exists(out_page):
+                bad('builds', 'build-design.py failed on %s: %s' % (ex, out.strip()[-200:]))
+            elif re.search(r'(?m)^CHECK', out):
+                bad('builds', 'build-design.py prints a CHECK on %s: %s' % (ex, re.search(r'(?m)^CHECK.*', out).group(0)[:160]))
         ro, dc = os.path.join(SKILLS, 'readout'), os.path.join(SKILLS, 'discovery-call', 'templates')
         r = subprocess.run([sys.executable, '-I', os.path.join(ro, 'scripts', 'build-readout.py'),
                             '--template', os.path.join(ro, 'templates', 'Kicksaw Solution Readout.template.html'),

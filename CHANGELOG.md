@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.5 (2026-12-27): A finished solution design to work from
+
+- `/design`: a second example ships with the command, a finished design for a made-up company (Calder Ridge Building Services). Its shape and depth come from a real Kicksaw design; the company, people, dates, quotes and content are invented (Avi, Dec 27: recreate it, no client names). Harborlight stays as the short first draft with its decisions open. `scripts/release.py` builds both.
+- Solution design page: a long TBD tag wraps on a phone instead of running off the edge.
+- `scripts/refresh-page-skills.py` matches the 0.2.3 wording of the design command, so the Start Motion page's copy boxes can be refreshed again.
+
 ## 0.2.4 (2026-12-25): Saved edits hold on the charter and status report, later calls go to Jira, and the Dec 23 fixes
 
 From the Dec 25 review of the plugin. The Dec 23 fixes were written as 0.2.3 on their own branch and never merged; they ship here.
