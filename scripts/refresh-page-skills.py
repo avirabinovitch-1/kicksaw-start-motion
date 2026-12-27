@@ -36,10 +36,11 @@ PAGE_EDITS = {
         ("- Read a sandbox when there is one. A production org is read only", None),
         ("- Save a copy of the summary to the client's Drive folder so the SC and PM can read it.", None),
         ("- Where the Start Motion Build plugin is installed and the session has a terminal", None),  # drop the whole line
-        ("- Without Start Motion Build, or in Claude chat with no terminal, the org cannot be read from here. Use", "- Use"),
-        ("- Once a build plan exists (Start Motion Build), a link at the top", None),
-        (" with the version in the commit message: the build plan plans against that version.", " with the version in the commit message."),
-        (", so the build plan can trace a task back to the client's process.", ", so later work can be traced back to the client's process."),
+        ("- Without Start Motion Build, or in a session that cannot run the Salesforce CLI, the org cannot be read from here. Use", "- Use"),
+        ("- Once a build design exists (Start Motion Build), a link at the top", None),
+        (" with the version in the commit message: the build design works from that version.", " with the version in the commit message."),
+        (", so the build design can trace a task back to the client's process.", ", so later work can be traced back to the client's process."),
+        (" When the design is built with Start Motion Build, its own build standards are checked as well.", ""),
     ],
 }
 

@@ -2,7 +2,7 @@
 
 The design is kept as one JSON file, `design-content.json`, and the page is built from it by `scripts/build-design.py` with `templates/Kicksaw Solution Design.template.html`. You write and change the content file. You never write the page's HTML by hand, and an update changes only the sections it touches.
 
-`references/design-content-example.json` is a complete example (Harborlight, a made-up client). Read it before writing your first one.
+Two examples, both made-up clients. `references/design-example-finished.json` (Calder Ridge) is a finished design with its decisions made: read it for the depth each section needs. `references/design-content-example.json` (Harborlight) is a short first draft: read it for how a decision looks while it is open. Read both before writing your first one.
 
 Where it lives: next to the design in the client's Drive folder, `Design` subfolder, as `[Client] Design content v0.3.json`, saved with every version the same way as the page (`references/drive-copies.md`). Each run downloads the current one, changes it, builds the page and saves both.
 

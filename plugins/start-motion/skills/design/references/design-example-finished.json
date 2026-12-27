@@ -1,0 +1,547 @@
+{
+ "client": "Calder Ridge Building Services",
+ "title": "Commercial platform, first release",
+ "platform": "Salesforce Sales Cloud",
+ "subtitle": "From the first inquiry to the point of quote, for Maintenance, Projects and Controls. An example: Calder Ridge is a made-up company.",
+ "architect": "Dana Whitfield",
+ "date": "Oct 16, 2026",
+ "version": "v1.0",
+ "status": "Final",
+ "approved": "Dana Whitfield, Oct 16, 2026",
+ "review_link": "",
+ "changed": [],
+ "sections": [
+  {
+   "id": "summary",
+   "num": "1",
+   "title": "Summary",
+   "html": "<p>The first release gives Maintenance, Projects and Controls one way of working in Salesforce, from the first inquiry to the point of quote. It replaces forwarded emails, a shared estimating inbox, branch spreadsheets and assignment from a wall map. It is built on standard Salesforce with two new objects, Request and Coverage Rule, so it is quick to build and ready for the estimating tool Calder Ridge is choosing.</p><p>This document says how each part works, what was decided and why. It is not a recap of the scope. Anything not confirmed is marked TBD with what it waits on.</p><div class=\"tw\"><table><thead><tr><th>Capability</th><th>What Calder Ridge gets</th><th>How it is built</th></tr></thead><tbody><tr><td><b>4.1 Inquiry intake</b></td><td>Every inquiry from a new company is checked once by inside sales before an account executive (AE) sees it</td><td>Standard leads and lead conversion, with the source set when the lead is created</td></tr><tr><td><b>4.2 Coverage and assignment</b></td><td>The right inside sales rep and AE are assigned without anyone choosing</td><td>Coverage fields on the account, filled by a flow from Coverage Rule records</td></tr><tr><td><b>4.3 Customers and buildings</b></td><td>One record for each customer, created once, with each building under its owner</td><td>The standard account hierarchy, duplicate rules and contact roles</td></tr><tr><td><b>4.4 Opportunities</b></td><td>One record for each buying cycle, with who is on it and which branch does the work</td><td>The standard opportunity, with early stages before a price is asked for</td></tr><tr><td><b>4.5 Requests</b></td><td>Quote requests, RFIs, bid invitations and new account requests, each with an owner, a status and a due date</td><td>One new object, Request, worked from queues</td></tr><tr><td><b>4.6 Quotes until the estimating tool</b></td><td>Quote value, status and what was sold on every opportunity</td><td>Standard quotes for Controls; the result recorded on the request for the other two</td></tr><tr><td><b>4.7 Change orders and renewals</b></td><td>Additions, reductions and agreement renewals recorded when they happen</td><td>An opportunity of its own for each, linked to the work it changes or renews</td></tr></tbody></table></div><h3>Three principles behind it</h3><div class=\"tw\"><table><thead><tr><th>Principle</th><th>What it means in the build</th></tr></thead><tbody><tr><td><b>One way of working</b></td><td>The same records and steps for all three units. A unit gets something of its own only where its work is really different, which is how a quote is produced</td></tr><tr><td><b>Everyone can see where it stands</b></td><td>Every lead, request and opportunity shows who has it and what status it is in</td></tr><tr><td><b>Reporting comes from doing the work</b></td><td>Each step leaves behind the date or value a measure needs. Nobody types anything in only for a report</td></tr></tbody></table></div><div class=\"fig\"><svg viewBox=\"0 0 680 240\" role=\"img\" aria-label=\"One path for the three business units: inquiry, checked, opportunity, quote, won or lost. Only the quote step differs. Maintenance and Projects raise a quote request and record the result. Controls quotes in Salesforce from its price books.\"><g><rect x=\"10\" y=\"20\" width=\"118\" height=\"54\" rx=\"6\" fill=\"#03355E\"></rect><text x=\"69\" y=\"43\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-size=\"12.5\" font-weight=\"600\" fill=\"#fff\">Inquiry</text><text x=\"69\" y=\"61\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"11\" fill=\"#CFE3F2\">lead, with a source</text></g><g><rect x=\"146\" y=\"20\" width=\"118\" height=\"54\" rx=\"6\" fill=\"#03355E\"></rect><text x=\"205\" y=\"43\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-size=\"12.5\" font-weight=\"600\" fill=\"#fff\">Checked once</text><text x=\"205\" y=\"61\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"11\" fill=\"#CFE3F2\">inside sales</text></g><g><rect x=\"282\" y=\"20\" width=\"118\" height=\"54\" rx=\"6\" fill=\"#03355E\"></rect><text x=\"341\" y=\"43\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-size=\"12.5\" font-weight=\"600\" fill=\"#fff\">Opportunity</text><text x=\"341\" y=\"61\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"11\" fill=\"#CFE3F2\">coverage sets the AE</text></g><g><rect x=\"418\" y=\"20\" width=\"118\" height=\"54\" rx=\"6\" fill=\"#03355E\"></rect><text x=\"477\" y=\"43\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-size=\"12.5\" font-weight=\"600\" fill=\"#fff\">Quote</text><text x=\"477\" y=\"61\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"11\" fill=\"#CFE3F2\">the step that differs</text></g><g><rect x=\"554\" y=\"20\" width=\"118\" height=\"54\" rx=\"6\" fill=\"#03355E\"></rect><text x=\"613\" y=\"43\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-size=\"12.5\" font-weight=\"600\" fill=\"#fff\">Won or lost</text><text x=\"613\" y=\"61\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"11\" fill=\"#CFE3F2\">with a reason</text></g><path d=\"M128 47H146\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><path d=\"M264 47H282\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><path d=\"M400 47H418\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><path d=\"M536 47H554\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><text x=\"10\" y=\"118\" font-family=\"Inter,Arial\" font-size=\"12.5\" font-weight=\"600\" fill=\"#03355E\">Maintenance</text><rect x=\"282\" y=\"96\" width=\"118\" height=\"36\" rx=\"6\" fill=\"#EAF4FB\" stroke=\"#0071B9\"></rect><text x=\"341\" y=\"118\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"11.5\" fill=\"#03355E\">Quote request</text><rect x=\"418\" y=\"96\" width=\"118\" height=\"36\" rx=\"6\" fill=\"#EAF4FB\" stroke=\"#0071B9\"></rect><text x=\"477\" y=\"118\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"11.5\" fill=\"#03355E\">Result recorded</text><path d=\"M400 114H418\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><text x=\"10\" y=\"164\" font-family=\"Inter,Arial\" font-size=\"12.5\" font-weight=\"600\" fill=\"#03355E\">Projects</text><rect x=\"282\" y=\"142\" width=\"118\" height=\"36\" rx=\"6\" fill=\"#EAF4FB\" stroke=\"#0071B9\"></rect><text x=\"341\" y=\"164\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"11.5\" fill=\"#03355E\">Quote request</text><rect x=\"418\" y=\"142\" width=\"118\" height=\"36\" rx=\"6\" fill=\"#EAF4FB\" stroke=\"#0071B9\"></rect><text x=\"477\" y=\"164\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"11.5\" fill=\"#03355E\">Result recorded</text><path d=\"M400 160H418\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><text x=\"10\" y=\"210\" font-family=\"Inter,Arial\" font-size=\"12.5\" font-weight=\"600\" fill=\"#03355E\">Controls</text><rect x=\"282\" y=\"188\" width=\"118\" height=\"36\" rx=\"6\" fill=\"#EAF4FB\" stroke=\"#0071B9\"></rect><text x=\"341\" y=\"210\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"11.5\" fill=\"#03355E\">Price book</text><rect x=\"418\" y=\"188\" width=\"118\" height=\"36\" rx=\"6\" fill=\"#EAF4FB\" stroke=\"#0071B9\"></rect><text x=\"477\" y=\"210\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"11.5\" fill=\"#03355E\">Quote syncs</text><path d=\"M400 206H418\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path></svg></div>"
+  },
+  {
+   "id": "data-model",
+   "num": "2",
+   "title": "Data model and structural decisions",
+   "html": "<p>Standard Salesforce objects and two new ones carry the whole first release. A person at a company Calder Ridge does not know is a lead. Once checked, they are a contact at an account, and the buying cycle is an opportunity. Any ask for help along the way is a request. Four choices shape everything after this section, so they come first.</p><div class=\"erd\"><svg viewBox=\"0 0 680 400\" role=\"img\" aria-label=\"Object model: a lead converts to a contact at an account. Coverage Rule records fill coverage fields on the account, which has opportunities and requests. A request always looks up to the account; only some requests also name an opportunity. For Controls an opportunity has quotes, priced from products and price books.\"><path d=\"M105 78V120\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><text x=\"112\" y=\"103\" text-anchor=\"start\" font-size=\"11\" fill=\"#6B7780\" font-family=\"Source Sans 3,Arial\">members</text><path d=\"M575 78V120\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><text x=\"582\" y=\"103\" text-anchor=\"start\" font-size=\"11\" fill=\"#6B7780\" font-family=\"Source Sans 3,Arial\">fills</text><path d=\"M200 149H245\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><text x=\"222\" y=\"142\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6B7780\" font-family=\"Source Sans 3,Arial\">converts</text><path d=\"M435 149H480\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><text x=\"458\" y=\"142\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6B7780\" font-family=\"Source Sans 3,Arial\">at</text><path d=\"M300 178V220\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><text x=\"293\" y=\"203\" text-anchor=\"end\" font-size=\"11\" fill=\"#6B7780\" font-family=\"Source Sans 3,Arial\">roles</text><path d=\"M500 178V199H400V220\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><text x=\"450\" y=\"193\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6B7780\" font-family=\"Source Sans 3,Arial\">1 : many</text><path d=\"M600 178V220\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><text x=\"607\" y=\"203\" text-anchor=\"start\" font-size=\"11\" fill=\"#6B7780\" font-family=\"Source Sans 3,Arial\">lookup</text><path d=\"M435 249H480\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"></path><text x=\"458\" y=\"242\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6B7780\" font-family=\"Source Sans 3,Arial\">some</text><path d=\"M245 249H200\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><path d=\"M105 278V320\" fill=\"none\" stroke=\"#6B7780\" stroke-width=\"1.5\"></path><text x=\"112\" y=\"303\" text-anchor=\"start\" font-size=\"11\" fill=\"#6B7780\" font-family=\"Source Sans 3,Arial\">priced from</text><g><rect x=\"10\" y=\"20\" width=\"190\" height=\"58\" rx=\"6\" fill=\"#fff\" stroke=\"#9AA7B0\" stroke-width=\"1.2\"></rect><text x=\"105\" y=\"44\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-size=\"14\" font-weight=\"600\" fill=\"#03355E\">Campaign</text><text x=\"105\" y=\"63\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"12\" fill=\"#6B7780\">Standard</text></g><g><rect x=\"480\" y=\"20\" width=\"190\" height=\"58\" rx=\"6\" fill=\"#fff\" stroke=\"#0071B9\" stroke-width=\"2\"></rect><text x=\"575\" y=\"44\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-size=\"14\" font-weight=\"600\" fill=\"#03355E\">Coverage Rule</text><text x=\"575\" y=\"63\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"12\" fill=\"#6B7780\">New</text></g><g><rect x=\"10\" y=\"120\" width=\"190\" height=\"58\" rx=\"6\" fill=\"#fff\" stroke=\"#9AA7B0\" stroke-width=\"1.2\"></rect><text x=\"105\" y=\"144\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-size=\"14\" font-weight=\"600\" fill=\"#03355E\">Lead</text><text x=\"105\" y=\"163\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"12\" fill=\"#6B7780\">Standard</text></g><g><rect x=\"245\" y=\"120\" width=\"190\" height=\"58\" rx=\"6\" fill=\"#fff\" stroke=\"#9AA7B0\" stroke-width=\"1.2\"></rect><text x=\"340\" y=\"144\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-size=\"14\" font-weight=\"600\" fill=\"#03355E\">Contact</text><text x=\"340\" y=\"163\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"12\" fill=\"#6B7780\">Standard</text></g><g><rect x=\"480\" y=\"120\" width=\"190\" height=\"58\" rx=\"6\" fill=\"#fff\" stroke=\"#9AA7B0\" stroke-width=\"1.2\"></rect><text x=\"575\" y=\"144\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-size=\"14\" font-weight=\"600\" fill=\"#03355E\">Account</text><text x=\"575\" y=\"163\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"12\" fill=\"#6B7780\">Standard · parent and building</text></g><g><rect x=\"10\" y=\"220\" width=\"190\" height=\"58\" rx=\"6\" fill=\"#fff\" stroke=\"#9AA7B0\" stroke-width=\"1.2\"></rect><text x=\"105\" y=\"244\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-size=\"14\" font-weight=\"600\" fill=\"#03355E\">Quote</text><text x=\"105\" y=\"263\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"12\" fill=\"#6B7780\">Standard · Controls only</text></g><g><rect x=\"245\" y=\"220\" width=\"190\" height=\"58\" rx=\"6\" fill=\"#fff\" stroke=\"#9AA7B0\" stroke-width=\"1.2\"></rect><text x=\"340\" y=\"244\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-size=\"14\" font-weight=\"600\" fill=\"#03355E\">Opportunity</text><text x=\"340\" y=\"263\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"12\" fill=\"#6B7780\">Standard</text></g><g><rect x=\"480\" y=\"220\" width=\"190\" height=\"58\" rx=\"6\" fill=\"#fff\" stroke=\"#0071B9\" stroke-width=\"2\"></rect><text x=\"575\" y=\"244\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-size=\"14\" font-weight=\"600\" fill=\"#03355E\">Request</text><text x=\"575\" y=\"263\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"12\" fill=\"#6B7780\">New</text></g><g><rect x=\"10\" y=\"320\" width=\"190\" height=\"58\" rx=\"6\" fill=\"#fff\" stroke=\"#9AA7B0\" stroke-width=\"1.2\"></rect><text x=\"105\" y=\"344\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-size=\"14\" font-weight=\"600\" fill=\"#03355E\">Product, Price Book</text><text x=\"105\" y=\"363\" text-anchor=\"middle\" font-family=\"Source Sans 3,Arial\" font-size=\"12\" fill=\"#6B7780\">Standard · Controls only</text></g><text x=\"480\" y=\"330\" text-anchor=\"start\" font-size=\"11\" fill=\"#6B7780\" font-family=\"Source Sans 3,Arial\">Blue outline: new in this build.</text><text x=\"480\" y=\"348\" text-anchor=\"start\" font-size=\"11\" fill=\"#6B7780\" font-family=\"Source Sans 3,Arial\">Grey outline: standard, used as it is.</text><text x=\"480\" y=\"366\" text-anchor=\"start\" font-size=\"11\" fill=\"#6B7780\" font-family=\"Source Sans 3,Arial\">Dashed: only some requests name an</text><text x=\"480\" y=\"384\" text-anchor=\"start\" font-size=\"11\" fill=\"#6B7780\" font-family=\"Source Sans 3,Arial\">opportunity. An RFI never does.</text></svg></div><div class=\"tw\"><table><thead><tr><th>Object</th><th>API name</th><th>Relationship</th><th>Populated by</th><th>Notes</th></tr></thead><tbody><tr><td><b>Lead</b></td><td><code>Lead</code></td><td>Converts to a contact, an account and an opportunity</td><td>The website form, trade show lists, inside sales, AEs</td><td>A person at a company not yet in Salesforce, whoever found them {{D-01}}</td></tr><tr><td><b>Account</b></td><td><code>Account</code></td><td>A parent account with building accounts under it</td><td>Inside sales; the data load</td><td>The building is where the work happens; the parent is who owns or manages it {{D-05}}</td></tr><tr><td><b>Contact</b></td><td><code>Contact</code></td><td>Belongs to one account; can be related to more</td><td>Lead conversion; AEs, for a new person at a known account</td><td>A property manager often looks after several buildings</td></tr><tr><td><b>Coverage Rule</b></td><td><code>Coverage_Rule__c</code> (new)</td><td>Read by a flow that fills coverage fields on the account</td><td>The administrator</td><td>Business unit, area or named account, AE and inside sales rep {{D-04}}</td></tr><tr><td><b>Opportunity</b></td><td><code>Opportunity</code></td><td>Child of the building; looks up to another opportunity for a change order or a renewal</td><td>Lead conversion; AEs</td><td>One for each buying cycle, from prospect to won or lost {{D-02}}</td></tr><tr><td><b>Request</b></td><td><code>Request__c</code> (new)</td><td>Always looks up to the account; names an opportunity only when it is about one</td><td>AEs; the bid coordinator</td><td>Five types: quote, RFI, bid invitation, change order, new account {{D-03}}</td></tr><tr><td><b>Quote</b></td><td><code>Quote</code>, <code>QuoteLineItem</code></td><td>Child of the opportunity, synced to it</td><td>Controls AEs</td><td>Controls only in this release {{D-07}}</td></tr><tr><td><b>Product, Price Book</b></td><td><code>Product2</code>, <code>Pricebook2</code></td><td>Priced items on a quote</td><td>The yearly price list load</td><td>Controls parts and labor</td></tr></tbody></table></div><p><b>Who owns the automation.</b> One flow for each object and moment, listed in the solution map. Later work adds a branch to that flow and never a second flow beside it.</p><h3>Compared for D-04: how coverage is held</h3><div class=\"tw\"><table><thead><tr><th>Question</th><th>Salesforce territory management</th><th>Fields on the account, filled from Coverage Rule</th></tr></thead><tbody><tr><td><b>A realignment</b></td><td>Change the rules and run them again</td><td>Change the records and run the flow again</td></tr><tr><td><b>Leads</b></td><td>Not assigned by territory rules, so routing needs its own rule</td><td>The same records place leads and accounts</td></tr><tr><td><b>Opportunities</b></td><td>One territory each</td><td>The AE is carried from the account by the flow</td></tr><tr><td><b>Seeing it on the record</b></td><td>A related list</td><td>Plain fields an AE can read</td></tr><tr><td><b>Upkeep</b></td><td>A model, types and rules to administer</td><td>Records the sales operations team can edit</td></tr><tr><td><b>Effort</b></td><td>Medium</td><td>Low</td></tr></tbody></table></div>"
+  },
+  {
+   "id": "solution-map",
+   "num": "3",
+   "title": "Solution map",
+   "html": "<p>The capabilities share the same few records, so the structure is settled once, here, and each capability is built in that shape.</p><div class=\"tw\"><table><thead><tr><th>Object</th><th>Created by</th><th>Changed by</th><th>Read by</th></tr></thead><tbody><tr><td><b>Lead</b></td><td>Intake</td><td>Intake, Coverage</td><td>Reporting</td></tr><tr><td><b>Account, Contact</b></td><td>Customers, Intake (at conversion)</td><td>Customers, Coverage</td><td>Every capability</td></tr><tr><td><b>Coverage Rule</b></td><td>Coverage</td><td>Coverage</td><td>Intake, Opportunities, Reporting</td></tr><tr><td><b>Opportunity</b></td><td>Intake, Opportunities, Requests (bid invitation), Change orders</td><td>Opportunities, Requests, Quotes</td><td>Reporting</td></tr><tr><td><b>Request</b></td><td>Requests</td><td>Requests, Quotes</td><td>Reporting</td></tr><tr><td><b>Quote</b></td><td>Quotes</td><td>Quotes</td><td>Reporting</td></tr></tbody></table></div><div class=\"tw\"><table><thead><tr><th>Automation on</th><th>When</th><th>The one owner</th><th>Capabilities that add to it</th></tr></thead><tbody><tr><td><b>Lead</b></td><td>Created</td><td>A flow that sets the business unit and hands the lead to its inside sales rep</td><td>Intake, Coverage</td></tr><tr><td><b>Account</b></td><td>Created, or its address changes</td><td>A flow that fills the coverage fields from the Coverage Rule records</td><td>Coverage, Customers</td></tr><tr><td><b>Opportunity</b></td><td>Before save</td><td>A flow that stamps the date of each stage and carries the AE from the account</td><td>Opportunities, Coverage, Change orders</td></tr><tr><td><b>Request</b></td><td>Before save</td><td>A flow that stamps when each status starts and ends</td><td>Requests</td></tr><tr><td><b>Request</b></td><td>After save</td><td>A flow that sends it to its queue and, when a quote request is completed, writes the result to the opportunity</td><td>Requests, Quotes</td></tr><tr><td><b>Lead, Request</b></td><td>Once a day</td><td>A scheduled flow for leads nobody has touched and requests close to due</td><td>Intake, Requests</td></tr></tbody></table></div>"
+  },
+  {
+   "id": "intake",
+   "num": "4.1",
+   "title": "Inquiry intake",
+   "html": "<p>Every person at a company Calder Ridge does not know starts as a lead, whether marketing or sales found them. Inside sales checks it once and passes it on in one action. In scope under SOW section 3.1.</p><ol><li><span class=\"who\">Website form</span> creates a lead with the service the person picked, the building address and the campaign it came from.</li><li><span class=\"who\">AE or inside sales rep</span> adds a person who called or was met at a trade show. At a company already in Salesforce, the person is added as a contact on that account. {{D-01}}</li><li><span class=\"who\">System</span> sets the business unit from the service picked and gives the lead to that unit’s inside sales rep.</li><li><span class=\"who\">Inside sales rep</span> checks it. Three outcomes: not a lead, closed with a reason; something is missing, so the rep follows up; or ready.</li><li><span class=\"who\">Inside sales rep</span> converts a ready lead. Salesforce shows likely matches first, so the rep picks the account that exists or creates one.</li><li><span class=\"who\">System</span> opens an opportunity at the prospect stage with the source, the campaign and the date, and assigns the AE from the account’s coverage fields. {{D-02}}</li></ol><div class=\"tw\"><table><thead><tr><th>Element</th><th>Spec</th></tr></thead><tbody><tr><td><b>Record</b></td><td><code>Lead</code>, converted with standard lead conversion. No custom conversion screen</td></tr><tr><td><b>Trigger</b></td><td>Lead created, from any source</td></tr><tr><td><b>Source</b></td><td>Set once, when the lead or contact is created, and carried to the opportunity, so marketing and sales can be reported apart</td></tr><tr><td><b>Response time</b></td><td>The first call or email is stamped and reported against a target of one working day <span class=\"tbd\">TBD · whether an automatic reply counts as the first response, with Morgan Ellis</span></td></tr><tr><td><b>Emergency calls</b></td><td>Not leads. They go to dispatch, as today</td></tr><tr><td><b>Fallback</b></td><td>A lead with no service picked goes to a shared queue that inside sales clears each morning</td></tr></tbody></table></div><div class=\"tw\"><table><thead><tr><th>Salesforce term</th><th>What it means for Calder Ridge</th></tr></thead><tbody><tr><td><b>Lead</b></td><td>A person you have not checked yet, kept apart from your customer list</td></tr><tr><td><b>Lead conversion</b></td><td>One click that turns a checked lead into a customer, a contact and an opportunity</td></tr></tbody></table></div><div class=\"callout\"><b>Recommendation</b> Make the service a required pick on the website form. Without it, someone has to read every inquiry to know which unit it belongs to. This would change if the form is replaced by a chat tool.</div><div class=\"callout\"><b>Dependency</b> The website form has to send the service and the building address. <span class=\"tbd\">TBD · the web agency’s change date</span></div>"
+  },
+  {
+   "id": "coverage",
+   "num": "4.2",
+   "title": "Coverage and assignment",
+   "html": "<p>Nobody picks an AE by hand. Who covers an account sits on the account in plain fields, filled from Coverage Rule records, and every assignment reads them. In scope under SOW section 3.2.</p><ol><li><span class=\"who\">Administrator</span> keeps the Coverage Rule records: for each business unit, the area or named account, the AE, the inside sales rep and a priority. {{D-04}}</li><li><span class=\"who\">System</span> fills the coverage fields on each account from its building address.</li><li><span class=\"who\">System</span> applies named national accounts first, ahead of geography.</li><li><span class=\"who\">System</span> reads those fields at lead conversion, or when an AE opens an opportunity, and assigns the AE. A person can change it afterwards.</li><li><span class=\"who\">Sales leader</span> names a stand-in on the Coverage Rule record while a role is open, so nothing is left unassigned.</li></ol><div class=\"tw\"><table><thead><tr><th>Element</th><th>Spec</th></tr></thead><tbody><tr><td><b>Feature</b></td><td>Fields on <code>Account</code>, filled by a flow from <code>Coverage_Rule__c</code></td></tr><tr><td><b>Pattern</b></td><td>Named account first, then postal code, then state</td></tr><tr><td><b>Shared metro areas</b></td><td>Split by postal code {{D-10}}</td></tr><tr><td><b>National accounts</b></td><td>Marked on the parent and carried to every building under it</td></tr><tr><td><b>Account owner</b></td><td>A neutral user. The coverage fields say who covers the account, for each business unit</td></tr><tr><td><b>Realignment</b></td><td>Change the records, then run the flow again over the accounts it touches</td></tr></tbody></table></div><div class=\"tw\"><table><thead><tr><th>Salesforce term</th><th>What it means for Calder Ridge</th></tr></thead><tbody><tr><td><b>Coverage Rule</b></td><td>A list your sales operations team keeps, in place of the wall map</td></tr><tr><td><b>Flow</b></td><td>Automation that runs when a record is created or changed</td></tr></tbody></table></div><div class=\"callout\"><b>Open</b> Who gets the opportunity when a national account’s building sits in another AE’s area. <span class=\"tbd\">TBD · Calder Ridge’s definition of a national account, with Morgan Ellis</span></div>"
+  },
+  {
+   "id": "customers",
+   "num": "4.3",
+   "title": "Customers and buildings",
+   "html": "<p>An account is created once, and never by an AE. The record people work with is the building, and it rolls up to the company that owns or manages it. In scope under SOW section 3.3.</p><ol><li><span class=\"who\">Inside sales rep</span> searches for the company when converting a lead. Salesforce shows likely matches before a new one can be made.</li><li><span class=\"who\">AE</span> who needs an account that is not there uses Request new account. The screen shows likely matches first; if there is none, it raises a request to inside sales.</li><li><span class=\"who\">Inside sales rep</span> creates the building, and its parent if there is none, and completes the request. The AE is told. {{D-11}}</li><li><span class=\"who\">System</span> fills the coverage fields on the new account.</li><li><span class=\"who\">AE</span> adds the other contacts at the building, each with a role, such as facilities, purchasing or billing.</li></ol><div class=\"tw\"><table><thead><tr><th>Element</th><th>Spec</th></tr></thead><tbody><tr><td><b>Hierarchy</b></td><td>Parent above buildings, with the standard parent field {{D-05}}</td></tr><tr><td><b>Duplicates</b></td><td>Standard matching and duplicate rules on accounts, contacts and leads: warn on a likely match, block an exact one</td></tr><tr><td><b>Who can create an account</b></td><td>Inside sales only, through its permission set</td></tr><tr><td><b>A contact at several buildings</b></td><td>The standard feature that relates one contact to more than one account</td></tr><tr><td><b>Starting data</b></td><td>Accounts from the service system and the current customer spreadsheet <span class=\"tbd\">TBD · what is loaded and how clean it is, after the data review</span></td></tr></tbody></table></div><div class=\"tw\"><table><thead><tr><th>Salesforce term</th><th>What it means for Calder Ridge</th></tr></thead><tbody><tr><td><b>Account hierarchy</b></td><td>A property company with its buildings listed under it</td></tr><tr><td><b>Duplicate rule</b></td><td>A warning before the same customer is added twice</td></tr></tbody></table></div><div class=\"callout\"><b>Dependency</b> Duplicate rules are only as good as the data loaded. Customer clean-up is Calder Ridge’s, and it has to finish before the load.</div>"
+  },
+  {
+   "id": "opportunities",
+   "num": "4.4",
+   "title": "Opportunities",
+   "html": "<p>One opportunity carries a buying cycle from the first real conversation to won or lost. It is the same record for all three units. In scope under SOW section 3.4.</p><ol><li><span class=\"who\">System or AE</span> opens the opportunity at the prospect stage: no value, and outside the pipeline and the win rate. {{D-02}}</li><li><span class=\"who\">AE</span> opens it further along, at pricing requested, when a known customer asks for a price straight away.</li><li><span class=\"who\">AE</span> moves it to pricing requested when the customer asks for one, which stamps the date and starts the clock.</li><li><span class=\"who\">AE</span> names the service line and the branch that will do the work.</li><li><span class=\"who\">AE</span> raises a quote request (4.5) or, in Controls, builds the quote (4.6).</li><li><span class=\"who\">AE</span> closes it won or lost with a reason.</li></ol><div class=\"tw\"><table><thead><tr><th>Element</th><th>Spec</th></tr></thead><tbody><tr><td><b>Record</b></td><td><code>Opportunity</code>, with one record type for each business unit, because each asks for different information</td></tr><tr><td><b>Stages</b></td><td>Three bands: early, in the pipeline, closed <span class=\"tbd\">TBD · stage names and probabilities, with the three sales leaders</span></td></tr><tr><td><b>Amount</b></td><td>An estimate from the AE until there is a quote, then the quoted value</td></tr><tr><td><b>What was sold</b></td><td>The service line and the branch, as fields on the opportunity {{D-06}}</td></tr><tr><td><b>Who is on it</b></td><td>The opportunity team: AE, estimator, project manager</td></tr><tr><td><b>Fallback</b></td><td>An opportunity with no activity for a set time shows on the sales leader’s list. Nothing closes by itself</td></tr></tbody></table></div><div class=\"tw\"><table><thead><tr><th>Salesforce term</th><th>What it means for Calder Ridge</th></tr></thead><tbody><tr><td><b>Opportunity</b></td><td>One chance to win work, from first conversation to signature</td></tr><tr><td><b>Record type</b></td><td>A version of the same record with the fields one business unit needs</td></tr></tbody></table></div><div class=\"callout\"><b>Note</b> Early stages sit outside the pipeline, so every pipeline and win rate report leaves them out. The shared reports are built that way, so nobody has to remember it.</div>"
+  },
+  {
+   "id": "requests",
+   "num": "4.5",
+   "title": "Requests",
+   "html": "<p>Any ask for help is one kind of record: who asked, for which customer, when it is due, who has it and what status it is in. That replaces the shared estimating inbox and the branch spreadsheets. In scope under SOW section 3.5.</p><ol><li><span class=\"who\">AE</span> raises a quote request from the opportunity. What the opportunity already holds is filled in, and the AE answers the scoping questions for that kind of work.</li><li><span class=\"who\">System</span> sends it to the estimating queue for Maintenance, or to the queue of the branch that will do the work for Projects.</li><li><span class=\"who\">Estimating lead</span> assigns it. The estimator joins the opportunity team.</li><li><span class=\"who\">Estimator</span> asks for anything missing on the request itself, then completes it with the quote number, the value and the document.</li><li><span class=\"who\">AE</span> raises an RFI on the account, or a bid invitation, which opens an early-stage opportunity and its request together. {{D-08}}</li><li><span class=\"who\">Bid coordinator</span> works bid invitations and RFIs from one queue and tells the AE when each is ready.</li></ol><div class=\"tw\"><table><thead><tr><th>Element</th><th>Spec</th></tr></thead><tbody><tr><td><b>Record</b></td><td><code>Request__c</code>, with a type for each kind of ask {{D-03}}</td></tr><tr><td><b>Relationships</b></td><td>Lookups to the account and the opportunity. A new account request exists before its account, and a request has to sit in a queue, so neither can be a master-detail</td></tr><tr><td><b>Owner</b></td><td>A queue until it is assigned, then a person</td></tr><tr><td><b>Required answers</b></td><td>Checked when the request is sent to a queue, so estimating does not start on half a request <span class=\"tbd\">TBD · the minimum list for Projects, with the branch leads</span></td></tr><tr><td><b>Time in each status</b></td><td>Stamped by the system, so turnaround is reported without anyone logging it</td></tr><tr><td><b>Turnaround target</b></td><td>Held for each business unit. The due date is set from it <span class=\"tbd\">TBD · the three targets, with Morgan Ellis</span></td></tr><tr><td><b>Revisions</b></td><td>A new request on the same opportunity, so each quoted value is kept</td></tr></tbody></table></div><div class=\"tw\"><table><thead><tr><th>Salesforce term</th><th>What it means for Calder Ridge</th></tr></thead><tbody><tr><td><b>Queue</b></td><td>A shared list a team works from, in place of a shared inbox</td></tr><tr><td><b>Lookup</b></td><td>A link from one record to another that can be left blank</td></tr></tbody></table></div><div class=\"callout\"><b>Recommendation</b> Start with one estimating queue for Maintenance, not one for each branch. The team is small and shares the work today. Split it if branches start to estimate their own.</div>"
+  },
+  {
+   "id": "quotes",
+   "num": "4.6",
+   "title": "Quotes until the estimating tool",
+   "html": "<p>Calder Ridge is choosing an estimating tool for a later release. Until then every quote ends up on the opportunity the same way: a value, a status and what was sold. In scope under SOW section 3.6.</p><ol><li><span class=\"who\">Controls AE</span> builds the quote from the price book, as today, and sends the PDF. The quote syncs to the opportunity. {{D-07}}</li><li><span class=\"who\">Estimator</span> for Maintenance and Projects, produces the quote where it is produced today, then completes the quote request with the number, the value and the document. {{D-09}}</li><li><span class=\"who\">System</span> writes the value, the service line and the branch from the completed request to the opportunity.</li><li><span class=\"who\">AE</span> sends the quote and moves the opportunity to quote sent.</li></ol><div class=\"tw\"><table><thead><tr><th>Element</th><th>Spec</th></tr></thead><tbody><tr><td><b>Controls</b></td><td><code>Quote</code> and <code>QuoteLineItem</code>, synced to the opportunity, with its two price books</td></tr><tr><td><b>Maintenance and Projects</b></td><td>No quote record. The request holds the number, the value and the document</td></tr><tr><td><b>Quote status</b></td><td>Read from the opportunity’s stage, for every unit</td></tr><tr><td><b>When the estimating tool arrives</b></td><td>It writes the same amount to the opportunity. Reports read the opportunity, so they do not change</td></tr></tbody></table></div><h3>What is reworked when the estimating tool arrives</h3><div class=\"tw\"><table><thead><tr><th>Piece</th><th>Build now</th><th>Rework later</th></tr></thead><tbody><tr><td><b>Controls products and price books</b></td><td>Low</td><td>Low: loaded into the new catalog</td></tr><tr><td><b>Controls quotes</b></td><td>Low</td><td>Low, or Medium if open quotes have to be created again</td></tr><tr><td><b>Quote document</b></td><td>None: kept as it is</td><td>Rebuilt in the new tool</td></tr><tr><td><b>Quote result on the request</b></td><td>Low</td><td>None: nothing to retire</td></tr><tr><td><b>Reports</b></td><td>None extra</td><td>None: they read the opportunity</td></tr></tbody></table></div><div class=\"tw\"><table><thead><tr><th>Salesforce term</th><th>What it means for Calder Ridge</th></tr></thead><tbody><tr><td><b>Quote sync</b></td><td>The quote’s total appears on the opportunity without retyping it</td></tr><tr><td><b>Price book</b></td><td>Your price list, in Salesforce</td></tr></tbody></table></div><div class=\"callout\"><b>Recommendation</b> Leave estimating for Maintenance and Projects where it is for now and record only the result. Pricing, templates and approvals belong to the estimating tool, and building them twice would cost more than it saves in the months between.</div><div class=\"callout\"><b>Open</b> Which record the new tool keeps its quotes on. <span class=\"tbd\">TBD · the answer from each vendor on the shortlist</span></div>"
+  },
+  {
+   "id": "change-orders",
+   "num": "4.7",
+   "title": "Change orders and renewals",
+   "html": "<p>A change to work already won is its own opportunity for the difference, linked to the opportunity it changes. A maintenance agreement coming up for renewal is handled the same way. In scope under SOW section 3.7.</p><ol><li><span class=\"who\">AE or project manager</span> opens a change order from the won opportunity. Account, branch and team carry over, and the AE is told when someone else opened it.</li><li><span class=\"who\">AE</span> enters the difference, up or down, and what the customer asked for.</li><li><span class=\"who\">AE</span> opens a renewal from the won agreement when it is coming up. {{D-12}}</li><li><span class=\"who\">AE</span> closes it won or lost like any other opportunity.</li></ol><div class=\"tw\"><table><thead><tr><th>Element</th><th>Spec</th></tr></thead><tbody><tr><td><b>Record</b></td><td><code>Opportunity</code>, typed as a change order or a renewal, with a lookup to the opportunity it changes or renews</td></tr><tr><td><b>Trigger</b></td><td>A quick action on a won opportunity</td></tr><tr><td><b>Before the work is won</b></td><td>A price change updates the same opportunity. It is not a change order</td></tr><tr><td><b>Program total</b></td><td>Added up in a report by following the links. No total is stored on a record</td></tr><tr><td><b>Not in this release</b></td><td>Agreement end dates, renewals opened by the system and reminders</td></tr></tbody></table></div><div class=\"tw\"><table><thead><tr><th>Salesforce term</th><th>What it means for Calder Ridge</th></tr></thead><tbody><tr><td><b>Quick action</b></td><td>A button that opens a short form with most of it filled in</td></tr></tbody></table></div><div class=\"callout\"><b>Open</b> Whether renewals count in the win rate. <span class=\"tbd\">TBD · the commercial scorecard owner</span></div>"
+  },
+  {
+   "id": "access",
+   "num": "5",
+   "title": "Security and access",
+   "html": "<p>Calder Ridge asked for nothing to be hidden between business units. Reading is open; changing follows the work. In scope under SOW section 4.</p><div class=\"tw\"><table><thead><tr><th>Layer</th><th>Salesforce feature</th><th>What it does for Calder Ridge</th></tr></thead><tbody><tr><td><b>1. Baseline</b></td><td>Organization-wide defaults</td><td>Everyone in the three units can see every account, its history and what is open on it</td></tr><tr><td><b>2. Editing</b></td><td>Record owner and opportunity team</td><td>The people working a deal or a request can change it. Everyone else can read it</td></tr><tr><td><b>3. Leaders</b></td><td>Role hierarchy</td><td>A sales leader can change and report on their team’s work</td></tr><tr><td><b>4. What a person can do</b></td><td>Permission sets, in one permission set group for each role</td><td>A role gets its objects and actions and no more. Only inside sales can create an account</td></tr><tr><td><b>5. What a person sees on the page</b></td><td>Record types and page layouts</td><td>Controls does not see Projects fields, and the other way round</td></tr></tbody></table></div><div class=\"callout\"><b>Recommendation</b> Put every permission in permission sets and keep profiles to the minimum. A new hire gets one group for their role, and a change for a whole team is made once. It suits an org with one administrator.</div><div class=\"callout\"><b>Open</b> Licenses for project managers, who read opportunities and open change orders. <span class=\"tbd\">TBD · head counts by role</span></div>"
+  },
+  {
+   "id": "reporting",
+   "num": "6",
+   "title": "Reporting and dashboards",
+   "html": "<p>Each report below comes from the records in this design. The measures follow Calder Ridge’s commercial scorecard. In scope under SOW section 5.</p><div class=\"tw\"><table><thead><tr><th>Component</th><th>Audience</th><th>What it shows</th></tr></thead><tbody><tr><td><b>Funnel by source</b></td><td>Marketing, sales leaders</td><td>Leads, prospects, prices asked for, quotes sent and wins, split by marketing and sales</td></tr><tr><td><b>Request turnaround</b></td><td>Estimating, branch leads</td><td>Open requests by owner and status, and days to quote against the target for each unit</td></tr><tr><td><b>Pipeline and bookings</b></td><td>Sales leaders, finance</td><td>Open and weighted pipeline, wins and losses, split into new work, change orders and renewals</td></tr><tr><td><b>What was sold</b></td><td>Leadership, branches</td><td>Value won by service line and branch</td></tr><tr><td><b>Bid results</b></td><td>The bid coordinator, leadership</td><td>Invitations received, share priced and share won</td></tr></tbody></table></div><div class=\"callout\"><b>Note</b> Revenue, margin and job cost stay in the accounting system. Salesforce reports up to the signed value.</div>"
+  },
+  {
+   "id": "integrations",
+   "num": "7",
+   "title": "Integrations and data",
+   "html": "<p>In scope under SOW section 6.</p><div class=\"tw\"><table><thead><tr><th>Connection</th><th>Direction</th><th>What it carries</th><th>First release</th></tr></thead><tbody><tr><td><b>Website form</b></td><td>Into Salesforce</td><td>New leads</td><td>Yes</td></tr><tr><td><b>Outlook</b></td><td>Into Salesforce</td><td>Email to and from customers <span class=\"tbd\">TBD · the license for automatic capture</span></td><td>Yes</td></tr><tr><td><b>Service system</b></td><td>One-time load</td><td>Accounts, buildings and contacts</td><td>Yes</td></tr><tr><td><b>Reporting warehouse</b></td><td>Out of Salesforce</td><td>Leads, accounts, opportunities and requests <span class=\"tbd\">TBD · the pattern, with Calder Ridge’s data team</span></td><td>Yes</td></tr><tr><td><b>Estimating tool</b></td><td>Both ways</td><td>Quotes and their lines</td><td>Later, once chosen</td></tr><tr><td><b>Accounting</b></td><td>Out of Salesforce</td><td>Won work, for job set-up</td><td>Later</td></tr></tbody></table></div><div class=\"callout\"><b>Dependency</b> The one-time load needs an export from the service system. Calder Ridge’s IT team owns it.</div>"
+  },
+  {
+   "id": "phases",
+   "num": "8",
+   "title": "What changes now and what waits",
+   "html": "<div class=\"tw\"><table><thead><tr><th>Area</th><th>Today</th><th>First release</th></tr></thead><tbody><tr><td><b>Inquiries</b></td><td>A shared inbox, read by whoever is free</td><td>Assigned to the unit’s inside sales rep, then to the AE who covers the building</td></tr><tr><td><b>Customers</b></td><td>Duplicates across two systems; anyone can add one</td><td>A company and its buildings, created once</td></tr><tr><td><b>Quote requests</b></td><td>Emails and a spreadsheet at each branch</td><td>A request on the opportunity, worked from a queue</td></tr><tr><td><b>Quotes</b></td><td>In Salesforce for Controls only</td><td>Value, status and what was sold on every opportunity</td></tr><tr><td><b>Change orders</b></td><td>Heard about at month end</td><td>Recorded the day the customer asks</td></tr></tbody></table></div><h3>What waits for a later release</h3><div class=\"tw\"><table><thead><tr><th>Later</th><th>Why it waits</th><th>What this release leaves ready</th></tr></thead><tbody><tr><td><b>Estimating tool: pricing, templates, approvals</b></td><td>Calder Ridge is choosing it</td><td>The amount, service line and branch on the opportunity</td></tr><tr><td><b>Agreement records and end dates</b></td><td>They belong with the estimating tool</td><td>The won opportunity each agreement attaches to</td></tr><tr><td><b>Job set-up in accounting</b></td><td>Finance is changing systems</td><td>The won opportunity with its branch and team</td></tr><tr><td><b>Customer portal</b></td><td>Not in the signed scope</td><td>One clean record for each building</td></tr></tbody></table></div>"
+  },
+  {
+   "id": "checks",
+   "num": "9",
+   "title": "To check before the build",
+   "html": "<p>Nothing in this design has been compared with the current org yet. These are the points that could change it.</p><div class=\"tw\"><table><thead><tr><th>What</th><th>How it is checked</th><th>If it does not hold</th></tr></thead><tbody><tr><td><b>An inside sales rep can convert a lead to an existing account while AEs cannot create one</b></td><td>In a sandbox, with both permission sets</td><td>A screen flow replaces the standard convert button</td></tr><tr><td><b>Existing automation on the opportunity</b></td><td>A read of the current org</td><td>The new flow takes it over, so there is still one</td></tr><tr><td><b>Building addresses are complete enough to assign by postal code</b></td><td>A count on the service system export</td><td>State first, with inside sales filling the gaps</td></tr></tbody></table></div>"
+  },
+  {
+   "id": "key-decisions",
+   "num": "10",
+   "title": "Key decisions",
+   "auto": "key-decisions"
+  },
+  {
+   "id": "change-log",
+   "num": "11",
+   "title": "Change log",
+   "auto": "change-log"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "D-01",
+   "kind": "sa",
+   "status": "decided",
+   "section": "data-model",
+   "q": "Who becomes a lead",
+   "ask": "Is a lead only someone who filled in the website form, or anyone Calder Ridge does not already know?",
+   "why": "Intake, assignment and the funnel reports all start from this record.",
+   "today": "Website inquiries land in a shared inbox. AEs keep their own lists.",
+   "opts": [
+    {
+     "k": "A",
+     "name": "A lead for anyone not yet known",
+     "sum": "Marketing and sales both create leads, and the source says which.",
+     "gain": "One check and one funnel for every inquiry",
+     "cost": "An AE adds a lead before there is a contact",
+     "risk": "AEs skip the lead unless account creation is limited",
+     "builds": [
+      "Lead source values",
+      "Lead conversion mapping"
+     ],
+     "undo": "Moderate",
+     "effort": "Low"
+    },
+    {
+     "k": "B",
+     "name": "Leads from the website only",
+     "sum": "People sales finds are created as contacts straight away.",
+     "gain": "One step fewer for an AE who knows the person",
+     "cost": "No check and no conversion rate for sales inquiries",
+     "risk": "Unchecked contacts build up in the customer list",
+     "builds": [
+      "A source on the contact",
+      "A way to mark unchecked contacts"
+     ],
+     "undo": "Hard once contacts are loaded",
+     "effort": "Low"
+    }
+   ],
+   "lean": "A",
+   "lean_why": "It tells marketing and sales apart with one field and keeps the customer list clean.",
+   "change_if": "Nearly all sales inquiries turn out to come from known customers",
+   "chosen": "Anyone at a company Calder Ridge does not know yet is a lead. A new person at a known company is a contact",
+   "chosen_key": "A",
+   "why_chosen": "It gives every inquiry one check and one funnel, and keeps unchecked people out of the customer list.",
+   "by": "Dana Whitfield, Oct 14",
+   "shapes": [
+    "Inquiry intake",
+    "Reporting and dashboards"
+   ],
+   "structural": true,
+   "said": "\"I do not want my AEs digging through junk.\" Morgan Ellis, discovery session 1, 22:10"
+  },
+  {
+   "id": "D-02",
+   "kind": "sa",
+   "status": "decided",
+   "section": "data-model",
+   "q": "What carries a buying cycle before a price is asked for",
+   "ask": "Is a prospect an early stage of the opportunity, or a record of its own?",
+   "why": "It is what an AE is assigned, and what the time to a price request is measured on.",
+   "today": "AEs start an opportunity when they send a quote, so earlier work is not seen.",
+   "opts": [
+    {
+     "k": "A",
+     "name": "Early stages on the opportunity",
+     "sum": "A prospect is an opportunity with no value, outside the pipeline.",
+     "gain": "One record from first conversation to close",
+     "cost": "Pipeline reports have to leave the early stages out",
+     "risk": "Old prospects clutter the list unless they are closed",
+     "builds": [
+      "Early stages, left out of the forecast",
+      "Dates stamped by the flow"
+     ],
+     "undo": "Easy",
+     "effort": "Low"
+    },
+    {
+     "k": "B",
+     "name": "A separate prospect object",
+     "sum": "A record that becomes an opportunity when a price is asked for.",
+     "gain": "The pipeline holds only priced work",
+     "cost": "A second conversion step, and history split across two records",
+     "risk": "Reports across the split need extra work",
+     "builds": [
+      "A prospect object",
+      "A convert action"
+     ],
+     "undo": "Moderate",
+     "effort": "Medium"
+    }
+   ],
+   "lean": "A",
+   "lean_why": "Every date sits on one record, and the standard object holds the whole funnel.",
+   "change_if": "Calder Ridge needs prospects that never belong to an account",
+   "chosen": "Early stages on the opportunity",
+   "chosen_key": "A",
+   "why_chosen": "One record carries the whole cycle, so the time from first conversation to a price request is two dates on it.",
+   "by": "Dana Whitfield, Oct 14",
+   "shapes": [
+    "Opportunities",
+    "Inquiry intake",
+    "Reporting and dashboards"
+   ],
+   "structural": true
+  },
+  {
+   "id": "D-03",
+   "kind": "sa",
+   "status": "decided",
+   "section": "data-model",
+   "q": "What a request is in Salesforce",
+   "ask": "Is a request one new object, the standard Case, or a separate object for each kind?",
+   "why": "Queues, statuses and turnaround reports all sit on it.",
+   "today": "A shared inbox and a spreadsheet at each branch.",
+   "opts": [
+    {
+     "k": "A",
+     "name": "One new object with a type for each kind",
+     "sum": "Request, which always belongs to an account and names an opportunity only when there is one.",
+     "gain": "One turnaround report and one list on the account",
+     "cost": "A new object to build and look after",
+     "risk": "Types drift apart if each team asks for its own fields",
+     "builds": [
+      "<code>Request__c</code>",
+      "Five types",
+      "Queues"
+     ],
+     "undo": "Moderate",
+     "effort": "Medium"
+    },
+    {
+     "k": "B",
+     "name": "The standard Case",
+     "sum": "Cases with record types.",
+     "gain": "Queues and time targets come with it",
+     "cost": "Named and laid out for customer support",
+     "risk": "Confusion later, when service cases come to Salesforce",
+     "builds": [
+      "Case record types",
+      "Status values"
+     ],
+     "undo": "Moderate",
+     "effort": "Low"
+    },
+    {
+     "k": "C",
+     "name": "A separate object for each kind",
+     "sum": "A quote request object, an RFI object and a bid object.",
+     "gain": "Each fits its team exactly",
+     "cost": "Three sets of queues, reports and automation",
+     "risk": "Turnaround is reported three ways",
+     "builds": [
+      "Three objects",
+      "Three sets of flows"
+     ],
+     "undo": "Moderate",
+     "effort": "High"
+    }
+   ],
+   "lean": "A",
+   "lean_why": "One way of asking is the point, and Case will be needed for service work later.",
+   "change_if": "The estimating tool brings its own request record",
+   "chosen": "One new object with a type for each kind of request",
+   "chosen_key": "A",
+   "why_chosen": "Every ask is tracked the same way, and Case stays free for service work.",
+   "by": "Dana Whitfield, Oct 14",
+   "shapes": [
+    "Requests",
+    "Quotes until the estimating tool",
+    "Reporting and dashboards"
+   ],
+   "structural": true,
+   "said": "\"Half my day is telling people where their quote is.\" Luis Ortega, discovery session 3, 08:45"
+  },
+  {
+   "id": "D-04",
+   "kind": "sa",
+   "status": "decided",
+   "section": "data-model",
+   "q": "How coverage is held",
+   "ask": "Do we use Salesforce territory management, or fields on the account filled from a list of rules?",
+   "why": "Lead assignment, opportunity assignment and reports by area all read it.",
+   "today": "A wall map and a spreadsheet. A coordinator assigns by hand.",
+   "opts": [
+    {
+     "k": "A",
+     "name": "Salesforce territory management",
+     "sum": "A territory model with rules that place accounts.",
+     "gain": "Reporting by territory is standard; an account can sit in several territories",
+     "cost": "More to administer; the rules do not assign leads",
+     "risk": "Rules need a clean address on every account",
+     "builds": [
+      "A territory model",
+      "Assignment rules"
+     ],
+     "undo": "Moderate",
+     "effort": "Medium"
+    },
+    {
+     "k": "B",
+     "name": "Fields on the account, filled from Coverage Rule",
+     "sum": "A flow fills the fields from records sales operations can edit.",
+     "gain": "Easy to see on the record; one list serves leads, accounts and opportunities",
+     "cost": "A second new object to look after",
+     "risk": "Fields go out of date if the flow is not run again after a change",
+     "builds": [
+      "<code>Coverage_Rule__c</code>",
+      "Coverage fields on the account",
+      "One flow"
+     ],
+     "undo": "Easy",
+     "effort": "Low"
+    }
+   ],
+   "lean": "B",
+   "lean_why": "One list places leads and accounts, and the people who own coverage can change it themselves.",
+   "change_if": "Calder Ridge grows past one administrator, or needs forecasts by territory",
+   "chosen": "Fields on the account, filled from Coverage Rule",
+   "chosen_key": "B",
+   "why_chosen": "One list places both leads and accounts, and sales operations can keep it up to date without a flow change.",
+   "by": "Dana Whitfield, Oct 14",
+   "shapes": [
+    "Coverage and assignment",
+    "Security and access",
+    "Reporting and dashboards"
+   ],
+   "structural": true,
+   "said": "\"If someone leaves, I want to change one line, not fifty accounts.\" Morgan Ellis, discovery session 2, 31:20"
+  },
+  {
+   "id": "D-05",
+   "kind": "clear",
+   "status": "decided",
+   "q": "How a company and its buildings are related",
+   "chosen": "The standard account hierarchy",
+   "why_chosen": "The standard feature does the job, and billing addresses can attach to it later.",
+   "by": "Dana Whitfield, Oct 14"
+  },
+  {
+   "id": "D-06",
+   "kind": "sa",
+   "status": "decided",
+   "section": "opportunities",
+   "q": "How what was sold is recorded",
+   "ask": "Do we record the service line and branch as fields on the opportunity, or as product lines?",
+   "why": "Value sold by branch is on the scorecard, and the estimating tool will add its own lines later.",
+   "today": "An amount only. The branch is typed in the name.",
+   "opts": [
+    {
+     "k": "A",
+     "name": "Fields on the opportunity",
+     "sum": "One service line and one branch, beside the amount.",
+     "gain": "Nothing for the estimating tool to collide with",
+     "cost": "A deal split across branches is not reported until then",
+     "risk": "How often a deal covers two branches is not known",
+     "builds": [
+      "Two fields"
+     ],
+     "undo": "Easy",
+     "effort": "Low"
+    },
+    {
+     "k": "B",
+     "name": "Opportunity products",
+     "sum": "A line for each service line and branch.",
+     "gain": "A deal can be split, with a value for each",
+     "cost": "A catalog to build and more to type in",
+     "risk": "Lines are counted twice once the estimating tool adds its own",
+     "builds": [
+      "Products and a price book",
+      "A flow that adds the lines"
+     ],
+     "undo": "Moderate",
+     "effort": "Medium"
+    }
+   ],
+   "lean": "A",
+   "lean_why": "It answers the scorecard question with nothing to undo later.",
+   "change_if": "More than a few deals a month are split across branches",
+   "chosen": "Fields on the opportunity",
+   "chosen_key": "A",
+   "why_chosen": "It answers what was sold and where, and leaves nothing to remove when the estimating tool arrives.",
+   "by": "Dana Whitfield, Oct 14",
+   "shapes": [
+    "Quotes until the estimating tool",
+    "Reporting and dashboards"
+   ]
+  },
+  {
+   "id": "D-07",
+   "kind": "sa",
+   "status": "decided",
+   "section": "quotes",
+   "q": "How Controls quotes before the estimating tool",
+   "ask": "Does Controls keep standard quotes, or record only the result like the other two units?",
+   "why": "Controls quotes in Salesforce today and cannot lose that at go-live.",
+   "today": "Standard quotes with two price books.",
+   "opts": [
+    {
+     "k": "A",
+     "name": "Keep standard quotes, kept minimal",
+     "sum": "Quotes and the two price books, as today.",
+     "gain": "Controls works the same way on day one",
+     "cost": "Open quotes may have to be created again later",
+     "risk": "The new tool may use its own quote record",
+     "builds": [
+      "Two price books",
+      "Quotes synced to the opportunity"
+     ],
+     "undo": "Easy",
+     "effort": "Low"
+    },
+    {
+     "k": "B",
+     "name": "Record only the result",
+     "sum": "Quotes are made outside Salesforce.",
+     "gain": "Least to build",
+     "cost": "Controls loses something it has today",
+     "risk": "AEs go back to spreadsheets",
+     "builds": [
+      "Quote value typed in"
+     ],
+     "undo": "Easy",
+     "effort": "Low"
+    }
+   ],
+   "lean": "A",
+   "lean_why": "It takes nothing away from Controls, and little of it has to be redone.",
+   "change_if": "The estimating tool goes live within weeks of the first release",
+   "chosen": "Keep standard quotes, kept minimal",
+   "chosen_key": "A",
+   "why_chosen": "Controls can quote from day one, and little is reworked when the estimating tool arrives.",
+   "by": "Dana Whitfield, Oct 14",
+   "shapes": [
+    "Quotes until the estimating tool"
+   ],
+   "said": "\"Whatever we build now, I do not want to pay to rip it out.\" Morgan Ellis, email, Oct 6"
+  },
+  {
+   "id": "D-08",
+   "kind": "recommended",
+   "status": "decided",
+   "section": "requests",
+   "q": "When a bid invitation becomes an opportunity",
+   "pick": "Straight away, as an early-stage opportunity created together with its request",
+   "why": "The price is tracked on one record from the start, and the early stage keeps bids nobody has priced out of the win rate.",
+   "alt": "keeping it as a request until it is priced, which hides early bids from the AE",
+   "shapes": [
+    "Requests",
+    "Opportunities"
+   ],
+   "chosen": "Straight away, as an early-stage opportunity created together with its request",
+   "why_chosen": "The price is tracked on one record from the start, and the early stage keeps bids nobody has priced out of the win rate.",
+   "by": "Dana Whitfield, Oct 14"
+  },
+  {
+   "id": "D-09",
+   "kind": "recommended",
+   "status": "decided",
+   "section": "quotes",
+   "q": "Where a Maintenance or Projects quote is recorded",
+   "pick": "On the quote request: the number, the value and the document",
+   "why": "There is nothing extra to enter and nothing to retire, and a revision is a new request, so every value is kept.",
+   "alt": "a standard quote record, which would be retired in months",
+   "shapes": [
+    "Quotes until the estimating tool",
+    "Requests"
+   ],
+   "chosen": "On the quote request: the number, the value and the document",
+   "why_chosen": "There is nothing extra to enter and nothing to retire, and a revision is a new request, so every value is kept.",
+   "by": "Dana Whitfield, Oct 14"
+  },
+  {
+   "id": "D-10",
+   "kind": "client",
+   "status": "decided",
+   "section": "coverage",
+   "q": "Where the line sits in a metro area two AEs share",
+   "why": "The coverage rules for two metro areas wait on it.",
+   "ref": "Open item 14, with Morgan Ellis",
+   "chosen": "By postal code, from a list Calder Ridge keeps",
+   "why_chosen": "The two AEs already split the area that way.",
+   "by": "Morgan Ellis, Oct 13"
+  },
+  {
+   "id": "D-11",
+   "kind": "client",
+   "status": "open",
+   "section": "customers",
+   "q": "Whether the billing team may also create an account",
+   "why": "It decides who gets the permission. The design works either way.",
+   "ref": "Open item 17, with Priya Raman"
+  },
+  {
+   "id": "D-12",
+   "kind": "recommended",
+   "status": "decided",
+   "section": "change-orders",
+   "q": "How a renewal is tracked",
+   "pick": "As its own opportunity, typed as a renewal and linked to the agreement it renews",
+   "why": "Renewals are reported apart from new work, on a record people already use, with little to build.",
+   "alt": "a date field on the won opportunity, which cannot be won or lost",
+   "shapes": [
+    "Change orders and renewals",
+    "Reporting and dashboards"
+   ],
+   "chosen": "As its own opportunity, typed as a renewal and linked to the agreement it renews",
+   "why_chosen": "Renewals are reported apart from new work, on a record people already use, with little to build.",
+   "by": "Dana Whitfield, Oct 14"
+  }
+ ],
+ "log": [
+  [
+   "v0.1",
+   "Oct 7, 2026",
+   "First draft, from the signed scope and three discovery sessions"
+  ],
+  [
+   "v0.2",
+   "Oct 14, 2026",
+   "The architect’s decisions written in: coverage held in Coverage Rule records, and standard quotes kept for Controls"
+  ],
+  [
+   "v1.0",
+   "Oct 16, 2026",
+   "Final. Shared metro areas split by postal code, as Calder Ridge confirmed on Oct 13"
+  ]
+ ]
+}

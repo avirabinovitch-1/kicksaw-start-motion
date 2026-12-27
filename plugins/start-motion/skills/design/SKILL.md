@@ -9,7 +9,7 @@ The design shows how we will build the solution in Salesforce, capability by cap
 
 **The level it is written at.** The design settles the shape of the solution and the decisions. It is a few pages an architect can write from what is known at scope sign-off, and a client can read. In: the objects and how they relate, record types where the process really differs, who owns the automation on each object and moment, the access approach, integration patterns, the decisions and the open questions. Out: individual fields, picklist values, validation rules, page and layout names, and which permission each permission set carries. Those are worked out later, a sprint or an epic at a time, once that slice's stories are refined and it is being built. A field is named here only when it is structural: a relationship, an external ID that intake or a migration matches on, the field a status path runs on.
 
-Reference example: the Harborlight Behavioral Health design (a made-up client), `references/design-content-example.json` in this skill's folder, which `scripts/build-design.py` turns into the page. Match its structure, depth and look, not its content.
+Two examples ship in this skill's folder, both for made-up clients, and `scripts/build-design.py` turns either one into the page. `references/design-example-finished.json` (Calder Ridge Building Services) is a finished design: read it before writing, and match its structure, depth and look, not its content. `references/design-content-example.json` (Harborlight Behavioral Health) is a short first draft: read it for how open decisions are written before the SA has made them.
 
 ## Start: where the design stands
 
@@ -228,7 +228,7 @@ End with one line naming what comes next: after the first draft, keep it current
 After the report, write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
 
 ```
-Run log · start-motion:design (v0.2.4) · design · <client> · <date>
+Run log · start-motion:design (v0.2.5) · design · <client> · <date>
 Ran by: <the name of the person running it, if the session says; otherwise leave it for them>
 Corrected: <what the person corrected during the run, in one to three plain sentences: an output they rewrote, a proposal they rejected and why, an assumption that was wrong. "Nothing" if nothing.>
 Had to ask for: <anything you had to ask for that you should have found on your own (a folder, a link, a name already in a note). "Nothing" if nothing.>

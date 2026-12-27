@@ -2,6 +2,17 @@
  "_about": "The change log people read. One plain entry per release, newest first, written for the consultant using the plugin: what they will notice and whether they need to do anything. Build notes stay in CHANGELOG.md. The Start Motion page shows these entries, so they never name the assistant. scripts/release.py will not pass without an entry for the current version.",
  "entries": [
   {
+   "date": "2026-12-27",
+   "version": "0.2.5",
+   "kind": "New",
+   "title": "A finished solution design to work from",
+   "notice": "The design command now has a complete example to follow: every section filled in, decisions made with their reasons, and open items marked. It is for a made-up company. Long TBD tags also wrap properly on a phone.",
+   "todo": "Nothing to do.",
+   "commands": [
+    "design"
+   ]
+  },
+  {
    "date": "2026-12-25",
    "version": "0.2.4",
    "kind": "Fixed",
