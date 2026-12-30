@@ -2,6 +2,18 @@
  "_about": "The change log people read. One plain entry per release, newest first, written for the consultant using the plugin: what they will notice and whether they need to do anything. Build notes stay in CHANGELOG.md. The Start Motion page shows these entries, so they never name the assistant. scripts/release.py will not pass without an entry for the current version.",
  "entries": [
   {
+   "date": "2026-12-29",
+   "version": "0.2.6",
+   "kind": "New",
+   "title": "Stories about core records are checked against every call",
+   "notice": "When a story says what a record is or how records relate, such as an account and its types, the source check now looks through all of the client's calls and documents, not only the lines the story quotes. You hear about it only when the client said something the story does not allow, in the same place as the other findings. Your stories still go to Jira as before.",
+   "todo": "Nothing to do.",
+   "commands": [
+    "user-stories",
+    "update-stories"
+   ]
+  },
+  {
    "date": "2026-12-27",
    "version": "0.2.5",
    "kind": "New",

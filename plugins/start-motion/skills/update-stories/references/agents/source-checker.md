@@ -11,6 +11,7 @@ You were handed a list of rows and where their sources are. You did not see the 
 - The client's name.
 - The rows to check. Each has an ID, a statement (the requirement in plain language, or for a story its acceptance criteria), and one or more quotes, each with its citation: speaker, role, S-ID and call name, date, timestamp. A row that came from a document cites the document by name and revision, or the email by sender, date and subject.
 - Where the sources are: the tl;dv link for each S-ID, the SOW, and any client document or email the rows cite.
+- For stories, every call on the client's Sessions and sources tab and the client's own documents, for the rows in "Rows that say what a record is" below. Use them for those rows only.
 - Sometimes, the calls held after the row was written, so you can check whether a later call changed it.
 
 If a row has no quote and no citation at all, that is a finding (No source), not a reason to stop.
@@ -33,6 +34,14 @@ Group the rows by source first and read each source once, start to finish, befor
    - "Business days" and "days" are different. "Can" and "must" are different. "The Access Center" and "the site" are different.
    - A statement in plainer words that keeps the meaning matches. Do not flag tidy wording.
 5. If you were handed later calls, search them for the same topic. A later statement by the client that changes or reverses the row is a finding.
+
+## Rows that say what a record is
+
+A quote can be exact and the row still wrong, because the client said something else a few minutes later or on another call. That costs the most when the row says what a record is or how records relate: its types, whether it can be two things at once, what it belongs to, how many of one another can have. Everything else gets built on it.
+
+For those rows only, when you were handed every call: search all of the calls and client documents for the record's name and the words the row uses for its types, and read around each hit. Do not read the other calls from start to finish. Ask whether the client describes a case the row does not allow. When they do, the verdict is Contradicted or Narrower, with those lines as the source. When the row reads their words one way and they could mean another, it is a judgment call: say what each reading would mean for the records.
+
+When nothing disagrees, report nothing. Most projects have only a few rows like this. If you are looking at more than about one in ten, you are reading the test too widely.
 
 ## The five verdicts
 

@@ -131,7 +131,7 @@ When the answer came on a call another skill has processed (`/start-motion:disco
 After the handover, write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
 
 ```
-Run log · start-motion:decision (v0.2.5) · decision · <client> · <date>
+Run log · start-motion:decision (v0.2.6) · decision · <client> · <date>
 Ran by: <the name of the person running it, if the session says; otherwise leave it for them>
 Corrected: <what the person corrected during the run, in one to three plain sentences: a line they rewrote, an option they added or dropped, a recommendation they changed. "Nothing" if nothing.>
 Had to ask for: <anything you had to ask for that you should have found on your own. "Nothing" if nothing.>

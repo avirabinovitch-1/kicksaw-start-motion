@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.6 (draft, 2026-12-29): Stories about core records are checked against every call
+
+From Avi's corrections to the Pace build (Dec 28 and 29). PLSD-115 quoted three exact lines of a call and asked for four account types. On the same call, and on a later one, the client said one account can have all four roles. The source checker opens the cited lines, so it had no way to see it.
+
+- `source-checker`: for rows that say what a record is or how records relate, it searches every call and client document it was handed. Other rows are checked as before.
+- `/user-stories` hands it every call link and the client's documents. `/update-stories` does when a change is about a record's structure.
+- No new step for the SC. A finding shows where source findings already show, and never holds a story back from Jira.
+- Not run on a real client yet.
+
 ## 0.2.5 (2026-12-27): A finished solution design to work from
 
 - `/design`: a second example ships with the command, a finished design for a made-up company (Calder Ridge Building Services). Its shape and depth come from a real Kicksaw design; the company, people, dates, quotes and content are invented (Avi, Dec 27: recreate it, no client names). Harborlight stays as the short first draft with its decisions open. `scripts/release.py` builds both.

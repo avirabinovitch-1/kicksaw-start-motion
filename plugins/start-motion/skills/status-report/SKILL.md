@@ -110,7 +110,7 @@ A few lines:
 After the report, write one run-log row and say in one line that pasting it into the managed services methodology channel is optional.
 
 ```
-Run log · start-motion:status-report (v0.2.5) · 02 Deliver & Optimize · <client> · <from> to <to>
+Run log · start-motion:status-report (v0.2.6) · 02 Deliver & Optimize · <client> · <from> to <to>
 Ran by: <name if the session says; otherwise leave it for them>
 Checked by: <the person who pressed Build this week's report>
 Sources reached: <TaskRay time, allocation or charter, Jira or Notion, calendar, the last report>

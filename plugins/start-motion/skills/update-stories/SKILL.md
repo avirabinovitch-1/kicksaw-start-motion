@@ -79,7 +79,7 @@ Write to the standard in `/start-motion:user-stories` (its SKILL.md ships in the
 
 Two reviewers read the drafted changes before the SC does, the same two `/start-motion:discovery-call` uses.
 
-- **The source checker** opens the call at each cited time (or the email or message) and checks the quote is there, the speaker is right, and the change says what the client said, not more, not less. Hand it the changed criteria and questions, each with its quotes and citations, and the link to the call or thread.
+- **The source checker** opens the call at each cited time (or the email or message) and checks the quote is there, the speaker is right, and the change says what the client said, not more, not less. Hand it the changed criteria and questions, each with its quotes and citations, and the link to the call or thread. When a change says what a record is or how records relate, hand it the links to the client's other calls and documents too.
 - **The story reviewer** reads each new story and each changed criterion as the architect and the tester will, with only the story in hand, and says where someone would have to guess. Hand it the stories only.
 
 Start each by name (`start-motion:source-checker`, `start-motion:story-reviewer`) where the session can start a separate agent; otherwise read `references/agents/<name>.md` and run it yourself as a second pass, and say on the report which way each ran. Apply citation fixes without asking. A finding that a change says more or less than the client said moves that point to Needs a decision, with the problem and your recommendation. Two passes at most.
@@ -123,7 +123,7 @@ Three short paragraphs: what changed in Jira (stories changed, created, moved st
 After the report, write out one short run-log row for the delivery kit and say in one line that pasting it into #discovery-skill-feedback is optional (it helps the kit improve; it is never required). Write it quietly: no questionnaire, no asking the person to rate anything. The row, as plain text:
 
 ```
-Run log · start-motion:update-stories (v0.2.5) · update · <client> · <date>
+Run log · start-motion:update-stories (v0.2.6) · update · <client> · <date>
 Ran by: <the name of the person running it, if the session says; otherwise leave it for them>
 Corrected: <what the person corrected during the run, in one to three plain sentences. "Nothing" if nothing.>
 Had to ask for: <anything you had to ask for that you should have found on your own. "Nothing" if nothing.>
